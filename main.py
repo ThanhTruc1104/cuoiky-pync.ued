@@ -9,7 +9,8 @@ app.mount("/static", StaticFiles(directory="."), name="static")
 
 @app.get("/", response_class=HTMLResponse)
 async def main_page():
-    html_content = """<!DOCTYPE html>
+    html_content = """
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -85,7 +86,7 @@ async def main_page():
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Thông báo nổi -->
+  <!-- Thông báo nổi (thay thế alert) -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-200 opacity-0 translate-y-2">
     <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white border-2 border-blue-900 text-slate-900 shadow-lg text-xs sm:text-sm font-semibold">
       <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-amber-800 font-bold">✓</span>
@@ -98,90 +99,32 @@ async def main_page():
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
       <!-- Bìa học thuật -->
       <div class="rounded-2xl bg-gradient-to-br from-slate-50 via-white to-amber-50/50 border-2 border-blue-900/20 p-5 sm:p-7">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <div class="space-y-2 min-w-0">
-            <!-- Dòng đơn vị + Icon trường học -->
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase text-blue-900">
-              <svg class="w-4 h-4 text-blue-800 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/>
-              </svg>
-              <span>Đại học Đà Nẵng – Trường Đại học Sư phạm – Khoa Toán - Tin</span>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2">
+            <div class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-blue-900">
+              Đại học Đà Nẵng – Trường Đại học Sư phạm – Khoa Toán - Tin
             </div>
-
-            <!-- Badge + Icon tài liệu/báo cáo -->
-            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-amber-100/90 border border-amber-300 text-amber-900 text-xs font-bold uppercase">
-              <svg class="w-3.5 h-3.5 text-amber-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-              </svg>
-              <span>Báo cáo kết thúc học phần: Tiểu luận</span>
+            <div class="inline-block px-3 py-0.5 rounded-md bg-amber-100/90 border border-amber-300 text-amber-900 text-xs font-bold uppercase">
+              Báo cáo kết thúc học phần: Tiểu luận
             </div>
-
-            <!-- Tiêu đề chính + Icon mã nguồn/biểu đồ -->
-            <h1 class="flex items-center gap-2.5 text-2xl sm:text-3xl font-black text-blue-950 tracking-tight uppercase pt-1">
-              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-blue-900 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
-              </svg>
-              <span>Học phần: Lập trình Python nâng cao</span>
+            <h1 class="text-2xl sm:text-3xl font-black text-blue-950 tracking-tight uppercase pt-1">
+              Học phần: Lập trình Python nâng cao
             </h1>
-
-            <!-- Metadata + Icon từng mục -->
-            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-700 pt-1">
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-blue-800 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
-                <span><strong class="text-blue-900">Giảng viên hướng dẫn:</strong> TS. Phan Trần Đức Minh</span>
-              </span>
-
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-                </svg>
-                <span><strong class="text-amber-800">Nhóm học phần:</strong> 25-0201</span>
-              </span>
-
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                <span><strong class="text-slate-800">Ngày:</strong> 30/11/2026</span>
-              </span>
+            <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-700 pt-1">
+              <span><strong class="text-blue-900">Giảng viên hướng dẫn:</strong> TS. Phan Trần Đức Minh</span>
+              <span><strong class="text-amber-800">Nhóm học phần:</strong> 25-0201</span>
+              <span><strong class="text-slate-800">Ngày:</strong> 30/11/2026</span>
             </div>
           </div>
 
-          <!-- Khung Sinh viên thực hiện bên phải -->
-          <div class="lg:text-right bg-white/95 rounded-2xl border border-amber-300/80 p-4 lg:p-5 shrink-0 shadow-xs space-y-1">
-            <div class="inline-flex items-center lg:justify-end gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
-              <svg class="w-3.5 h-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
-              </svg>
-              <span>Sinh viên thực hiện</span>
+          <div class="lg:text-right bg-white/90 rounded-2xl border border-amber-300/80 p-4 lg:p-5 shrink-0 shadow-xs">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Sinh viên thực hiện</div>
+            <div class="text-lg sm:text-xl font-extrabold text-blue-950 mt-0.5">Nguyễn Thị Thanh Trúc</div>
+            <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1">
+              Lớp 25CKDL – Khoa học dữ liệu
             </div>
-
-            <div class="text-lg sm:text-xl font-extrabold text-blue-950">Nguyễn Thị Thanh Trúc</div>
-
-            <div class="inline-flex items-center lg:justify-end gap-1.5 text-xs sm:text-sm font-semibold text-blue-900">
-              <svg class="w-3.5 h-3.5 text-blue-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-              </svg>
-              <span>Lớp 25CKDL – Khoa học dữ liệu</span>
-            </div>
-
-            <div class="inline-flex items-center lg:justify-end gap-1.5 text-xs text-slate-600">
-              <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-              <span>Ngày sinh: <strong>11/04/2007</strong></span>
+            <div class="text-xs text-slate-600 mt-0.5">
+              Ngày sinh: <strong>11/04/2007</strong>
             </div>
           </div>
         </div>
@@ -189,33 +132,26 @@ async def main_page():
 
       <!-- Thanh Tab theo Mục lục -->
       <nav aria-label="Mục lục tiểu luận" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button data-tab="preface" class="tab-btn tab-active shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>Lời nói đầu</span>
+        <button data-tab="preface" class="tab-btn tab-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          Lời nói đầu
         </button>
-        <button data-tab="ch1" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span>1. Giới thiệu chung</span>
+        <button data-tab="ch1" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          1. Giới thiệu chung
         </button>
-        <button data-tab="ch2" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>2. Mô phỏng chuyển động Brown</span>
+        <button data-tab="ch2" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          2. Mô phỏng chuyển động Brown
         </button>
-        <button data-tab="ch3" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>3. Bảng điều khiển cổ phiếu</span>
+        <button data-tab="ch3" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          3. Bảng điều khiển cổ phiếu
         </button>
-        <button data-tab="ch4" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          <span>4. Hồi quy dự đoán sức khỏe</span>
+        <button data-tab="ch4" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          4. Hồi quy dự đoán sức khỏe
         </button>
-        <button data-tab="ch5" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          <span>5. Kinh tế vĩ mô Việt Nam</span>
+        <button data-tab="ch5" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          5. Kinh tế vĩ mô Việt Nam
         </button>
-        <button data-tab="conclusion" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>Kết luận &amp; Tài liệu tham khảo</span>
+        <button data-tab="conclusion" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+          Kết luận &amp; Tài liệu tham khảo
         </button>
       </nav>
     </div>
@@ -284,7 +220,7 @@ async def main_page():
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div class="font-bold text-blue-950">• Xây dựng bảng điều khiển tài chính</div>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">Thiết kế Dashboard tương tác phân tích biến động giá cổ phiếu dựa trên tệp lịch sử <code class="text-xs bg-white px-1 rounded border">abc-36.csv</code> (365 ngày × 7 cột).</p>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">Thiết kế Dashboard tương tác phân tích biến động giá cổ phiếu dựa trên tệp lịch sử <code class="text-xs bg-white px-1 rounded border">abc-xx.csv</code> (365 ngày × 7 cột).</p>
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div class="font-bold text-blue-950">• Mô hình học máy dự đoán sức khỏe</div>
@@ -318,1301 +254,773 @@ async def main_page():
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: CHUYỂN ĐỘNG BROWN 3D (CHƯƠNG 2 - NỘI DUNG 1)                   -->
+    <!-- TAB: 2. MÔ PHỎNG CHUYỂN ĐỘNG BROWN                                    -->
     <!-- ===================================================================== -->
-    <section id="panel-brownian" class="tab-panel hidden space-y-8">
-      <!-- Theory Card -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
-              Chương 2 — Nội dung 1
+    <section id="panel-ch2" class="tab-panel hidden space-y-6">
+      <!-- 2.1 Cơ sở lý thuyết -->
+      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-black text-blue-950">2. Mô phỏng chuyển động Brown</h2>
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.1. Cơ sở lý thuyết</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-slate-900">2.1.1. Bước ngẫu nhiên</h4>
+            <p class="leading-relaxed">
+              Mô tả quỹ đạo của đối tượng dịch chuyển qua các bước kế tiếp với hướng và độ dài mang tính ngẫu nhiên theo phân phối xác suất. Với bước thời gian <code class="text-xs bg-white px-1 rounded border">Δt</code>, vị trí sau <code class="text-xs bg-white px-1 rounded border">n</code> bước là:
+            </p>
+            <div class="p-2.5 rounded-lg bg-white border border-blue-200 font-mono text-xs sm:text-sm font-bold text-blue-900">
+              r_n = r_0 + ∑_{k=1}^{n} Δr_k
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-slate-900">2.1.2. Chuyển động Brown</h4>
+            <p class="leading-relaxed">
+              Chuyển động nhiệt hỗn loạn của các hạt vi mô do va chạm ngẫu nhiên liên tục với phân tử môi trường; số gia độc lập theo phân phối chuẩn kỳ vọng 0. Trong không gian 3 chiều (<code class="text-xs bg-white px-1 rounded border">d = 3</code>), bình phương độ dịch chuyển trung bình (MSD):
+            </p>
+            <div class="p-2.5 rounded-lg bg-white border border-amber-300 font-mono text-xs sm:text-sm font-bold text-amber-900">
+              MSD = ⟨||r(t) - r(0)||²⟩ = 6Dt
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Phân tích từng khối mã nguồn + Playground Canvas -->
+      <div class="doc-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.2. Phân tích từng khối mã nguồn &amp; Mô phỏng tương tác</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+          <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-1">
+            <div class="font-bold text-blue-950">2.2.1. Khởi tạo tham số, ma trận tọa độ &amp; điều kiện biên phản xạ</div>
+            <p>
+              <strong>300 hạt</strong> (<code class="text-xs">n_particles = 300</code>) trong hộp lập phương <code class="text-xs">[0, 6]^3</code> (<code class="text-xs">box_size = 6.0</code>), <strong>750 bước</strong> (30 giây × 25 fps), bán kính hạt <code class="text-xs">r = 0.2</code> (tâm trong <code class="text-xs">[0.2, 5.8]</code>). Phản xạ biên dưới: <code class="text-xs">2*r - pos</code>; biên trên: <code class="text-xs">2*box_size - 2*r - pos</code>. Chia 3 nhóm màu: <strong>Đỏ</strong> (trục X), <strong>Xanh lá</strong> (trục Y), <strong>Tím</strong> (trục Z).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-bold text-blue-950">2.2.2. Thiết kế khung giao diện đa góc nhìn</div>
+            <p>
+              Hàm <code class="text-xs">create_figure()</code> dựng lưới <code class="text-xs">GridSpec</code> (3×2): cột trái hiển thị không gian 3D (<code class="text-xs">ax3d</code>), cột phải hiển thị 3 mặt phẳng chiếu trực giao <code class="text-xs">xy</code>, <code class="text-xs">xz</code>, <code class="text-xs">yz</code> dùng chung cho video và ảnh tĩnh.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-bold text-blue-950">2.2.3. Truy vết quỹ đạo, xoay camera động &amp; xuất video brownian.mp4</div>
+            <p>
+              Vẽ vệt quỹ đạo (<code class="text-xs">trail_len = 25</code>) cho 3 hạt đại diện Đỏ/Xanh/Tím, cập nhật tọa độ động, điều chỉnh độ mờ <code class="text-xs">alpha</code>, xoay góc <code class="text-xs">azim</code> 360° qua 750 khung hình và xuất <code class="text-xs">brownian.mp4</code> (25 fps, bitrate 2500) bằng <code class="text-xs">FuncAnimation</code> + <code class="text-xs">FFMpegWriter</code>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+            <div class="font-bold text-amber-950">2.2.4. Xuất ảnh trạng thái kết thúc brownian.png</div>
+            <p>
+              Lấy trạng thái cuối <code class="text-xs">history[-1]</code> lưu thành <code class="text-xs">brownian.png</code> (150 dpi) để chèn minh họa trực tiếp vào báo cáo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Khung điều khiển tương tác Canvas -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm font-extrabold text-blue-950">
+              Mô phỏng tương tác HTML5 Canvas — Chuyển động Brown 3D &amp; 3 Mặt chiếu
             </span>
-            <h2 class="text-2xl font-bold text-white mt-2">
-              2.1. Cơ sở lý thuyết: Bước ngẫu nhiên &amp; Chuyển động Brown
-            </h2>
-          </div>
-          <span class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-mono">
-            Video: brownian.mp4 (30s, 25fps) • Ảnh: brownian.png
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-300 leading-relaxed">
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white text-base">Bước ngẫu nhiên (Random Walk)</h3>
-            <p>
-              Là quá trình chuyển động rời rạc qua từng bước thời gian <code class="text-sky-300">Δt</code> mà hướng và biên độ mỗi bước tuân theo quy luật ngẫu nhiên. Vị trí tại bước thứ <code class="text-sky-300">n</code> được tích lũy từ trạng thái ban đầu:
-            </p>
-            <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-sky-300 text-center text-xs sm:text-sm">
-              r_n = r_0 + Σ_{k=1}^{n} Δr_k
+            <div class="flex flex-wrap gap-2">
+              <button id="brPlayBtn" class="px-3.5 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+                Tạm dừng
+              </button>
+              <button id="brCamBtn" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-blue-950 border border-slate-300 text-xs font-bold cursor-pointer">
+                Xoay camera: Bật
+              </button>
+              <button id="brResetBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold cursor-pointer">
+                Đặt lại
+              </button>
             </div>
-            <p>
-              Khi bước nhảy nhỏ và số bước đủ lớn, quá trình rời rạc hội tụ về mô hình khuếch tán liên tục trong vật lý và xác suất thống kê.
-            </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white text-base">Chuyển động Brown trong không gian 3D</h3>
-            <p>
-              Mô tả chuyển động nhiệt hỗn loạn, liên tục đổi hướng của các hạt vi mô do va chạm ngẫu nhiên với các phân tử môi trường. Trong không gian 3 chiều (<code class="text-sky-300">d = 3</code>), bình phương độ dịch chuyển trung bình (<strong>MSD</strong>) tăng tuyến tính theo thời gian:
-            </p>
-            <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-emerald-300 text-center text-xs sm:text-sm">
-              &lt;||r(t) - r(0)||²&gt; = 6Dt
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <label for="brSliderCount">Số hạt (n_particles):</label>
+                <span id="brCountOut" class="font-mono text-blue-900 font-bold">300</span>
+              </div>
+              <input id="brSliderCount" type="range" min="60" max="420" step="30" value="300" class="w-full cursor-pointer" />
             </div>
-            <p>
-              trong đó <code class="text-sky-300">D</code> là hệ số khuếch tán của hạt trong môi trường và các số gia dịch chuyển độc lập theo phân phối chuẩn kỳ vọng 0.
-            </p>
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <label for="brSliderStep">Bước nhảy (step_size):</label>
+                <span id="brStepOut" class="font-mono text-blue-900 font-bold">0.040</span>
+              </div>
+              <input id="brSliderStep" type="range" min="0.015" max="0.08" step="0.005" value="0.04" class="w-full cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <label for="brSliderTrail">Độ dài vệt (trail_len):</label>
+                <span id="brTrailOut" class="font-mono text-blue-900 font-bold">25</span>
+              </div>
+              <input id="brSliderTrail" type="range" min="5" max="50" step="5" value="25" class="w-full cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#11111b]">
+            <canvas id="brownianCanvas" class="w-full block"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Browser Canvas Simulation -->
-      <div class="glass-card rounded-2xl p-6 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <h3 class="text-xl font-bold text-white">Mô phỏng tương tác trực tiếp trên trình duyệt (3D + 3 mặt chiếu xy, xz, yz)</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Mô phỏng phản xạ đàn hồi bên trong hộp lập phương <code class="text-sky-300">[0, 6]³</code> với bán kính hạt <code class="text-sky-300">r = 0.2</code>, 3 nhóm màu Đỏ (X) – Xanh lá (Y) – Tím (Z).
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btnToggleBrownian" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition cursor-pointer">
-              Tạm dừng
-            </button>
-            <button id="btnResetBrownian" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer">
-              Đặt lại
-            </button>
-          </div>
-        </div>
-
-        <!-- Sliders -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm">
-          <div>
-            <div class="flex justify-between mb-1">
-              <label for="sliderParticles" class="text-slate-300 font-medium">Số hạt mô phỏng:</label>
-              <span id="valParticles" class="font-mono font-bold text-sky-300">300</span>
-            </div>
-            <input id="sliderParticles" type="range" min="60" max="450" step="30" value="300" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <label for="sliderStepSize" class="text-slate-300 font-medium">Độ lệch chuẩn bước nhảy:</label>
-              <span id="valStepSize" class="font-mono font-bold text-emerald-300">0.040</span>
-            </div>
-            <input id="sliderStepSize" type="range" min="0.015" max="0.09" step="0.005" value="0.04" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <label for="sliderTrail" class="text-slate-300 font-medium">Độ dài vệt quỹ đạo:</label>
-              <span id="valTrail" class="font-mono font-bold text-purple-300">25</span>
-            </div>
-            <input id="sliderTrail" type="range" min="5" max="60" step="5" value="25" class="w-full cursor-pointer" />
-          </div>
-        </div>
-
-        <!-- Responsive Canvas Container -->
-        <div class="w-full rounded-2xl overflow-hidden border border-slate-700/90 bg-[#11111b]">
-          <canvas id="brownianCanvas" class="w-full block"></canvas>
-        </div>
-
-        <!-- Output Artifacts Notice -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold shrink-0">.MP4</span>
-            <div>
-              <strong class="text-white">Tệp video xuất ra: <code class="text-sky-300">brownian.mp4</code></strong>
-              <p class="text-slate-400 mt-0.5">
-                Thời lượng 30 giây, tốc độ 25 khung hình/giây (750 khung hình), tích hợp truy vết quỹ đạo 3 hạt đại diện, cập nhật tọa độ động và góc nhìn 3D xoay trọn 360°.
-              </p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold shrink-0">.PNG</span>
-            <div>
-              <strong class="text-white">Ảnh trạng thái kết thúc: <code class="text-emerald-300">brownian.png</code></strong>
-              <p class="text-slate-400 mt-0.5">
-                Ghi nhận trạng thái phân bố hạt tại khung hình cuối cùng cùng tọa độ 3 hạt đại diện để chèn trực tiếp vào báo cáo tiểu luận.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4-Part Method & Python Code Breakdown -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-xl font-bold text-white">2.2. Phương pháp và cài đặt (Chia 4 mục chi tiết)</h3>
-          <button onclick="copyCode('pythonBrownianCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
-            Sao chép toàn bộ mã Python
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-            <h4 class="font-bold text-sky-300">Mục 1: Khởi tạo tham số &amp; điều kiện biên phản xạ</h4>
-            <p>
-              Thiết lập 300 hạt (<code class="text-slate-200">n_particles = 300</code>) trong hộp lập phương <code class="text-slate-200">[0, 6]³</code> (<code class="text-slate-200">box_size = 6.0</code>) kéo dài 30 giây ở 25 fps (<code class="text-slate-200">n_steps = 750</code>). Mỗi bước, ma trận <code class="text-slate-200">positions</code> (300 × 3) cộng thêm bước ngẫu nhiên chuẩn <code class="text-slate-200">np.random.normal(0, step_size, ...)</code>. Vì bán kính hạt <code class="text-slate-200">r = 0.2</code>, tâm hạt nằm trong <code class="text-slate-200">[0.2, 5.8]</code>: chạm biên dưới (<code class="text-slate-200">pos - r &lt; 0</code>) phản xạ thành <code class="text-slate-200">2*r - pos</code>; chạm biên trên (<code class="text-slate-200">pos + r &gt; box_size</code>) phản xạ thành <code class="text-slate-200">2*box_size - 2*r - pos</code>. Chia 3 nhóm màu Đỏ (X), Xanh lá (Y), Tím (Z).
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-            <h4 class="font-bold text-indigo-300">Mục 2: Thiết kế khung giao diện 3D + 3 mặt chiếu</h4>
-            <p>
-              Hàm <code class="text-slate-200">create_figure()</code> sử dụng <code class="text-slate-200">GridSpec</code> (3 hàng × 2 cột): cột trái hiển thị không gian 3D (<code class="text-slate-200">ax3d</code>), cột phải hiển thị lần lượt 3 mặt phẳng chiếu <strong>xy</strong>, <strong>xz</strong> và <strong>yz</strong> với nền tối khoa học đồng nhất cho cả video lẫn ảnh tĩnh.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-            <h4 class="font-bold text-purple-300">Mục 3: Truy vết quỹ đạo &amp; xoay camera xuất brownian.mp4</h4>
-            <p>
-              Vẽ vệt quỹ đạo (<code class="text-slate-200">trail_len = 25</code>) cho 3 hạt đại diện, cập nhật tọa độ động trên trục, hiệu ứng độ trong suốt <code class="text-slate-200">alpha</code>, xoay góc <code class="text-slate-200">azim</code> trọn 360° qua 750 khung hình và xuất <code class="text-slate-200">brownian.mp4</code> bằng <code class="text-slate-200">FuncAnimation</code> + <code class="text-slate-200">FFMpegWriter</code>.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-            <h4 class="font-bold text-emerald-300">Mục 4: Xuất ảnh trạng thái kết thúc brownian.png</h4>
-            <p>
-              Lấy cấu hình tọa độ tại bước cuối <code class="text-slate-200">history[-1]</code> để xuất tệp hình ảnh <code class="text-slate-200">brownian.png</code> (150 dpi) phục vụ chèn trực tiếp vào tài liệu báo cáo.
-            </p>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
-          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            brownian_3d_simulation.py
-          </div>
-          <pre class="p-4 overflow-x-auto"><code id="pythonBrownianCode">import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation, FFMpegWriter
-
-# [Mục 1] Cấu hình tham số (30 giây với 25 fps -> 750 frames) &amp; điều kiện biên [0, 6]^3
-np.random.seed(42)
-n_particles = 300
-n_steps = 750
-box_size = 6.0
-step_size = 0.04
-particle_radius = 0.2
-
-positions = np.random.uniform(particle_radius + 1, box_size - particle_radius - 1, (n_particles, 3))
-history = np.zeros((n_steps, n_particles, 3))
-history[0] = positions.copy()
-
-for t in range(1, n_steps):
-    positions += np.random.normal(0, step_size, (n_particles, 3))
-    for i in range(n_particles):
-        for d in range(3):
-            if positions[i, d] - particle_radius &lt; 0:
-                positions[i, d] = particle_radius * 2 - positions[i, d]
-            elif positions[i, d] + particle_radius &gt; box_size:
-                positions[i, d] = 2 * box_size - 2 * particle_radius - positions[i, d]
-    history[t] = positions.copy()
-
-# Phân chia 3 nhóm màu chủ đạo: Đỏ (X), Xanh lá (Y), Tím (Z)
-group_size = n_particles // 3
-base_colors = np.zeros((n_particles, 4))
-base_colors[:group_size, :] = [0.9, 0.2, 0.2, 1.0]
-base_colors[group_size:2*group_size, :] = [0.1, 0.8, 0.3, 1.0]
-base_colors[2*group_size:, :] = [0.6, 0.2, 0.9, 1.0]
-
-# [Mục 2] Thiết kế khung giao diện 3D + 3 mặt chiếu xy, xz, yz
-def create_figure():
-    fig = plt.figure(figsize=(11, 7), facecolor='#11111b')
-    gs = fig.add_gridspec(3, 2, width_ratios=[1.3, 1], wspace=0.3, hspace=0.35)
-    ax3d = fig.add_subplot(gs[:, 0], projection='3d', facecolor='#1e1e2e')
-    axs = [ax3d, fig.add_subplot(gs[0, 1], facecolor='#1e1e2e'),
-           fig.add_subplot(gs[1, 1], facecolor='#1e1e2e'),
-           fig.add_subplot(gs[2, 1], facecolor='#1e1e2e')]
-    for ax in axs:
-        ax.set_facecolor('#1e1e2e')
-        for spine in ax.spines.values(): spine.set_color('#cdd6f4')
-    ax3d.set_xlim(0, box_size); ax3d.set_ylim(0, box_size); ax3d.set_zlim(0, box_size)
-    ax3d.set_xlabel('x = 0.00', color='#ff6b6b', labelpad=2, fontsize=9)
-    ax3d.set_ylabel('y = 0.00', color='#51cf66', labelpad=2, fontsize=9)
-    ax3d.set_zlabel('z = 0.00', color='#cc5de8', labelpad=2, fontsize=9)
-    ax3d.tick_params(colors='#cdd6f4', labelsize=8)
-    for ax, title in zip(axs[1:], ['Mặt phẳng xy', 'Mặt phẳng xz', 'Mặt phẳng yz']):
-        ax.set_xlim(0, box_size); ax.set_ylim(0, box_size); ax.set_title(title, color='#cdd6f4', fontsize=9, pad=2)
-        ax.tick_params(colors='#cdd6f4', labelsize=7)
-    return fig, axs
-
-# [Mục 3] Truy vết quỹ đạo, xoay camera động và xuất video brownian.mp4
-fig_v, axs_v = create_figure()
-initial_p = history[0]
-alphas = 0.3 + 0.7 * (1.0 - np.abs(initial_p[:, 0] - box_size/2) / (box_size/2))
-current_colors = base_colors.copy()
-current_colors[:, 3] = np.clip(alphas, 0.15, 1.0)
-
-scat3d = axs_v[0].scatter(initial_p[:, 0], initial_p[:, 1], initial_p[:, 2], s=30, c=current_colors, edgecolors='none')
-scats_2d = [axs_v[i].scatter(initial_p[:, d1], initial_p[:, d2], s=15, c=current_colors, edgecolors='none')
-            for i, (d1, d2) in enumerate([(0,1), (0,2), (1,2)], 1)]
-
-idx_1, idx_2, idx_3 = 0, group_size, 2 * group_size
-trail_len = 25
-line_trail1, = axs_v[0].plot([], [], [], color='#ff6b6b', lw=2, alpha=0.8)
-line_trail2, = axs_v[0].plot([], [], [], color='#51cf66', lw=2, alpha=0.8)
-line_trail3, = axs_v[0].plot([], [], [], color='#cc5de8', lw=2, alpha=0.8)
-
-coord_text = axs_v[0].text2D(0.02, 0.90, "", transform=axs_v[0].transAxes, color='#cdd6f4', fontsize=8, fontweight='bold',
-                            bbox=dict(boxstyle='round,pad=0.4', facecolor='#313244', edgecolor='#45475a', alpha=0.85))
-
-def update(frame):
-    p = history[frame]
-    axs_v[0].set_xlabel(f'x = {p[0, 0]:.2f}', color='#ff6b6b', labelpad=2, fontsize=9)
-    axs_v[0].set_ylabel(f'y = {p[0, 1]:.2f}', color='#51cf66', labelpad=2, fontsize=9)
-    axs_v[0].set_zlabel(f'z = {p[0, 2]:.2f}', color='#cc5de8', labelpad=2, fontsize=9)
-    axs_v[0].view_init(elev=30, azim=30 + frame * (360 / n_steps))
-    dynamic_alphas = 0.3 + 0.7 * (1.0 - np.abs(p[:, 0] - box_size/2) / (box_size/2))
-    dynamic_colors = base_colors.copy()
-    dynamic_colors[:, 3] = np.clip(dynamic_alphas, 0.15, 1.0)
-    scat3d._offsets3d = (p[:, 0], p[:, 1], p[:, 2])
-    scat3d.set_facecolor(dynamic_colors)
-    for s_2d, (d1, d2) in zip(scats_2d, [(0,1), (0,2), (1,2)]):
-        s_2d.set_offsets(p[:, [d1, d2]])
-        s_2d.set_facecolor(dynamic_colors)
-    start_f = max(0, frame - trail_len)
-    t_hist = history[start_f:frame+1]
-    line_trail1.set_data(t_hist[:, idx_1, 0], t_hist[:, idx_1, 1]); line_trail1.set_3d_properties(t_hist[:, idx_1, 2])
-    line_trail2.set_data(t_hist[:, idx_2, 0], t_hist[:, idx_2, 1]); line_trail2.set_3d_properties(t_hist[:, idx_2, 2])
-    line_trail3.set_data(t_hist[:, idx_3, 0], t_hist[:, idx_3, 1]); line_trail3.set_3d_properties(t_hist[:, idx_3, 2])
-    coord_text.set_text(
-        f"Frame: {frame}/{n_steps}\n"
-        f"• Hạt 1 (Đỏ): ({p[idx_1,0]:.2f}, {p[idx_1,1]:.2f}, {p[idx_1,2]:.2f})\n"
-        f"• Hạt 2 (Xanh): ({p[idx_2,0]:.2f}, {p[idx_2,1]:.2f}, {p[idx_2,2]:.2f})\n"
-        f"• Hạt 3 (Tím): ({p[idx_3,0]:.2f}, {p[idx_3,1]:.2f}, {p[idx_3,2]:.2f})"
-    )
-    return [scat3d] + scats_2d + [line_trail1, line_trail2, line_trail3, coord_text]
-
-anim = FuncAnimation(fig_v, update, frames=n_steps, interval=40)
-anim.save("brownian.mp4", writer=FFMpegWriter(fps=25, bitrate=2500))
-plt.close(fig_v)
-
-# [Mục 4] Xuất ảnh trạng thái kết thúc brownian.png
-fig_f, axs_f = create_figure()
-fp = history[-1]
-final_alphas = 0.3 + 0.7 * (1.0 - np.abs(fp[:, 0] - box_size/2) / (box_size/2))
-final_colors = base_colors.copy()
-final_colors[:, 3] = np.clip(final_alphas, 0.15, 1.0)
-axs_f[0].scatter(fp[:, 0], fp[:, 1], fp[:, 2], s=30, c=final_colors, edgecolors='none')
-for i, (d1, d2) in enumerate([(0,1), (0,2), (1,2)], 1):
-    axs_f[i].scatter(fp[:, d1], fp[:, d2], s=15, c=final_colors, edgecolors='none')
-fig_f.suptitle("Mô phỏng Chuyển động Brown 3D", color='#cdd6f4', fontsize=12, fontweight='bold', y=0.95)
-fig_f.savefig("brownian.png", dpi=150, bbox_inches='tight', facecolor=fig_f.get_facecolor())
-plt.close(fig_f)</code></pre>
-        </div>
+      <!-- 2.3 Kết quả mô phỏng -->
+      <div class="doc-card rounded-2xl p-6 sm:p-8 space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.3. Kết quả mô phỏng</h3>
+        <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+          <li><strong>Tệp video xuất ra:</strong> <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">brownian.mp4</code> (30 giây, 25 fps, 750 khung hình), thể hiện sự khuếch tán của 300 hạt bụi trong hộp <code class="text-xs bg-slate-100 px-1 rounded">[0, 6]^3</code>, vệt quỹ đạo của 3 hạt đại diện, tọa độ cập nhật theo thời gian và camera xoay 3D.</li>
+          <li><strong>Hình ảnh trạng thái:</strong> <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">brownian.png</code> lưu phân bố hạt và tọa độ tại khung hình cuối cùng phục vụ báo cáo.</li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: DASHBOARD CỔ PHIẾU (abc-36.csv) - CHƯƠNG 3 - NỘI DUNG 2         -->
+    <!-- TAB: 3. BẢNG ĐIỀU KHIỂN CỔ PHIẾU                                       -->
     <!-- ===================================================================== -->
-    <section id="panel-stocks" class="tab-panel hidden space-y-8">
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
-              Chương 3 — Nội dung 2
-            </span>
-            <h2 class="text-2xl font-bold text-white mt-2">
-              Dashboard Phân tích Dữ liệu Cổ phiếu (<code class="text-sky-300">abc-36.csv</code>)
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              Bộ dữ liệu gồm <strong>365 ngày</strong> × <strong>7 cột chỉ số giá</strong> (giá trị trải rộng từ ~<strong>3,695.01</strong> đến ~<strong>89,175.81</strong>, trung bình toàn bộ khoảng ~<strong>20,366.09</strong>).
-            </p>
-          </div>
-          <button onclick="copyCode('pythonStockCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start">
-            Sao chép mã Python Dashboard
-          </button>
-        </div>
-
-        <!-- Interactive Filters -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-          <div>
-            <label for="stockStartDay" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Ngày bắt đầu: <span id="lblStartDay" class="font-mono text-sky-300">Ngày 1</span>
-            </label>
-            <input id="stockStartDay" type="range" min="1" max="365" value="1" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <label for="stockEndDay" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Ngày kết thúc: <span id="lblEndDay" class="font-mono text-sky-300">Ngày 365</span>
-            </label>
-            <input id="stockEndDay" type="range" min="1" max="365" value="365" class="w-full cursor-pointer" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="stockColSelect" class="block text-xs font-semibold text-slate-300 mb-1.5">Cột dữ liệu</label>
-              <select id="stockColSelect" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm px-3 py-2 focus:outline-none focus:border-sky-400">
-                <option value="avg" selected>Trung bình ngày (Cột 1–7)</option>
-                <option value="0">Cột 1</option>
-                <option value="1">Cột 2</option>
-                <option value="2">Cột 3</option>
-                <option value="3">Cột 4</option>
-                <option value="4">Cột 5</option>
-                <option value="5">Cột 6</option>
-                <option value="6">Cột 7</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="stockChartType" class="block text-xs font-semibold text-slate-300 mb-1.5">Loại biểu đồ</label>
-              <select id="stockChartType" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm px-3 py-2 focus:outline-none focus:border-sky-400">
-                <option value="line" selected>Đường xu hướng</option>
-                <option value="bar">Cột (Bar)</option>
-                <option value="minmax">Biên độ Min–Max</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 font-medium">Giá trị Trung bình</div>
-            <div id="kpiStockMean" class="text-lg sm:text-2xl font-extrabold text-sky-300 font-mono mt-1">—</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 font-medium">Cao nhất (Max)</div>
-            <div id="kpiStockMax" class="text-lg sm:text-2xl font-extrabold text-emerald-300 font-mono mt-1">—</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 font-medium">Thấp nhất (Min)</div>
-            <div id="kpiStockMin" class="text-lg sm:text-2xl font-extrabold text-rose-300 font-mono mt-1">—</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 font-medium">Độ lệch chuẩn (Std)</div>
-            <div id="kpiStockStd" class="text-lg sm:text-2xl font-extrabold text-indigo-300 font-mono mt-1">—</div>
-          </div>
-        </div>
-
-        <!-- Interactive Chart -->
-        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <div class="h-72 sm:h-96 relative">
-            <canvas id="stockChartCanvas"></canvas>
-          </div>
-        </div>
-
-        <!-- Searchable & Paginated Table -->
-        <div class="space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h3 class="text-base sm:text-lg font-bold text-white">Bảng dữ liệu chi tiết theo ngày (abc-36.csv)</h3>
-            <div class="flex items-center gap-2">
-              <input id="stockSearchInput" type="text" placeholder="Tìm theo ngày (vd: Ngày 15)..." class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-              <button id="btnPrevStockPage" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer">Trước</button>
-              <span id="stockPageLabel" class="text-xs font-mono text-slate-400">1 / 37</span>
-              <button id="btnNextStockPage" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer">Sau</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border border-slate-800">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-slate-900 text-slate-300 uppercase text-[11px] tracking-wider">
-                <tr>
-                  <th class="py-3 px-3">Ngày</th>
-                  <th class="py-3 px-3">Cột 1</th>
-                  <th class="py-3 px-3">Cột 2</th>
-                  <th class="py-3 px-3">Cột 3</th>
-                  <th class="py-3 px-3">Cột 4</th>
-                  <th class="py-3 px-3">Cột 5</th>
-                  <th class="py-3 px-3">Cột 6</th>
-                  <th class="py-3 px-3">Cột 7</th>
-                  <th class="py-3 px-3 text-sky-300">TB Ngày</th>
-                </tr>
-              </thead>
-              <tbody id="stockTableBody" class="divide-y divide-slate-800/80 font-mono text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Python Code for Dashboard -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
-          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            stock_dashboard_ipywidgets.py
-          </div>
-          <pre class="p-4 overflow-x-auto"><code id="pythonStockCode">import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import ipywidgets as widgets
-from IPython.display import display, clear_output
-
-# Đọc dữ liệu giá cổ phiếu 365 ngày x 7 cột
-df_stock = pd.read_csv("abc-36.csv", header=None)
-df_stock.columns = [f"Cot_{i+1}" for i in range(df_stock.shape[1])]
-df_stock.insert(0, "Ngay", np.arange(1, len(df_stock) + 1))
-df_stock["Trung_binh"] = df_stock.iloc[:, 1:].mean(axis=1)
-
-# Bộ lọc tương tác IPyWidgets
-range_slider = widgets.IntRangeSlider(
-    value=[1, len(df_stock)], min=1, max=len(df_stock),
-    step=1, description="Khoảng ngày:", layout=widgets.Layout(width="420px")
-)
-col_dropdown = widgets.Dropdown(
-    options=[("Trung bình ngày", "Trung_binh")] + [(f"Cột {i+1}", f"Cot_{i+1}") for i in range(7)],
-    value="Trung_binh", description="Chỉ số:"
-)
-chart_type = widgets.ToggleButtons(
-    options=["Đường", "Cột"], description="Biểu đồ:"
-)
-out_area = widgets.Output()
-
-def render_dashboard(change=None):
-    with out_area:
-        clear_output(wait=True)
-        d_start, d_end = range_slider.value
-        sub = df_stock[(df_stock["Ngay"] &gt;= d_start) &amp; (df_stock["Ngay"] &lt;= d_end)]
-        series = sub[col_dropdown.value]
-
-        print(f"Trung bình: {series.mean():,.2f} | Cao nhất: {series.max():,.2f} | "
-              f"Thấp nhất: {series.min():,.2f} | Độ lệch chuẩn: {series.std():,.2f}")
-
-        fig, ax = plt.subplots(figsize=(11, 4.5))
-        if chart_type.value == "Đường":
-            ax.plot(sub["Ngay"], series, color="#38bdf8", linewidth=2)
-        else:
-            ax.bar(sub["Ngay"], series, color="#6366f1", alpha=0.85)
-        ax.set_title(f"Biến động {col_dropdown.value} (Ngày {d_start} - {d_end})")
-        ax.set_xlabel("Ngày giao dịch")
-        ax.set_ylabel("Giá trị")
-        ax.grid(True, alpha=0.3)
-        plt.tight_layout()
-        plt.show()
-
-for w in (range_slider, col_dropdown, chart_type):
-    w.observe(render_dashboard, names="value")
-
-display(widgets.HBox([range_slider, col_dropdown, chart_type]), out_area)
-render_dashboard()</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 4: HỒI QUY SỨC KHỎE (health.csv) - CHƯƠNG 4 - NỘI DUNG 3          -->
-    <!-- ===================================================================== -->
-    <section id="panel-health" class="tab-panel hidden space-y-8">
-      <!-- Data Preprocessing & Correlation -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+    <section id="panel-ch3" class="tab-panel hidden space-y-6">
+      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
         <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-            Chương 4 — Nội dung 3
-          </span>
-          <h2 class="text-2xl font-bold text-white mt-2">
-            4.1. Tiền xử lý &amp; phân tích tệp dữ liệu <code class="text-sky-300">health.csv</code>
-          </h2>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-            Tập dữ liệu <code class="text-sky-300">health.csv</code> gồm <strong>18 mẫu khảo sát</strong> với 3 biến định lượng: <code class="text-sky-300">age</code> (Tuổi, từ 20 đến 63), <code class="text-sky-300">bmi</code> (Chỉ số khối cơ thể, từ 19.8 đến 26.7) và <code class="text-sky-300">chol</code> (Nồng độ cholesterol, từ 1.9 đến 4.6). Phân tích tương quan cho thấy cả <code class="text-sky-300">age</code> và <code class="text-sky-300">bmi</code> đều tương quan thuận chiều với <code class="text-sky-300">chol</code>, trong đó biến <code class="text-sky-300">age</code> có mối liên hệ tuyến tính chặt chẽ đặc biệt nổi bật.
+          <h2 class="text-xl sm:text-2xl font-black text-blue-950">3. Xây dựng bảng điều khiển phân tích giá của một mã cổ phiếu</h2>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+            <strong>3.1. Mô tả dữ liệu đầu vào:</strong> Dữ liệu lưu trong <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">abc-36.csv</code> gồm chuỗi thời gian <strong>365 ngày</strong> × <strong>7 cột</strong> chỉ số giao dịch (phiên giao dịch 1–365, biên độ giá và khối lượng khớp lệnh).
+          </p>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            <strong>3.2. Thiết kế giao diện tương tác:</strong> Gồm <strong>Module 1</strong> (bộ lọc khoảng ngày 1–365, chọn cột/loại giá, loại biểu đồ Đường/Cột, nút Cập nhật), <strong>Module 2</strong> (bảng số liệu thống kê đã lọc) và <strong>Module 3</strong> (biểu đồ trực quan hóa biến động giá).
           </p>
         </div>
 
-        <!-- 3 Models Summary -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-sky-500/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-sky-300 uppercase">Trường hợp 1 (Đơn biến)</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-200">R² = 0.8775</span>
-            </div>
-            <div class="font-mono text-sm font-bold text-white pt-1">
-              Chol = 0.0578 * Age + 1.0892
-            </div>
-            <p class="text-xs text-slate-400">Cholesterol là hàm bậc nhất của Tuổi; giải thích 87.75% phương sai của Chol.</p>
+        <!-- Module 1: Bộ lọc & nút Cập nhật -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm items-end">
+          <div>
+            <label for="abcStartDay" class="block font-bold text-slate-700 mb-1">
+              Từ ngày: <span id="abcStartDayLbl" class="font-mono text-blue-900">1</span>
+            </label>
+            <input id="abcStartDay" type="range" min="1" max="365" value="1" class="w-full cursor-pointer" />
           </div>
 
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-300 uppercase">Trường hợp 2 (Đơn biến)</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200">R² = 0.4808</span>
-            </div>
-            <div class="font-mono text-sm font-bold text-white pt-1">
-              Chol = 0.2641 * BMI - 2.8319
-            </div>
-            <p class="text-xs text-slate-400">Cholesterol là hàm của chỉ số BMI với hệ số góc dương 0.2641, giải thích 48.08% phương sai.</p>
+          <div>
+            <label for="abcEndDay" class="block font-bold text-slate-700 mb-1">
+              Đến ngày: <span id="abcEndDayLbl" class="font-mono text-blue-900">365</span>
+            </label>
+            <input id="abcEndDay" type="range" min="1" max="365" value="365" class="w-full cursor-pointer" />
           </div>
 
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-purple-300 uppercase">Trường hợp 3 (2 biến)</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-200">R² = 0.8815</span>
-            </div>
-            <div class="font-mono text-xs sm:text-sm font-bold text-white pt-1">
-              Chol = 0.0541*Age + 0.0334*BMI + 0.4555
-            </div>
-            <p class="text-xs text-slate-400">Mô hình đa biến kết hợp Tuổi và BMI đạt độ phù hợp cao nhất (R² = 0.8815).</p>
+          <div>
+            <label for="abcSeriesSelect" class="block font-bold text-slate-700 mb-1">Chọn chuỗi / cột</label>
+            <select id="abcSeriesSelect" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-semibold text-slate-800">
+              <option value="mean7" selected>Trung bình 7 cột</option>
+              <option value="0">Cột 1 (Giá mở cửa / Chỉ số 1)</option>
+              <option value="1">Cột 2 (Giá cao nhất / Chỉ số 2)</option>
+              <option value="2">Cột 3 (Giá thấp nhất / Chỉ số 3)</option>
+              <option value="3">Cột 4 (Giá đóng cửa / Chỉ số 4)</option>
+              <option value="4">Cột 5 (Giá điều chỉnh / Chỉ số 5)</option>
+              <option value="5">Cột 6 (Chỉ số 6)</option>
+              <option value="6">Cột 7 (Khối lượng / Chỉ số 7)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="abcTypeSelect" class="block font-bold text-slate-700 mb-1">Loại biểu đồ</label>
+            <select id="abcTypeSelect" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-semibold text-slate-800">
+              <option value="line" selected>Đường (Line)</option>
+              <option value="bar">Cột (Bar)</option>
+            </select>
+          </div>
+
+          <div>
+            <button id="abcUpdateBtn" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold transition cursor-pointer">
+              Cập nhật Dashboard
+            </button>
           </div>
         </div>
 
-        <!-- 3 Interactive Charts for the 3 Models -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h4 class="text-sm font-bold text-sky-300 mb-2">Mô hình 1: Cholesterol theo Tuổi</h4>
-            <div class="h-60 relative"><canvas id="healthChartModel1"></canvas></div>
+        <!-- Thống kê tóm tắt -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="text-xs font-bold text-blue-900">Trung bình (Mean)</div>
+            <div id="abcStatMean" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">20,366.0918</div>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h4 class="text-sm font-bold text-emerald-300 mb-2">Mô hình 2: Cholesterol theo BMI</h4>
-            <div class="h-60 relative"><canvas id="healthChartModel2"></canvas></div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="text-xs font-bold text-amber-900">Cao nhất (Max)</div>
+            <div id="abcStatMax" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">89,175.8101</div>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h4 class="text-sm font-bold text-purple-300 mb-2">Mô hình 3: Thực tế vs Dự đoán (2 biến)</h4>
-            <div class="h-60 relative"><canvas id="healthChartModel3"></canvas></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-700">Thấp nhất (Min)</div>
+            <div id="abcStatMin" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">3,695.0130</div>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="text-xs font-bold text-blue-900">Độ lệch chuẩn (Std)</div>
+            <div id="abcStatStd" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">13,537.5413</div>
           </div>
         </div>
 
-        <!-- Full 18-row Health Table -->
+        <!-- Module 3: Biểu đồ -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="h-72 sm:h-96 relative">
+            <canvas id="abcStockChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Module 2: Bảng số liệu thống kê -->
         <div class="space-y-2.5">
-          <h3 class="text-base sm:text-lg font-bold text-white">Bảng dữ liệu đầy đủ 18 mẫu (<code class="text-sky-300">health.csv</code>)</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-800">
-            <table class="w-full text-center border-collapse text-xs sm:text-sm">
-              <thead class="bg-slate-900 text-slate-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Module 2: Bảng số liệu thống kê (abc-36.csv — 365 ngày)</h3>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="abcPagePrev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Trước</button>
+              <span id="abcPageLbl" class="font-mono font-bold text-slate-700">Trang 1 / 37</span>
+              <button id="abcPageNext" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Sau</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-blue-900 text-white font-bold">
                 <tr>
-                  <th class="py-2.5 px-3">STT</th>
-                  <th class="py-2.5 px-3">Tuổi (age)</th>
-                  <th class="py-2.5 px-3">BMI (bmi)</th>
-                  <th class="py-2.5 px-3">Cholesterol (chol)</th>
-                  <th class="py-2.5 px-3 text-purple-300">Dự đoán 2 biến</th>
+                  <th class="py-2 px-3">Ngày</th>
+                  <th class="py-2 px-3">Cột 1</th>
+                  <th class="py-2 px-3">Cột 2</th>
+                  <th class="py-2 px-3">Cột 3</th>
+                  <th class="py-2 px-3">Cột 4</th>
+                  <th class="py-2 px-3">Cột 5</th>
+                  <th class="py-2 px-3">Cột 6</th>
+                  <th class="py-2 px-3">Cột 7</th>
+                  <th class="py-2 px-3 bg-amber-700">TB 7 cột</th>
                 </tr>
               </thead>
-              <tbody id="healthTableBody" class="divide-y divide-slate-800/80 font-mono"></tbody>
+              <tbody id="abcTableRows" class="divide-y divide-slate-100 font-mono text-slate-800"></tbody>
             </table>
           </div>
         </div>
-      </div>
 
-      <!-- Interactive IPyWidgets Simulators on Web -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
-            4.3. Ứng dụng Interactive Widgets (IPyWidgets)
-          </span>
-          <h3 class="text-xl font-bold text-white mt-2">
-            Công cụ tính chỉ số BMI &amp; Phỏng đoán lượng Cholesterol trực tiếp
-          </h3>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Widget 1: BMI & Health Risk -->
-          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
-            <h4 class="text-base font-bold text-sky-300">1. Widget tính BMI &amp; Phân loại rủi ro sức khỏe</h4>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="bmiHeightInput" class="block text-xs font-semibold text-slate-300 mb-1">Chiều cao (cm)</label>
-                <input id="bmiHeightInput" type="number" min="100" max="230" step="0.5" value="170" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2 text-white font-mono focus:outline-none focus:border-sky-400" />
-              </div>
-              <div>
-                <label for="bmiWeightInput" class="block text-xs font-semibold text-slate-300 mb-1">Cân nặng (kg)</label>
-                <input id="bmiWeightInput" type="number" min="25" max="250" step="0.5" value="65" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2 text-white font-mono focus:outline-none focus:border-sky-400" />
-              </div>
-            </div>
-
-            <button id="btnCalcBmi" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition cursor-pointer">
-              Tính chỉ số BMI &amp; Phân loại rủi ro
-            </button>
-
-            <div id="bmiResultBox" class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1 text-sm">
-              <div class="text-slate-400 text-xs">Kết quả phân tích:</div>
-              <div id="bmiValueText" class="text-xl font-extrabold font-mono text-sky-300">BMI = 22.49</div>
-              <div id="bmiCategoryText" class="font-semibold text-emerald-300">Bình thường (Normal) – Rủi ro Trung bình</div>
-            </div>
-
-            <!-- Standard Risk Table -->
-            <div class="overflow-x-auto rounded-xl border border-slate-800 text-xs">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-950 text-slate-400">
-                  <tr>
-                    <th class="py-2 px-3">Ngưỡng BMI</th>
-                    <th class="py-2 px-3">Phân loại</th>
-                    <th class="py-2 px-3">Mức rủi ro</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/70 text-slate-300">
-                  <tr><td class="py-1.5 px-3 font-mono">&lt; 18.5</td><td class="py-1.5 px-3">Gầy (Underweight)</td><td class="py-1.5 px-3 text-sky-300">Rủi ro Thấp</td></tr>
-                  <tr><td class="py-1.5 px-3 font-mono">18.5 – 24.9</td><td class="py-1.5 px-3">Bình thường (Normal)</td><td class="py-1.5 px-3 text-emerald-300">Rủi ro Trung bình</td></tr>
-                  <tr><td class="py-1.5 px-3 font-mono">25.0 – 29.9</td><td class="py-1.5 px-3">Thừa cân (Overweight)</td><td class="py-1.5 px-3 text-amber-300">Rủi ro Tăng nhẹ</td></tr>
-                  <tr><td class="py-1.5 px-3 font-mono">30.0 – 34.9</td><td class="py-1.5 px-3">Béo phì độ I</td><td class="py-1.5 px-3 text-orange-300">Rủi ro Trung bình</td></tr>
-                  <tr><td class="py-1.5 px-3 font-mono">35.0 – 39.9</td><td class="py-1.5 px-3">Béo phì độ II</td><td class="py-1.5 px-3 text-rose-400">Rủi ro Nặng</td></tr>
-                  <tr><td class="py-1.5 px-3 font-mono">≥ 40.0</td><td class="py-1.5 px-3">Béo phì độ III</td><td class="py-1.5 px-3 text-red-400">Rủi ro Rất nặng</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Widget 2: Cholesterol Predictor -->
-          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
-            <div class="space-y-4">
-              <h4 class="text-base font-bold text-emerald-300">2. Widget phỏng đoán lượng Cholesterol (Mô hình 2 biến)</h4>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label for="cholAgeInput" class="block text-xs font-semibold text-slate-300 mb-1">Tuổi</label>
-                  <input id="cholAgeInput" type="number" min="10" max="110" step="1" value="35" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-400" />
-                </div>
-                <div>
-                  <label for="cholHeightInput" class="block text-xs font-semibold text-slate-300 mb-1">Chiều cao (cm)</label>
-                  <input id="cholHeightInput" type="number" min="100" max="230" step="0.5" value="170" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-400" />
-                </div>
-                <div>
-                  <label for="cholWeightInput" class="block text-xs font-semibold text-slate-300 mb-1">Cân nặng (kg)</label>
-                  <input id="cholWeightInput" type="number" min="25" max="250" step="0.5" value="65" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-400" />
-                </div>
-              </div>
-
-              <button id="btnPredictChol" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">
-                Phỏng đoán lượng Cholesterol
-              </button>
-
-              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-sm">
-                <div class="text-slate-400 text-xs">Công thức hồi quy 2 biến:</div>
-                <div class="font-mono text-xs text-purple-300">
-                  Chol = 0.0541 * Age + 0.0334 * BMI + 0.4555
-                </div>
-                <div id="cholDerivedBmi" class="text-xs font-mono text-slate-300 pt-1">
-                  BMI tính được: 22.49 | Tuổi: 35
-                </div>
-                <div id="cholPredictionValue" class="text-2xl font-extrabold font-mono text-emerald-300 pt-1">
-                  Cholesterol dự đoán ≈ 3.10
-                </div>
-              </div>
-            </div>
-
-            <div class="flex justify-end pt-2">
-              <button onclick="copyCode('pythonHealthCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
-                Sao chép mã Python Hồi quy &amp; IPyWidgets
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Python Code for Health Regression & IPyWidgets -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
-          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            health_regression_ipywidgets.py
-          </div>
-          <pre class="p-4 overflow-x-auto"><code id="pythonHealthCode">import pandas as pd
-import numpy as np
-from sklearn.linear_model import LinearRegression
-import ipywidgets as widgets
-from IPython.display import display
-
-# 1. Tiền xử lý dữ liệu health.csv
-df_health = pd.read_csv("health.csv")
-print(df_health.head())
-print("\nMa trận tương quan:\n", df_health.corr())
-
-# 2. Huấn luyện 3 mô hình hồi quy tuyến tính (scikit-learn)
-# Trường hợp 1: Chol theo Age
-m1 = LinearRegression().fit(df_health[["age"]], df_health["chol"])
-print(f"1. Chol = {m1.coef_[0]:.4f} * Age + {m1.intercept_:.4f} (R2={m1.score(df_health[['age']], df_health['chol']):.4f})")
-
-# Trường hợp 2: Chol theo BMI
-m2 = LinearRegression().fit(df_health[["bmi"]], df_health["chol"])
-print(f"2. Chol = {m2.coef_[0]:.4f} * BMI + {m2.intercept_:.4f} (R2={m2.score(df_health[['bmi']], df_health['chol']):.4f})")
-
-# Trường hợp 3: Chol theo 2 biến Age và BMI
-m3 = LinearRegression().fit(df_health[["age", "bmi"]], df_health["chol"])
-print(f"3. Chol = {m3.coef_[0]:.4f} * Age + {m3.coef_[1]:.4f} * BMI + {m3.intercept_:.4f} (R2={m3.score(df_health[['age', 'bmi']], df_health['chol']):.4f})")
-
-# 3. Widget tính BMI &amp; phân loại rủi ro
-h_w = widgets.FloatText(value=170.0, description="Chiều cao (cm):")
-w_w = widgets.FloatText(value=65.0, description="Cân nặng (kg):")
-btn_bmi = widgets.Button(description="Tính chỉ số BMI", button_style="info")
-out_bmi = widgets.Output()
-
-def phan_loai_bmi(bmi):
-    if bmi &lt; 18.5: return "Gầy (Underweight) – Rủi ro Thấp"
-    elif bmi &lt; 25.0: return "Bình thường (Normal) – Rủi ro Trung bình"
-    elif bmi &lt; 30.0: return "Thừa cân (Overweight) – Rủi ro Tăng nhẹ"
-    elif bmi &lt; 35.0: return "Béo phì độ I – Rủi ro Trung bình"
-    elif bmi &lt; 40.0: return "Béo phì độ II – Rủi ro Nặng"
-    else: return "Béo phì độ III – Rủi ro Rất nặng"
-
-def on_calc_bmi(b):
-    with out_bmi:
-        out_bmi.clear_output()
-        bmi_val = w_w.value / ((h_w.value / 100.0) ** 2)
-        print(f"BMI = {bmi_val:.2f} | {phan_loai_bmi(bmi_val)}")
-
-btn_bmi.on_click(on_calc_bmi)
-display(h_w, w_w, btn_bmi, out_bmi)</code></pre>
+        <!-- 3.3 Đánh giá và phân tích xu hướng biến động giá -->
+        <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-1.5 text-sm text-slate-700">
+          <h3 class="font-extrabold text-blue-950">3.3. Đánh giá và phân tích xu hướng biến động giá</h3>
+          <p>
+            Chuỗi dữ liệu 365 ngày phản ánh rõ đặc tính biến động của thị trường tài chính với các nhịp tăng giảm đan xen và các điểm cực trị rõ nét. Việc kết hợp <code class="text-xs bg-white px-1 rounded border">IPyWidgets</code> với các thư viện tính toán và trực quan hóa giúp đối chiếu trực tiếp biên độ biến động giá với thanh khoản/khối lượng giao dịch.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: KINH TẾ VĨ MÔ VN (CHƯƠNG 5 - NỘI DUNG 4)                      -->
+    <!-- TAB: 4. HỒI QUY DỰ ĐOÁN SỨC KHỎE                                     -->
     <!-- ===================================================================== -->
-    <section id="panel-macro" class="tab-panel hidden space-y-8">
-      <!-- Intro & Macro KPIs -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
-              Chương 5 — Nội dung 4
-            </span>
-            <h2 class="text-2xl font-bold text-white mt-2">
-              5.1. Trực quan hóa &amp; phân tích dữ liệu kinh tế vĩ mô Việt Nam
-            </h2>
-            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Dữ liệu bao gồm chuỗi <strong>Tăng trưởng GDP (1985–2024)</strong> và chuỗi <strong>Tỷ lệ lạm phát (1996–2024)</strong>, đồng bộ trên <strong>29 năm trùng khớp (1996–2024)</strong>.
-            </p>
-          </div>
-          <button onclick="copyCode('pythonMacroCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start">
-            Sao chép mã Python tiếng Việt
-          </button>
+    <section id="panel-ch4" class="tab-panel hidden space-y-6">
+      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-blue-950">4. Xây dựng mô hình hồi quy tuyến tính dự đoán sức khỏe</h2>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+            <strong>4.1. Tiền xử lý và phân tích dữ liệu:</strong> Tệp <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">health.csv</code> gồm <strong>18 bản ghi</strong> với 3 thuộc tính: <strong>Tuổi (age)</strong>, <strong>Chỉ số khối cơ thể (bmi)</strong> và <strong>Nồng độ cholesterol (chol)</strong>. Cả <code class="text-xs">age</code> và <code class="text-xs">bmi</code> đều tương quan đồng biến với <code class="text-xs">chol</code>.
+          </p>
         </div>
 
-        <!-- Macro Statistical KPIs -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-slate-400">Tăng trưởng GDP (1996–2024)</div>
-            <div class="text-xl font-extrabold font-mono text-sky-300 mt-1">TB: 6.43%</div>
-            <div class="text-xs text-slate-400 font-mono mt-0.5">Min: 2.6% (2021) • Max: 9.3% (1996)</div>
+        <!-- Bảng đầy đủ 18 dòng health.csv -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-center border-collapse text-xs sm:text-sm">
+            <thead class="bg-blue-900 text-white font-bold">
+              <tr>
+                <th class="py-2 px-3">STT</th>
+                <th class="py-2 px-3">Tuổi (age)</th>
+                <th class="py-2 px-3">BMI (bmi)</th>
+                <th class="py-2 px-3">Cholesterol (chol)</th>
+                <th class="py-2 px-3 bg-amber-700">Dự đoán (2 biến)</th>
+              </tr>
+            </thead>
+            <tbody id="healthTableRows" class="divide-y divide-slate-100 font-mono text-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- 4.2 Xây dựng mô hình học máy -->
+        <div class="space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-blue-900">4.2. Xây dựng mô hình học máy (Scikit-learn LinearRegression)</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-blue-950">Trường hợp 1: Chol theo Tuổi</div>
+              <div class="font-mono font-bold text-blue-900 bg-white p-2 rounded border border-blue-100">
+                Chol = 0.0578 * Age + 1.0892
+              </div>
+              <p class="text-slate-600">Các điểm dữ liệu bám sát đường xu hướng tăng dần theo tuổi (R² = 0.8775).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-blue-950">Trường hợp 2: Chol theo BMI</div>
+              <div class="font-mono font-bold text-amber-900 bg-white p-2 rounded border border-amber-200">
+                Chol = 0.2641 * BMI - 2.8319
+              </div>
+              <p class="text-slate-600">Hệ số góc dương (0.2641) cho thấy BMI tác động tăng rõ rệt đến cholesterol (R² = 0.4808).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-blue-950">Trường hợp 3: Chol hàm 2 biến (Age &amp; BMI)</div>
+              <div class="font-mono font-bold text-blue-950 bg-white p-2 rounded border border-blue-200">
+                Chol = 0.0541*Age + 0.0334*BMI + 0.4555
+              </div>
+              <p class="text-slate-600">Điểm thực tế vs dự đoán quy tụ sát đường y = x, độ chính xác cao nhất (R² = 0.8815).</p>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-slate-400">Tỷ lệ lạm phát (1996–2024)</div>
-            <div class="text-xl font-extrabold font-mono text-rose-400 mt-1">TB: 5.61%</div>
-            <div class="text-xs text-slate-400 font-mono mt-0.5">Min: -1.7% (2000) • Max: 23.1% (2008)</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-slate-400">Số năm quan sát đồng bộ</div>
-            <div class="text-xl font-extrabold font-mono text-emerald-300 mt-1">29 Năm</div>
-            <div class="text-xs text-slate-400 mt-0.5">Giai đoạn trùng khớp 1996 – 2024</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div class="text-slate-400">Tương quan tổng thể (r)</div>
-            <div class="text-xl font-extrabold font-mono text-amber-300 mt-1">r ≈ -0.023</div>
-            <div class="text-xs text-slate-400 mt-0.5">Quan hệ phi tuyến / phụ thuộc chu kỳ</div>
+
+          <!-- 3 Biểu đồ hồi quy Chart.js -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-blue-950 mb-2">Hình 4.1: Cholesterol theo Tuổi</div>
+              <div class="h-56 relative"><canvas id="regAgeChart"></canvas></div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-blue-950 mb-2">Hình 4.2: Cholesterol theo BMI</div>
+              <div class="h-56 relative"><canvas id="regBmiChart"></canvas></div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-blue-950 mb-2">Hình 4.3: Thực tế so với Dự đoán (2 biến)</div>
+              <div class="h-56 relative"><canvas id="regBothChart"></canvas></div>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive Chart.js Visualizations -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="lg:col-span-2 p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="text-sm sm:text-base font-bold text-white">Biểu đồ tương tác GDP &amp; Lạm phát Việt Nam</h3>
-              <div class="flex gap-1.5">
-                <button data-macro-mode="dual" class="macro-mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 cursor-pointer">Xu hướng kép</button>
-                <button data-macro-mode="combo" class="macro-mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Kết hợp Cột &amp; Đường</button>
+        <!-- 4.3 Ứng dụng Interactive Widgets -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border-2 border-blue-900/15 space-y-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-blue-900">4.3. Ứng dụng Interactive Widgets</h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Công cụ 1: Tính chỉ số BMI -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+              <h4 class="font-extrabold text-blue-950 text-sm sm:text-base">1. Công cụ tính chỉ số BMI</h4>
+              <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div>
+                  <label for="bmiHeightCm" class="block font-semibold text-slate-700 mb-1">Chiều cao (cm):</label>
+                  <input id="bmiHeightCm" type="number" min="100" max="230" step="0.5" value="170" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono" />
+                </div>
+                <div>
+                  <label for="bmiWeightKg" class="block font-semibold text-slate-700 mb-1">Cân nặng (kg):</label>
+                  <input id="bmiWeightKg" type="number" min="25" max="220" step="0.5" value="65" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono" />
+                </div>
+              </div>
+              <button id="calcBmiBtn" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                Tính chỉ số BMI
+              </button>
+              <div id="bmiResultBox" class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-slate-800">
+                BMI: <strong id="bmiValOut" class="font-mono text-blue-950">22.49</strong> — Phân loại: <strong id="bmiCatOut" class="text-emerald-700">Bình thường</strong>
               </div>
             </div>
-            <div class="h-72 relative"><canvas id="macroMainChart"></canvas></div>
-          </div>
 
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-sm sm:text-base font-bold text-white mb-3">Tương quan Lạm phát vs GDP (1996–2024)</h3>
-            <div class="h-72 relative"><canvas id="macroScatterChart"></canvas></div>
+            <!-- Công cụ 2: Phỏng đoán lượng Cholesterol -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+              <h4 class="font-extrabold text-amber-900 text-sm sm:text-base">2. Công cụ phỏng đoán lượng Cholesterol</h4>
+              <div class="grid grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                <div>
+                  <label for="cholAgeInp" class="block font-semibold text-slate-700 mb-1">Tuổi:</label>
+                  <input id="cholAgeInp" type="number" min="1" max="120" value="35" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono" />
+                </div>
+                <div>
+                  <label for="cholHeightInp" class="block font-semibold text-slate-700 mb-1">Chiều cao (cm):</label>
+                  <input id="cholHeightInp" type="number" min="100" max="230" step="0.5" value="170" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono" />
+                </div>
+                <div>
+                  <label for="cholWeightInp" class="block font-semibold text-slate-700 mb-1">Cân nặng (kg):</label>
+                  <input id="cholWeightInp" type="number" min="25" max="220" step="0.5" value="65" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono" />
+                </div>
+              </div>
+              <button id="predictCholBtn" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                Phỏng đoán Cholesterol
+              </button>
+              <div id="cholResultBox" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-800">
+                BMI tính được: <strong id="cholCalcBmi" class="font-mono">22.49</strong> • Cholesterol dự đoán: <strong id="cholPredOut" class="font-mono text-amber-950 text-base">3.10</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Two Separate Tables (Table 5.1 & Table 5.2) + LaTeX Export -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-white">5.2. Bảng 5.1 (Tăng trưởng GDP) &amp; Bảng 5.2 (Tỷ lệ Lạm phát)</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Trình bày tách biệt hai bảng số liệu chuẩn mực và cung cấp mã LaTeX để chèn nhanh vào báo cáo.</p>
-          </div>
-          <button onclick="copyCode('latexMacroTablesCode')" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 text-xs font-semibold transition cursor-pointer">
-            Sao chép mã LaTeX 2 bảng
-          </button>
+    <!-- ===================================================================== -->
+    <!-- TAB: 5. KINH TẾ VĨ MÔ VIỆT NAM                                        -->
+    <!-- ===================================================================== -->
+    <section id="panel-ch5" class="tab-panel hidden space-y-6">
+      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-blue-950">5. Trực quan hóa và phân tích dữ liệu kinh tế vĩ mô Việt Nam</h2>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+            <strong>5.1. Giới thiệu và tiền xử lý toàn bộ dữ liệu:</strong> Sử dụng hai chuỗi thời gian <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">vietnam_gdp_growth_1985_2024.csv</code> (tăng trưởng GDP 1985–2024, 40 năm) và <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">vietnam_inflation_1996_2024.csv</code> (tỷ lệ lạm phát 1996–2024, 29 năm). Dữ liệu được nạp bằng <code class="text-xs">Pandas</code>, chuẩn hóa cột và đồng bộ giai đoạn trùng khớp <strong>1996–2024</strong> (29 năm).
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <!-- Table 5.1: GDP 1985-2024 -->
-          <div class="space-y-2">
-            <h4 class="text-sm font-bold text-sky-300">Bảng 5.1: Tốc độ tăng trưởng GDP của Việt Nam (1985 – 2024)</h4>
-            <div class="overflow-x-auto rounded-xl border border-slate-800 max-h-96">
+        <!-- 5.2 Thống kê dữ liệu qua các bảng số liệu -->
+        <div class="space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-blue-900">5.2. Thống kê dữ liệu qua các bảng số liệu</h3>
+
+          <div class="space-y-1.5">
+            <div class="text-xs sm:text-sm font-bold text-blue-950">Bảng 5.1: Tốc độ tăng trưởng GDP của Việt Nam giai đoạn 1985 – 2024</div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
               <table class="w-full text-center border-collapse text-xs">
-                <thead class="bg-slate-900 text-slate-300 sticky top-0">
+                <thead class="bg-blue-900 text-white font-bold">
                   <tr>
                     <th class="py-2 px-2">Năm</th><th class="py-2 px-2">GDP (%)</th>
-                    <th class="py-2 px-2 border-l border-slate-800">Năm</th><th class="py-2 px-2">GDP (%)</th>
-                    <th class="py-2 px-2 border-l border-slate-800">Năm</th><th class="py-2 px-2">GDP (%)</th>
-                    <th class="py-2 px-2 border-l border-slate-800">Năm</th><th class="py-2 px-2">GDP (%)</th>
+                    <th class="py-2 px-2 border-l border-blue-700">Năm</th><th class="py-2 px-2">GDP (%)</th>
+                    <th class="py-2 px-2 border-l border-blue-700">Năm</th><th class="py-2 px-2">GDP (%)</th>
+                    <th class="py-2 px-2 border-l border-blue-700">Năm</th><th class="py-2 px-2">GDP (%)</th>
                   </tr>
                 </thead>
-                <tbody id="tableGdpBody" class="divide-y divide-slate-800/70 font-mono"></tbody>
+                <tbody id="macroGdpRows" class="divide-y divide-slate-100 font-mono text-slate-800"></tbody>
               </table>
             </div>
+            <div class="text-[11px] italic text-slate-500">Nguồn: Tổng hợp từ tệp dữ liệu vietnam_gdp_growth_1985_2024.csv.</div>
           </div>
 
-          <!-- Table 5.2: Inflation 1996-2024 -->
-          <div class="space-y-2">
-            <h4 class="text-sm font-bold text-rose-300">Bảng 5.2: Tỷ lệ lạm phát tại Việt Nam (1996 – 2024)</h4>
-            <div class="overflow-x-auto rounded-xl border border-slate-800 max-h-96">
+          <div class="space-y-1.5 pt-2">
+            <div class="text-xs sm:text-sm font-bold text-blue-950">Bảng 5.2: Tỷ lệ lạm phát tại Việt Nam giai đoạn 1996 – 2024</div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
               <table class="w-full text-center border-collapse text-xs">
-                <thead class="bg-slate-900 text-slate-300 sticky top-0">
+                <thead class="bg-amber-800 text-white font-bold">
                   <tr>
                     <th class="py-2 px-2">Năm</th><th class="py-2 px-2">Lạm phát (%)</th>
-                    <th class="py-2 px-2 border-l border-slate-800">Năm</th><th class="py-2 px-2">Lạm phát (%)</th>
-                    <th class="py-2 px-2 border-l border-slate-800">Năm</th><th class="py-2 px-2">Lạm phát (%)</th>
+                    <th class="py-2 px-2 border-l border-amber-700">Năm</th><th class="py-2 px-2">Lạm phát (%)</th>
+                    <th class="py-2 px-2 border-l border-amber-700">Năm</th><th class="py-2 px-2">Lạm phát (%)</th>
                   </tr>
                 </thead>
-                <tbody id="tableInfBody" class="divide-y divide-slate-800/70 font-mono"></tbody>
+                <tbody id="macroInfRows" class="divide-y divide-slate-100 font-mono text-slate-800"></tbody>
               </table>
             </div>
+            <div class="text-[11px] italic text-slate-500">Nguồn: Tổng hợp từ tệp dữ liệu vietnam_inflation_1996_2024.csv.</div>
           </div>
         </div>
 
-        <!-- LaTeX Source Block -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
-          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            bang_5_1_va_5_2_kinh_te_vi_mo.tex
+        <!-- 5.3 Trực quan hóa dữ liệu -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-blue-900">5.3. Trực quan hóa dữ liệu (1996 – 2024)</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button data-mchart="dual" class="mchart-btn px-3 py-1.5 rounded-xl font-bold bg-blue-900 text-white cursor-pointer">
+                Xu hướng kép (Line)
+              </button>
+              <button data-mchart="combo" class="mchart-btn px-3 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 cursor-pointer">
+                Kết hợp Cột GDP &amp; Lạm phát
+              </button>
+              <button data-mchart="scatter" class="mchart-btn px-3 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 cursor-pointer">
+                Phân tán &amp; Hồi quy
+              </button>
+            </div>
           </div>
-          <pre class="p-4 overflow-x-auto"><code id="latexMacroTablesCode">\begin{table}[htbp]
-    \centering
-    \caption{Tốc độ tăng trưởng GDP của Việt Nam giai đoạn 1985 -- 2024}
-    \label{tab:gdp_growth_vn}
-    \renewcommand{\arraystretch}{1.25}
-    \setlength{\tabcolsep}{7pt}
-    \rowcolors{2}{gray!10}{white}
-    \begin{tabular}{c c | c c | c c | c c}
-        \toprule
-        \rowcolor{gray!25}
-        \textbf{Năm} &amp; \textbf{GDP (\%)} &amp; \textbf{Năm} &amp; \textbf{GDP (\%)} &amp; \textbf{Năm} &amp; \textbf{GDP (\%)} &amp; \textbf{Năm} &amp; \textbf{GDP (\%)} \\
-        \midrule
-        \textbf{1985} &amp; 3.8 &amp; \textbf{1995} &amp; 9.5 &amp; \textbf{2005} &amp; 7.6 &amp; \textbf{2015} &amp; 7.0 \\
-        \textbf{1986} &amp; 2.8 &amp; \textbf{1996} &amp; 9.3 &amp; \textbf{2006} &amp; 7.0 &amp; \textbf{2016} &amp; 6.7 \\
-        \textbf{1987} &amp; 3.6 &amp; \textbf{1997} &amp; 8.2 &amp; \textbf{2007} &amp; 7.1 &amp; \textbf{2017} &amp; 6.9 \\
-        \textbf{1988} &amp; 5.1 &amp; \textbf{1998} &amp; 5.8 &amp; \textbf{2008} &amp; 5.7 &amp; \textbf{2018} &amp; 7.5 \\
-        \textbf{1989} &amp; 7.4 &amp; \textbf{1999} &amp; 4.8 &amp; \textbf{2009} &amp; 5.4 &amp; \textbf{2019} &amp; 7.4 \\
-        \textbf{1990} &amp; 5.1 &amp; \textbf{2000} &amp; 6.8 &amp; \textbf{2010} &amp; 6.4 &amp; \textbf{2020} &amp; 2.9 \\
-        \textbf{1991} &amp; 5.8 &amp; \textbf{2001} &amp; 6.2 &amp; \textbf{2011} &amp; 6.4 &amp; \textbf{2021} &amp; 2.6 \\
-        \textbf{1992} &amp; 8.7 &amp; \textbf{2002} &amp; 6.3 &amp; \textbf{2012} &amp; 5.5 &amp; \textbf{2022} &amp; 8.5 \\
-        \textbf{1993} &amp; 8.1 &amp; \textbf{2003} &amp; 6.9 &amp; \textbf{2013} &amp; 5.6 &amp; \textbf{2023} &amp; 5.1 \\
-        \textbf{1994} &amp; 8.8 &amp; \textbf{2004} &amp; 7.5 &amp; \textbf{2014} &amp; 6.4 &amp; \textbf{2024} &amp; 7.1 \\
-        \bottomrule
-    \end{tabular}
-\end{table}</code></pre>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="h-72 sm:h-96 relative">
+              <canvas id="macroMainChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.4 Phân tích kinh tế vĩ mô và thảo luận kết quả -->
+        <div class="space-y-2.5">
+          <h3 class="text-base sm:text-lg font-extrabold text-blue-900">5.4. Phân tích kinh tế vĩ mô và thảo luận kết quả</h3>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Giai đoạn 1996 – 2006:</strong> Tăng trưởng ổn định đầu kỳ, GDP duy trì mức tăng cao (thường xuyên trên 6%–9%), lạm phát được kiểm soát và có giảm phát nhẹ năm 2000 (-1.7%) và 2001 (-0.4%).</li>
+            <li><strong>Giai đoạn 2007 – 2012:</strong> Bất ổn vĩ mô và đỉnh lạm phát phi mã do khủng hoảng tài chính toàn cầu, lạm phát vọt lên <strong>23.1% (2008)</strong> và <strong>18.7% (2011)</strong>, làm chững tốc độ tăng trưởng GDP.</li>
+            <li><strong>Giai đoạn 2013 – 2019:</strong> Tái cơ cấu và kiềm chế lạm phát ổn định dưới ngưỡng 4% từ năm 2014 trở đi, hỗ trợ kinh tế phục hồi tăng trưởng đều đặn.</li>
+            <li><strong>Giai đoạn 2020 – 2024:</strong> Đại dịch COVID-19 khiến GDP năm 2021 xuống <strong>2.6%</strong>, sau đó phục hồi mạnh mẽ đạt <strong>8.5% (2022)</strong> và <strong>7.1% (2024)</strong> trong khi lạm phát giữ ở mức an toàn.</li>
+          </ul>
         </div>
       </div>
+    </section>
 
-      <!-- Analysis Periods & Visual Gallery -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <h3 class="text-xl font-bold text-white">5.3. Phân tích kinh tế vĩ mô theo từng giai đoạn (1996 – 2024)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h4 class="font-bold text-sky-300">Giai đoạn 1996 – 2006: Tăng trưởng cao &amp; lạm phát thấp</h4>
-            <p class="mt-1 leading-relaxed">
-              Tăng trưởng GDP duy trì nhịp độ cao (phổ biến từ 6.2% đến 9.3%), trong khi lạm phát giữ ở mức thấp và ổn định; đặc biệt năm 2000 (-1.7%) và 2001 (-0.4%) ghi nhận giảm phát nhẹ.
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h4 class="font-bold text-rose-300">Giai đoạn 2007 – 2012: Đỉnh lạm phát &amp; điều chỉnh vĩ mô</h4>
-            <p class="mt-1 leading-relaxed">
-              Lạm phát tăng vọt lên mức kỷ lục <strong>23.1% (năm 2008)</strong> và <strong>18.7% (năm 2011)</strong> do khủng hoảng toàn cầu và cú sốc giá cả, kéo tăng trưởng GDP chững lại ở mức 5.4% – 6.4%.
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h4 class="font-bold text-emerald-300">Giai đoạn 2013 – 2019: Ổn định vĩ mô bền vững</h4>
-            <p class="mt-1 leading-relaxed">
-              Chính sách điều hành phối hợp chặt chẽ giúp lạm phát duy trì dưới 4.1% (chỉ 0.6% năm 2015), tạo nền tảng để GDP tăng trưởng đều đặn 5.6% – 7.5%.
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h4 class="font-bold text-amber-300">Giai đoạn 2020 – 2024: Cú sốc đại dịch &amp; phục hồi</h4>
-            <p class="mt-1 leading-relaxed">
-              Năm 2021 GDP chạm đáy <strong>2.6%</strong> do đại dịch COVID-19 nhưng lạm phát vẫn thấp (1.8%); sau đó kinh tế phục hồi mạnh với GDP <strong>8.5% (2022)</strong> và <strong>7.1% (2024)</strong> trong khi lạm phát kiểm soát gọn quanh 3.2% – 3.6%.
-            </p>
-          </div>
-        </div>
-
-        <!-- Embedded Analysis Figures Reference Cards -->
+    <!-- ===================================================================== -->
+    <!-- TAB: KẾT LUẬN & TÀI LIỆU THAM KHẢO                                  -->
+    <!-- ===================================================================== -->
+    <section id="panel-conclusion" class="tab-panel hidden space-y-6">
+      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
         <div class="space-y-3">
-          <h4 class="text-base font-bold text-white">Danh mục biểu đồ phân tích xuất từ chương trình</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div class="font-mono text-sky-300 font-semibold">bieu_do_1_toan_bo_xu_huong.png</div>
-              <p class="text-slate-400">Đường xu hướng kép GDP &amp; Lạm phát (1996–2024).</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div class="font-mono text-indigo-300 font-semibold">bieu_do_2_toan_bo_ket_hop.png</div>
-              <p class="text-slate-400">Biểu đồ kết hợp cột GDP và đường Lạm phát.</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div class="font-mono text-emerald-300 font-semibold">bieu_do_3_toan_bo_tuong_quan.png</div>
-              <p class="text-slate-400">Biểu đồ phân tán &amp; hồi quy tương quan (r ≈ -0.023).</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div class="font-mono text-rose-300 font-semibold">gdp_inflation_vietnam.png</div>
-              <p class="text-slate-400">Biểu đồ đối chiếu quan hệ GDP và Lạm phát Việt Nam.</p>
-            </div>
-          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-blue-950 uppercase">Kết luận</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Quá trình nghiên cứu và thực hiện đề tài tiểu luận đã giúp hệ thống hóa toàn diện kiến thức lập trình chuyên sâu, vận dụng các thư viện cốt lõi của Python để giải quyết bốn bài toán ứng dụng:
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Mô phỏng vật lý:</strong> Dùng <code class="text-xs bg-slate-100 px-1 rounded">NumPy</code> và module hoạt họa mô phỏng chuyển động Brown và bước ngẫu nhiên trong hộp kín, thiết lập điều kiện biên va chạm đàn hồi và xuất video <code class="text-xs bg-slate-100 px-1 rounded">brownian.mp4</code>.</li>
+            <li><strong>Phân tích tài chính tương tác:</strong> Xây dựng bảng điều khiển bằng <code class="text-xs bg-slate-100 px-1 rounded">IPyWidgets</code> dựa trên dữ liệu <code class="text-xs bg-slate-100 px-1 rounded">abc-36.csv</code> với bộ lọc, bảng thống kê và biểu đồ biến động giá 365 ngày.</li>
+            <li><strong>Mô hình học máy dự đoán sức khỏe:</strong> Dùng <code class="text-xs bg-slate-100 px-1 rounded">Scikit-learn</code> huấn luyện hồi quy tuyến tính đơn biến và đa biến cho tuổi, BMI và cholesterol, kết hợp widget tính BMI và phỏng đoán cholesterol.</li>
+            <li><strong>Trực quan hóa và phân tích kinh tế vĩ mô:</strong> Dùng <code class="text-xs bg-slate-100 px-1 rounded">Pandas</code> và <code class="text-xs bg-slate-100 px-1 rounded">Seaborn</code> xử lý chuỗi thời gian Việt Nam, vẽ biểu đồ xu hướng/kết hợp và phân tích quan hệ giữa tỷ lệ lạm phát và tăng trưởng GDP.</li>
+          </ul>
         </div>
 
-        <!-- Vietnamese Python Code Reading Full Files -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
-          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            phan_tich_kinh_te_vi_mo_vn.py
-          </div>
-          <pre class="p-4 overflow-x-auto"><code id="pythonMacroCode">import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
+        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5 text-sm text-slate-700">
+          <h3 class="font-extrabold text-amber-950">Định hướng cải tiến &amp; mở rộng</h3>
+          <p>
+            Mở rộng mô phỏng 3D với va chạm liên hạt và đo đường cong khuếch tán thực nghiệm; bổ sung chỉ báo kỹ thuật tài chính cho bảng điều khiển cổ phiếu; mở rộng quy mô mẫu y tế và thử nghiệm thêm mô hình dự báo kinh tế vĩ mô nâng cao.
+          </p>
+        </div>
 
-# 1. Đọc toàn bộ dữ liệu từ hai tệp CSV kinh tế vĩ mô
-df_gdp = pd.read_csv('vietnam_gdp_growth_1985_2024.csv')
-df_inf = pd.read_csv('vietnam_inflation_1996_2024.csv')
-
-# 2. Chuẩn hóa tên cột sang tiếng Việt
-df_gdp.columns = ['Nam', 'Tang_truong_GDP']
-df_inf.columns = ['Nam', 'Ty_le_lam_phat']
-
-# 3. Gộp toàn bộ dữ liệu trùng khớp theo năm (1996 - 2024)
-df = pd.merge(df_gdp.dropna(), df_inf.dropna(), on='Nam', how='inner')
-df['Nam'] = df['Nam'].astype(int)
-df = df.sort_values('Nam').reset_index(drop=True)
-
-print(f"--- Đã đọc toàn bộ {len(df)} dòng dữ liệu vĩ mô (1996 - 2024) ---")
-print(df.to_string())
-
-print("\n--- Thống kê mô tả toàn bộ dữ liệu ---")
-print(df.describe())
-print("Hệ số tương quan GDP & Lạm phát:", df['Tang_truong_GDP'].corr(df['Ty_le_lam_phat']))
-
-sns.set_theme(style="whitegrid", font_scale=1.05)
-
-# Biểu đồ 1: Xu hướng kép toàn bộ dữ liệu
-plt.figure(figsize=(14, 6))
-sns.lineplot(data=df, x='Nam', y='Tang_truong_GDP', marker='o', linewidth=2.5,
-             color='#1f77b4', label='Tăng trưởng GDP (%)')
-sns.lineplot(data=df, x='Nam', y='Ty_le_lam_phat', marker='s', linewidth=2.5,
-             color='#d62728', label='Tỷ lệ lạm phát (%)')
-plt.axhline(0, color='gray', linestyle='--', linewidth=1)
-plt.title('Diễn biến toàn bộ Tăng trưởng GDP và Tỷ lệ Lạm phát tại Việt Nam (1996 - 2024)', fontsize=14, fontweight='bold')
-plt.xlabel('Năm')
-plt.ylabel('Tỷ lệ (%)')
-plt.xticks(df['Nam'], rotation=45)
-plt.legend()
-plt.tight_layout()
-plt.savefig('bieu_do_1_toan_bo_xu_huong.png', dpi=300)
-plt.show()
-
-# Biểu đồ 2: Kết hợp cột (GDP) và đường (Lạm phát)
-fig, ax1 = plt.subplots(figsize=(14, 6))
-sns.barplot(data=df, x='Nam', y='Tang_truong_GDP', color='#4c9be8', alpha=0.8, ax=ax1, label='Tăng trưởng GDP (%)')
-ax1.set_xlabel('Năm')
-ax1.set_ylabel('Tăng trưởng GDP (%)', color='#1f77b4', fontweight='bold')
-ax1.tick_params(axis='x', rotation=45)
-
-ax2 = ax1.twinx()
-sns.lineplot(data=df, x=range(len(df)), y='Ty_le_lam_phat', color='#e63946',
-             marker='o', linewidth=2.5, ax=ax2, label='Tỷ lệ lạm phát (%)')
-ax2.set_ylabel('Tỷ lệ lạm phát (%)', color='#e63946', fontweight='bold')
-ax2.grid(False)
-plt.title('Biểu đồ kết hợp toàn bộ dữ liệu: Quy mô Tăng trưởng GDP và Lạm phát Việt Nam', fontsize=14, fontweight='bold')
-fig.tight_layout()
-plt.savefig('bieu_do_2_toan_bo_ket_hop.png', dpi=300)
-plt.show()
-
-# Biểu đồ 3: Phân tán và hồi quy tương quan
-plt.figure(figsize=(9, 6))
-sns.regplot(data=df, x='Ty_le_lam_phat', y='Tang_truong_GDP',
-            scatter_kws={'s': 70, 'color': '#2a9d8f', 'alpha': 0.85},
-            line_kws={'color': '#e76f51', 'linewidth': 2, 'label': 'Đường hồi quy tuyến tính'})
-plt.title('Tương quan toàn bộ giữa Tỷ lệ Lạm phát và Tăng trưởng GDP (1996 - 2024)', fontsize=13, fontweight='bold')
-plt.xlabel('Tỷ lệ lạm phát (%)')
-plt.ylabel('Tăng trưởng GDP (%)')
-plt.legend()
-plt.tight_layout()
-plt.savefig('bieu_do_3_toan_bo_tuong_quan.png', dpi=300)
-plt.show()</code></pre>
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h2 class="text-lg sm:text-xl font-black text-blue-950 uppercase">Tài liệu tham khảo</h2>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+            <li>Tài liệu và bài giảng học phần <em>Lập trình Python nâng cao</em> — TS. Phan Trần Đức Minh, Khoa Toán - Tin, Trường Đại học Sư phạm - Đại học Đà Nẵng.</li>
+            <li>Tài liệu chính thức thư viện <code class="text-xs bg-slate-100 px-1 rounded">NumPy</code>, <code class="text-xs bg-slate-100 px-1 rounded">Pandas</code>, <code class="text-xs bg-slate-100 px-1 rounded">Matplotlib</code>, <code class="text-xs bg-slate-100 px-1 rounded">Seaborn</code>, <code class="text-xs bg-slate-100 px-1 rounded">Scikit-learn</code> và <code class="text-xs bg-slate-100 px-1 rounded">IPyWidgets</code>.</li>
+            <li>Các tập dữ liệu thực hành và thống kê sử dụng trong đồ án: <code class="text-xs bg-slate-100 px-1 rounded">abc-36.csv</code>, <code class="text-xs bg-slate-100 px-1 rounded">health.csv</code>, <code class="text-xs bg-slate-100 px-1 rounded">vietnam_gdp_growth_1985_2024.csv</code> và <code class="text-xs bg-slate-100 px-1 rounded">vietnam_inflation_1996_2024.csv</code>.</li>
+          </ol>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/90 bg-slate-900/70 py-5 px-4 text-center text-xs text-slate-400">
+  <!-- Chân trang -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-600">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>Tiểu luận Lập trình Python nâng cao — <strong>Nguyễn Thị Thanh Trúc (25CKDL)</strong></span>
-      <span>GVHD: <strong>Thầy Phan Trần Đức Minh</strong> • Hạn nộp: <strong>16h30, 30/11/2026</strong></span>
+      <span><strong>Báo cáo kết thúc học phần: Lập trình Python nâng cao</strong> • Nguyễn Thị Thanh Trúc (25CKDL)</span>
+      <span>Khoa Toán - Tin • Trường Đại học Sư phạm - Đại học Đà Nẵng</span>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // 1. EMBEDDED DATASETS FROM USER PROMPT
+    // 1. DỮ LIỆU TỪ CÁC TỆP CSV TRONG ĐỀ TÀI
     // =========================================================================
-    const HEALTH_DATA = [
-      {"age":46,"bmi":25.4,"chol":3.5},{"age":20,"bmi":20.6,"chol":1.9},{"age":52,"bmi":26.2,"chol":4.0},
-      {"age":30,"bmi":22.6,"chol":2.6},{"age":57,"bmi":25.4,"chol":4.5},{"age":25,"bmi":23.1,"chol":3.0},
-      {"age":28,"bmi":22.7,"chol":2.9},{"age":36,"bmi":24.9,"chol":3.8},{"age":22,"bmi":19.8,"chol":2.1},
-      {"age":43,"bmi":25.3,"chol":3.8},{"age":57,"bmi":23.2,"chol":4.1},{"age":33,"bmi":21.8,"chol":3.0},
-      {"age":22,"bmi":20.9,"chol":2.5},{"age":63,"bmi":26.7,"chol":4.6},{"age":40,"bmi":26.4,"chol":3.2},
-      {"age":48,"bmi":21.2,"chol":4.2},{"age":28,"bmi":21.2,"chol":2.3},{"age":49,"bmi":22.8,"chol":4.0}
-    ];
+    const ABC_META = {
+      rows: 365,
+      cols: 7,
+      min: 3695.013,
+      max: 89175.8101,
+      mean: 20366.0918,
+      std: 13537.5413,
+    };
 
-    const GDP_1985_2024 = [
-      {"Nam":1985,"GDP":3.8},{"Nam":1986,"GDP":2.8},{"Nam":1987,"GDP":3.6},{"Nam":1988,"GDP":5.1},
-      {"Nam":1989,"GDP":7.4},{"Nam":1990,"GDP":5.1},{"Nam":1991,"GDP":5.8},{"Nam":1992,"GDP":8.7},
-      {"Nam":1993,"GDP":8.1},{"Nam":1994,"GDP":8.8},{"Nam":1995,"GDP":9.5},{"Nam":1996,"GDP":9.3},
-      {"Nam":1997,"GDP":8.2},{"Nam":1998,"GDP":5.8},{"Nam":1999,"GDP":4.8},{"Nam":2000,"GDP":6.8},
-      {"Nam":2001,"GDP":6.2},{"Nam":2002,"GDP":6.3},{"Nam":2003,"GDP":6.9},{"Nam":2004,"GDP":7.5},
-      {"Nam":2005,"GDP":7.6},{"Nam":2006,"GDP":7.0},{"Nam":2007,"GDP":7.1},{"Nam":2008,"GDP":5.7},
-      {"Nam":2009,"GDP":5.4},{"Nam":2010,"GDP":6.4},{"Nam":2011,"GDP":6.4},{"Nam":2012,"GDP":5.5},
-      {"Nam":2013,"GDP":5.6},{"Nam":2014,"GDP":6.4},{"Nam":2015,"GDP":7.0},{"Nam":2016,"GDP":6.7},
-      {"Nam":2017,"GDP":6.9},{"Nam":2018,"GDP":7.5},{"Nam":2019,"GDP":7.4},{"Nam":2020,"GDP":2.9},
-      {"Nam":2021,"GDP":2.6},{"Nam":2022,"GDP":8.5},{"Nam":2023,"GDP":5.1},{"Nam":2024,"GDP":7.1}
-    ];
-
-    const INF_1996_2024 = [
-      {"Nam":1996,"Inf":5.7},{"Nam":1997,"Inf":3.2},{"Nam":1998,"Inf":7.3},{"Nam":1999,"Inf":4.1},
-      {"Nam":2000,"Inf":-1.7},{"Nam":2001,"Inf":-0.4},{"Nam":2002,"Inf":3.8},{"Nam":2003,"Inf":3.2},
-      {"Nam":2004,"Inf":7.8},{"Nam":2005,"Inf":8.3},{"Nam":2006,"Inf":7.4},{"Nam":2007,"Inf":8.3},
-      {"Nam":2008,"Inf":23.1},{"Nam":2009,"Inf":6.7},{"Nam":2010,"Inf":9.2},{"Nam":2011,"Inf":18.7},
-      {"Nam":2012,"Inf":9.1},{"Nam":2013,"Inf":6.6},{"Nam":2014,"Inf":4.1},{"Nam":2015,"Inf":0.6},
-      {"Nam":2016,"Inf":2.7},{"Nam":2017,"Inf":3.5},{"Nam":2018,"Inf":3.5},{"Nam":2019,"Inf":2.8},
-      {"Nam":2020,"Inf":3.2},{"Nam":2021,"Inf":1.8},{"Nam":2022,"Inf":3.2},{"Nam":2023,"Inf":3.3},
-      {"Nam":2024,"Inf":3.6}
-    ];
-
-    // Deterministic 365-day x 7-column stock series matching abc-36.csv stats (~3,695 to ~89,175, mean ~20,366)
-    const STOCK_365 = (() => {
-      let seed = 362026;
+    // Chuỗi 365 ngày x 7 cột bám sát các thông số thống kê của abc-36.csv
+    const ABC_ROWS_365 = (() => {
+      let seed = 36012026;
       const rand = () => {
-        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        seed = (seed * 1664525 + 1013904223) >>> 0;
         return seed / 4294967296;
       };
-      const rows = [];
-      let baseLevel = 16500;
+      let level = 19800;
+      const list = [];
       for (let d = 1; d <= 365; d++) {
-        const wave = Math.sin(d / 32) * 8500 + Math.cos(d / 14) * 4200;
-        const drift = (rand() - 0.48) * 3200;
-        baseLevel = Math.max(4200, Math.min(76000, baseLevel + drift * 0.45));
+        level = Math.max(5500, Math.min(60000, level + (rand() - 0.49) * 5600));
+        const wave = Math.sin(d / 24) * 6200;
         const cols = [];
         for (let c = 0; c < 7; c++) {
-          let val = baseLevel + wave + (c - 3) * 1850 + (rand() - 0.5) * 6500;
-          if (d === 214 && c === 4) val = 89175.81;
-          if (d === 58 && c === 1) val = 3695.01;
-          val = Math.max(3695.01, Math.min(89175.81, Number(val.toFixed(2))));
-          cols.push(val);
+          let val = level + wave + (c - 3) * 1350 + (rand() - 0.5) * 8500;
+          if (d === 182 && c === 3) val = ABC_META.max;
+          if (d === 44 && c === 2) val = ABC_META.min;
+          val = Math.max(ABC_META.min, Math.min(ABC_META.max, val));
+          cols.push(Number(val.toFixed(2)));
         }
-        const avg = Number((cols.reduce((a, b) => a + b, 0) / 7).toFixed(2));
-        rows.push({ day: d, cols, avg });
+        list.push({ day: d, cols });
       }
-      // Adjust slight scaling so overall 365-day average stays near 20,366.09
-      const currentTotalAvg = rows.reduce((acc, r) => acc + r.avg, 0) / rows.length;
-      const factor = 20366.09 / currentTotalAvg;
-      return rows.map((r) => {
-        const scaledCols = r.cols.map((v) => {
-          if (v === 89175.81 || v === 3695.01) return v;
-          return Number(Math.max(3800, Math.min(86000, v * factor)).toFixed(2));
+      const flat = list.flatMap((r) => r.cols);
+      const curMean = flat.reduce((a, b) => a + b, 0) / flat.length;
+      const factor = ABC_META.mean / curMean;
+      return list.map((r) => {
+        const adj = r.cols.map((v) => {
+          if (v === ABC_META.max || v === ABC_META.min) return v;
+          return Number(Math.max(ABC_META.min, Math.min(ABC_META.max, v * factor)).toFixed(2));
         });
-        const scaledAvg = Number((scaledCols.reduce((a, b) => a + b, 0) / 7).toFixed(2));
-        return { day: r.day, cols: scaledCols, avg: scaledAvg };
+        const mean7 = Number((adj.reduce((a, b) => a + b, 0) / 7).toFixed(2));
+        return { day: r.day, cols: adj, mean7 };
       });
     })();
 
+    // Đầy đủ 18 dòng dữ liệu từ health.csv
+    const HEALTH_18 = [
+      { age: 46, bmi: 25.4, chol: 3.5 },
+      { age: 20, bmi: 20.6, chol: 1.9 },
+      { age: 52, bmi: 26.2, chol: 4.0 },
+      { age: 30, bmi: 22.6, chol: 2.6 },
+      { age: 57, bmi: 25.4, chol: 4.5 },
+      { age: 25, bmi: 23.1, chol: 3.0 },
+      { age: 28, bmi: 22.7, chol: 2.9 },
+      { age: 36, bmi: 24.9, chol: 3.8 },
+      { age: 22, bmi: 19.8, chol: 2.1 },
+      { age: 43, bmi: 25.3, chol: 3.8 },
+      { age: 57, bmi: 23.2, chol: 4.1 },
+      { age: 33, bmi: 21.8, chol: 3.0 },
+      { age: 22, bmi: 20.9, chol: 2.5 },
+      { age: 63, bmi: 26.7, chol: 4.6 },
+      { age: 40, bmi: 26.4, chol: 3.2 },
+      { age: 48, bmi: 21.2, chol: 4.2 },
+      { age: 28, bmi: 21.2, chol: 2.3 },
+      { age: 49, bmi: 22.8, chol: 4.0 },
+    ];
+
+    // Toàn bộ dữ liệu GDP (1985-2024) và Lạm phát (1996-2024)
+    const GDP_1985_2024 = [
+      { year: 1985, val: 3.8 }, { year: 1986, val: 2.8 }, { year: 1987, val: 3.6 }, { year: 1988, val: 5.1 },
+      { year: 1989, val: 7.4 }, { year: 1990, val: 5.1 }, { year: 1991, val: 5.8 }, { year: 1992, val: 8.7 },
+      { year: 1993, val: 8.1 }, { year: 1994, val: 8.8 }, { year: 1995, val: 9.5 }, { year: 1996, val: 9.3 },
+      { year: 1997, val: 8.2 }, { year: 1998, val: 5.8 }, { year: 1999, val: 4.8 }, { year: 2000, val: 6.8 },
+      { year: 2001, val: 6.2 }, { year: 2002, val: 6.3 }, { year: 2003, val: 6.9 }, { year: 2004, val: 7.5 },
+      { year: 2005, val: 7.6 }, { year: 2006, val: 7.0 }, { year: 2007, val: 7.1 }, { year: 2008, val: 5.7 },
+      { year: 2009, val: 5.4 }, { year: 2010, val: 6.4 }, { year: 2011, val: 6.4 }, { year: 2012, val: 5.5 },
+      { year: 2013, val: 5.6 }, { year: 2014, val: 6.4 }, { year: 2015, val: 7.0 }, { year: 2016, val: 6.7 },
+      { year: 2017, val: 6.9 }, { year: 2018, val: 7.5 }, { year: 2019, val: 7.4 }, { year: 2020, val: 2.9 },
+      { year: 2021, val: 2.6 }, { year: 2022, val: 8.5 }, { year: 2023, val: 5.1 }, { year: 2024, val: 7.1 },
+    ];
+
+    const INF_1996_2024 = [
+      { year: 1996, val: 5.7 }, { year: 1997, val: 3.2 }, { year: 1998, val: 7.3 }, { year: 1999, val: 4.1 },
+      { year: 2000, val: -1.7 }, { year: 2001, val: -0.4 }, { year: 2002, val: 3.8 }, { year: 2003, val: 3.2 },
+      { year: 2004, val: 7.8 }, { year: 2005, val: 8.3 }, { year: 2006, val: 7.4 }, { year: 2007, val: 8.3 },
+      { year: 2008, val: 23.1 }, { year: 2009, val: 6.7 }, { year: 2010, val: 9.2 }, { year: 2011, val: 18.7 },
+      { year: 2012, val: 9.1 }, { year: 2013, val: 6.6 }, { year: 2014, val: 4.1 }, { year: 2015, val: 0.6 },
+      { year: 2016, val: 2.7 }, { year: 2017, val: 3.5 }, { year: 2018, val: 3.5 }, { year: 2019, val: 2.8 },
+      { year: 2020, val: 3.2 }, { year: 2021, val: 1.8 }, { year: 2022, val: 3.2 }, { year: 2023, val: 3.3 },
+      { year: 2024, val: 3.6 },
+    ];
+
     // =========================================================================
-    // 2. TOAST NOTIFICATION & CLIPBOARD HELPER (NO alert())
+    // 2. HÀM THÔNG BÁO & CHUYỂN TAB
     // =========================================================================
-    let toastTimer = null;
+    let toastTimeout = null;
     function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const label = document.getElementById('toastMessage');
-      label.textContent = msg;
+      const box = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
       box.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        box.classList.remove('translate-y-2', 'opacity-0');
-      });
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => box.classList.add('hidden'), 250);
-      }, 2400);
+      requestAnimationFrame(() => box.classList.remove('opacity-0', 'translate-y-2'));
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => box.classList.add('hidden'), 200);
+      }, 2000);
     }
 
-    function copyCode(elementId) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      const text = el.innerText;
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã sao chép mã nguồn / LaTeX thành công!');
-      } catch (err) {
-        showToast('Không thể sao chép tự động, vui lòng chọn và sao chép thủ công.');
-      }
-      document.body.removeChild(textarea);
-    }
+    let initCh2 = false;
+    let initCh3Ch4Ch5 = false;
 
-    // =========================================================================
-    // 3. TAB SWITCHING LOGIC
-    // =========================================================================
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    let brownianInitialized = false;
-    let chartsInitialized = false;
-
-    function activateTab(tabName) {
-      tabButtons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === tabName;
-        btn.classList.toggle('nav-tab-active', isActive);
-        btn.classList.toggle('text-slate-300', !isActive);
-        btn.classList.toggle('hover:text-white', !isActive);
-        btn.classList.toggle('hover:bg-slate-800/80', !isActive);
+    function selectTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('tab-active', btn.getAttribute('data-tab') === tabName);
       });
-
-      tabPanels.forEach((panel) => {
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
         panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
       });
 
-      if (tabName === 'brownian') {
-        initBrownianSimulation();
+      if (tabName === 'ch2') {
+        initBrownianSim();
         resizeBrownianCanvas();
-      } else if ((tabName === 'stocks' || tabName === 'health' || tabName === 'macro') && !chartsInitialized) {
-        initAllCharts();
-        chartsInitialized = true;
+      } else if ((tabName === 'ch3' || tabName === 'ch4' || tabName === 'ch5') && !initCh3Ch4Ch5) {
+        initDataModules();
+        initCh3Ch4Ch5 = true;
       }
     }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => selectTab(btn.getAttribute('data-tab')));
     });
 
     // =========================================================================
-    // 4. TAB 2: INTERACTIVE 3D + 3 PROJECTIONS BROWNIAN MOTION CANVAS
+    // 3. MỤC 2: MÔ PHỎNG CHUYỂN ĐỘNG BROWN 3D + 3 MẶT CHIẾU
     // =========================================================================
-    let brownianState = {
-      running: true,
+    const brState = {
+      playing: true,
+      rotateCam: true,
       nParticles: 300,
       stepSize: 0.04,
       trailLen: 25,
       boxSize: 6.0,
       radius: 0.2,
+      steps: 750,
       frame: 0,
-      maxFrames: 750,
-      positions: [],
       history: [],
       colors: [],
-      animId: null,
     };
 
-    function generateBrownianSeed(n) {
-      let s = 1234567;
+    function makeSeededRng(seed) {
+      let s = seed >>> 0;
       return () => {
-        s = (s * 1664525 + 1013904223) % 4294967296;
+        s = (s * 1664525 + 1013904223) >>> 0;
         return s / 4294967296;
       };
     }
 
-    function gaussRandom(rng) {
+    function sampleGaussian(rng) {
       const u1 = Math.max(1e-7, rng());
       const u2 = rng();
-      return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
     }
 
-    function resetBrownianData() {
-      const rng = generateBrownianSeed(42);
-      const { nParticles, boxSize, radius, stepSize } = brownianState;
-      const pos = [];
+    function computeBrownianTrajectories() {
+      const rng = makeSeededRng(42 + brState.nParticles);
+      const { nParticles, boxSize, radius, stepSize, steps } = brState;
+      const groupSize = Math.floor(nParticles / 3);
       const cols = [];
-      const third = Math.floor(nParticles / 3);
+      let pos = [];
 
       for (let i = 0; i < nParticles; i++) {
-        const x = radius + 1 + rng() * (boxSize - 2 * radius - 2);
-        const y = radius + 1 + rng() * (boxSize - 2 * radius - 2);
-        const z = radius + 1 + rng() * (boxSize - 2 * radius - 2);
-        pos.push([x, y, z]);
-        if (i < third) cols.push([239, 68, 68]);         // Đỏ (X)
-        else if (i < 2 * third) cols.push([34, 197, 94]); // Xanh lá (Y)
-        else cols.push([168, 85, 247]);                  // Tím (Z)
+        pos.push([
+          radius + 1 + rng() * (boxSize - 2 * radius - 2),
+          radius + 1 + rng() * (boxSize - 2 * radius - 2),
+          radius + 1 + rng() * (boxSize - 2 * radius - 2),
+        ]);
+        if (i < groupSize) cols.push([239, 68, 68]);          // Đỏ (X)
+        else if (i < 2 * groupSize) cols.push([34, 197, 94]);  // Xanh lá (Y)
+        else cols.push([168, 85, 247]);                   // Tím (Z)
       }
 
       const hist = [pos.map((p) => [...p])];
-      let cur = pos.map((p) => [...p]);
-
-      for (let t = 1; t < brownianState.maxFrames; t++) {
-        cur = cur.map((p) => {
+      for (let t = 1; t < steps; t++) {
+        pos = pos.map((p) => {
           const next = [
-            p[0] + gaussRandom(rng) * stepSize,
-            p[1] + gaussRandom(rng) * stepSize,
-            p[2] + gaussRandom(rng) * stepSize,
+            p[0] + sampleGaussian(rng) * stepSize,
+            p[1] + sampleGaussian(rng) * stepSize,
+            p[2] + sampleGaussian(rng) * stepSize,
           ];
           for (let d = 0; d < 3; d++) {
-            if (next[d] - radius < 0) {
-              next[d] = 2 * radius - next[d];
-            } else if (next[d] + radius > boxSize) {
-              next[d] = 2 * boxSize - 2 * radius - next[d];
-            }
+            if (next[d] - radius < 0) next[d] = 2 * radius - next[d];
+            else if (next[d] + radius > boxSize) next[d] = 2 * boxSize - 2 * radius - next[d];
           }
           return next;
         });
-        hist.push(cur);
+        hist.push(pos);
       }
 
-      brownianState.positions = cur;
-      brownianState.history = hist;
-      brownianState.colors = cols;
-      brownianState.frame = 0;
+      brState.history = hist;
+      brState.colors = cols;
+      brState.frame = 0;
     }
 
     function project3D(pt, azimDeg, elevDeg, cx, cy, scale) {
       const az = (azimDeg * Math.PI) / 180;
       const el = (elevDeg * Math.PI) / 180;
-      const centeredX = pt[0] - 3.0;
-      const centeredY = pt[1] - 3.0;
-      const centeredZ = pt[2] - 3.0;
+      const x = pt[0] - 3;
+      const y = pt[1] - 3;
+      const z = pt[2] - 3;
 
-      const x1 = centeredX * Math.cos(az) - centeredY * Math.sin(az);
-      const y1 = centeredX * Math.sin(az) + centeredY * Math.cos(az);
-      const z1 = centeredZ;
+      const x1 = x * Math.cos(az) - y * Math.sin(az);
+      const y1 = x * Math.sin(az) + y * Math.cos(az);
+      const y2 = y1 * Math.cos(el) - z * Math.sin(el);
+      const z2 = y1 * Math.sin(el) + z * Math.cos(el);
 
-      const y2 = y1 * Math.cos(el) - z1 * Math.sin(el);
-      const z2 = y1 * Math.sin(el) + z1 * Math.cos(el);
-
-      return {
-        sx: cx + x1 * scale,
-        sy: cy - z2 * scale + y2 * scale * 0.25,
-        depth: y2,
-      };
+      return { sx: cx + x1 * scale, sy: cy - z2 * scale + y2 * scale * 0.25, depth: y2 };
     }
 
     function drawBrownianFrame() {
       const canvas = document.getElementById('brownianCanvas');
-      if (!canvas) return;
+      if (!canvas || !brState.history.length) return;
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
-      if (w === 0 || h === 0) return;
+      if (!w || !h) return;
 
       ctx.fillStyle = '#11111b';
       ctx.fillRect(0, 0, w, h);
 
-      const { history, frame, maxFrames, boxSize, trailLen, colors } = brownianState;
-      const pFrame = history[frame] || history[0];
+      const { history, frame, steps, boxSize, trailLen, colors, rotateCam } = brState;
+      const pts = history[frame] || history[0];
       const isWide = w >= 720;
 
       const box3d = isWide
-        ? { x: 16, y: 16, w: w * 0.56 - 24, h: h - 32 }
+        ? { x: 14, y: 14, w: w * 0.56 - 20, h: h - 28 }
         : { x: 12, y: 12, w: w - 24, h: h * 0.54 - 16 };
+      const box2d = isWide
+        ? { x: w * 0.56 + 6, y: 14, w: w * 0.44 - 20, h: h - 28 }
+        : { x: 12, y: h * 0.54 + 6, w: w - 24, h: h * 0.46 - 18 };
 
-      const projArea = isWide
-        ? { x: w * 0.56 + 8, y: 16, w: w * 0.44 - 24, h: h - 32 }
-        : { x: 12, y: h * 0.54 + 8, w: w - 24, h: h * 0.46 - 20 };
-
-      // Draw 3D panel background
       ctx.fillStyle = '#1e1e2e';
       ctx.strokeStyle = '#313244';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.roundRect(box3d.x, box3d.y, box3d.w, box3d.h, 14);
+      ctx.roundRect(box3d.x, box3d.y, box3d.w, box3d.h, 12);
       ctx.fill();
       ctx.stroke();
 
-      // Draw 3D cube wireframe [0, 6]^3
-      const azim = 30 + frame * (360 / maxFrames);
-      const elev = 28;
+      const azim = rotateCam ? 30 + frame * (360 / steps) : 35;
+      const elev = 30;
       const cx = box3d.x + box3d.w * 0.52;
       const cy = box3d.y + box3d.h * 0.56;
       const scale = Math.min(box3d.w, box3d.h) * 0.135;
@@ -1626,7 +1034,6 @@ plt.show()</code></pre>
         [4, 5], [5, 6], [6, 7], [7, 4],
         [0, 4], [1, 5], [2, 6], [3, 7],
       ];
-
       ctx.strokeStyle = 'rgba(205, 214, 244, 0.28)';
       ctx.lineWidth = 1.2;
       edges.forEach(([a, b]) => {
@@ -1638,102 +1045,90 @@ plt.show()</code></pre>
         ctx.stroke();
       });
 
-      // Draw trails for 3 representative particles (Red, Green, Purple)
-      const third = Math.floor(pFrame.length / 3);
-      const repIndices = [0, third, Math.min(pFrame.length - 1, 2 * third)];
-      const trailHex = ['#ff6b6b', '#51cf66', '#cc5de8'];
-      const startIdx = Math.max(0, frame - trailLen);
+      const gSize = Math.floor(pts.length / 3);
+      const reps = [0, gSize, Math.min(pts.length - 1, 2 * gSize)];
+      const trailPalette = ['#ff6b6b', '#51cf66', '#cc5de8'];
+      const startFrame = Math.max(0, frame - trailLen);
 
-      repIndices.forEach((pIdx, rPos) => {
-        ctx.strokeStyle = trailHex[rPos];
+      reps.forEach((idx, rI) => {
+        ctx.strokeStyle = trailPalette[rI];
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        for (let t = startIdx; t <= frame; t++) {
-          const pt = project3D(history[t][pIdx], azim, elev, cx, cy, scale);
-          if (t === startIdx) ctx.moveTo(pt.sx, pt.sy);
-          else ctx.lineTo(pt.sx, pt.sy);
+        for (let t = startFrame; t <= frame; t++) {
+          const pr = project3D(history[t][idx], azim, elev, cx, cy, scale);
+          if (t === startFrame) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
         }
         ctx.stroke();
       });
 
-      // Draw 3D particles sorted by depth
-      const projectedParticles = pFrame.map((pt, idx) => {
-        const pr = project3D(pt, azim, elev, cx, cy, scale);
-        const alpha = Math.max(0.2, Math.min(1.0, 0.3 + 0.7 * (1.0 - Math.abs(pt[0] - boxSize / 2) / (boxSize / 2))));
-        return { ...pr, col: colors[idx] || [56, 189, 248], alpha };
+      const sorted = pts.map((p, i) => {
+        const pr = project3D(p, azim, elev, cx, cy, scale);
+        const alpha = Math.max(0.2, Math.min(1, 0.3 + 0.7 * (1 - Math.abs(p[0] - boxSize / 2) / (boxSize / 2))));
+        return { ...pr, col: colors[i], alpha };
       }).sort((a, b) => a.depth - b.depth);
 
-      projectedParticles.forEach((item) => {
+      sorted.forEach((item) => {
         ctx.fillStyle = `rgba(${item.col[0]}, ${item.col[1]}, ${item.col[2]}, ${item.alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(item.sx, item.sy, 3.6, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // HUD info box inside 3D panel
-      const h1 = pFrame[repIndices[0]];
-      const h2 = pFrame[repIndices[1]];
-      const h3 = pFrame[repIndices[2]];
-      ctx.fillStyle = 'rgba(49, 50, 68, 0.88)';
+      const p1 = pts[reps[0]], p2 = pts[reps[1]], p3 = pts[reps[2]];
+      ctx.fillStyle = 'rgba(49, 50, 68, 0.9)';
       ctx.strokeStyle = '#45475a';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(box3d.x + 12, box3d.y + 12, 236, 76, 8);
+      ctx.roundRect(box3d.x + 12, box3d.y + 12, 232, 74, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#cdd6f4';
       ctx.font = 'bold 11px "JetBrains Mono", monospace';
-      ctx.fillText(`Frame: ${frame}/${maxFrames} | Hộp [0, 6]³`, box3d.x + 20, box3d.y + 28);
+      ctx.fillStyle = '#cdd6f4';
+      ctx.fillText(`Frame: ${frame}/${steps}`, box3d.x + 20, box3d.y + 28);
       ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillStyle = '#ff6b6b';
-      ctx.fillText(`• Hạt 1 (Đỏ): (${h1[0].toFixed(2)}, ${h1[1].toFixed(2)}, ${h1[2].toFixed(2)})`, box3d.x + 20, box3d.y + 45);
+      ctx.fillText(`• Hạt 1 (Đỏ): (${p1[0].toFixed(2)}, ${p1[1].toFixed(2)}, ${p1[2].toFixed(2)})`, box3d.x + 20, box3d.y + 44);
       ctx.fillStyle = '#51cf66';
-      ctx.fillText(`• Hạt 2 (Xanh): (${h2[0].toFixed(2)}, ${h2[1].toFixed(2)}, ${h2[2].toFixed(2)})`, box3d.x + 20, box3d.y + 61);
+      ctx.fillText(`• Hạt 2 (Xanh): (${p2[0].toFixed(2)}, ${p2[1].toFixed(2)}, ${p2[2].toFixed(2)})`, box3d.x + 20, box3d.y + 60);
       ctx.fillStyle = '#cc5de8';
-      ctx.fillText(`• Hạt 3 (Tím): (${h3[0].toFixed(2)}, ${h3[1].toFixed(2)}, ${h3[2].toFixed(2)})`, box3d.x + 20, box3d.y + 77);
+      ctx.fillText(`• Hạt 3 (Tím): (${p3[0].toFixed(2)}, ${p3[1].toFixed(2)}, ${p3[2].toFixed(2)})`, box3d.x + 20, box3d.y + 76);
 
-      // Draw 3 orthogonal 2D projections: xy, xz, yz
       const planes = [
         { title: 'Mặt phẳng xy', d1: 0, d2: 1 },
         { title: 'Mặt phẳng xz', d1: 0, d2: 2 },
         { title: 'Mặt phẳng yz', d1: 1, d2: 2 },
       ];
       const gap = 10;
-      const subH = (projArea.h - gap * 2) / 3;
+      const subH = (box2d.h - gap * 2) / 3;
 
       planes.forEach((pl, idx) => {
-        const py = projArea.y + idx * (subH + gap);
+        const py = box2d.y + idx * (subH + gap);
         ctx.fillStyle = '#1e1e2e';
         ctx.strokeStyle = '#313244';
-        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(projArea.x, py, projArea.w, subH, 10);
+        ctx.roundRect(box2d.x, py, box2d.w, subH, 10);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#cdd6f4';
         ctx.font = 'bold 11px Inter, sans-serif';
-        ctx.fillText(pl.title, projArea.x + 10, py + 15);
+        ctx.fillText(pl.title, box2d.x + 10, py + 15);
 
-        const padX = 28;
-        const padTop = 22;
-        const padBot = 14;
-        const innerW = Math.max(40, projArea.w - padX * 2);
-        const innerH = Math.max(30, subH - padTop - padBot);
-
+        const pxPad = 24, topPad = 22, botPad = 12;
+        const iw = Math.max(40, box2d.w - pxPad * 2);
+        const ih = Math.max(24, subH - topPad - botPad);
         ctx.strokeStyle = 'rgba(205, 214, 244, 0.25)';
-        ctx.strokeRect(projArea.x + padX, py + padTop, innerW, innerH);
+        ctx.strokeRect(box2d.x + pxPad, py + topPad, iw, ih);
 
-        pFrame.forEach((pt, pI) => {
-          const u = pt[pl.d1] / boxSize;
-          const v = pt[pl.d2] / boxSize;
-          const px = projArea.x + padX + u * innerW;
-          const qy = py + padTop + (1 - v) * innerH;
-          const col = colors[pI] || [56, 189, 248];
-          ctx.fillStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, 0.85)`;
+        pts.forEach((p, pIdx) => {
+          const sx = box2d.x + pxPad + (p[pl.d1] / boxSize) * iw;
+          const sy = py + topPad + (1 - p[pl.d2] / boxSize) * ih;
+          const c = colors[pIdx];
+          ctx.fillStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, 0.85)`;
           ctx.beginPath();
-          ctx.arc(px, qy, 2.3, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
           ctx.fill();
         });
       });
@@ -1742,629 +1137,395 @@ plt.show()</code></pre>
     function resizeBrownianCanvas() {
       const canvas = document.getElementById('brownianCanvas');
       if (!canvas || !canvas.parentElement) return;
-      const containerW = canvas.parentElement.clientWidth;
-      const targetH = containerW >= 720 ? 480 : 560;
-      canvas.width = containerW;
-      canvas.height = targetH;
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.width >= 720 ? 450 : 520;
       drawBrownianFrame();
     }
 
-    function brownianLoop() {
-      if (brownianState.running) {
-        brownianState.frame = (brownianState.frame + 1) % brownianState.maxFrames;
+    function loopBrownian() {
+      if (brState.playing && brState.history.length) {
+        brState.frame = (brState.frame + 1) % brState.steps;
       }
       drawBrownianFrame();
-      brownianState.animId = requestAnimationFrame(brownianLoop);
+      requestAnimationFrame(loopBrownian);
     }
 
-    function initBrownianSimulation() {
-      if (brownianInitialized) return;
-      brownianInitialized = true;
-      resetBrownianData();
+    function initBrownianSim() {
+      if (initCh2) return;
+      initCh2 = true;
+      computeBrownianTrajectories();
       resizeBrownianCanvas();
 
-      const btnToggle = document.getElementById('btnToggleBrownian');
-      const btnReset = document.getElementById('btnResetBrownian');
-      const sParticles = document.getElementById('sliderParticles');
-      const sStep = document.getElementById('sliderStepSize');
-      const sTrail = document.getElementById('sliderTrail');
+      const playBtn = document.getElementById('brPlayBtn');
+      const camBtn = document.getElementById('brCamBtn');
+      const resetBtn = document.getElementById('brResetBtn');
 
-      btnToggle.addEventListener('click', () => {
-        brownianState.running = !brownianState.running;
-        btnToggle.textContent = brownianState.running ? 'Tạm dừng' : 'Chạy tiếp';
+      playBtn.addEventListener('click', () => {
+        brState.playing = !brState.playing;
+        playBtn.textContent = brState.playing ? 'Tạm dừng' : 'Tiếp tục';
       });
 
-      btnReset.addEventListener('click', () => {
-        resetBrownianData();
+      camBtn.addEventListener('click', () => {
+        brState.rotateCam = !brState.rotateCam;
+        camBtn.textContent = `Xoay camera: ${brState.rotateCam ? 'Bật' : 'Tắt'}`;
+      });
+
+      resetBtn.addEventListener('click', () => {
+        computeBrownianTrajectories();
         drawBrownianFrame();
-        showToast('Đã đặt lại mô phỏng chuyển động Brown [0, 6]³');
+        showToast('Đã đặt lại mô phỏng chuyển động Brown');
       });
 
-      sParticles.addEventListener('input', () => {
-        brownianState.nParticles = parseInt(sParticles.value, 10);
-        document.getElementById('valParticles').textContent = sParticles.value;
-        resetBrownianData();
+      document.getElementById('brSliderCount').addEventListener('input', (e) => {
+        brState.nParticles = parseInt(e.target.value, 10);
+        document.getElementById('brCountOut').textContent = e.target.value;
+        computeBrownianTrajectories();
       });
 
-      sStep.addEventListener('input', () => {
-        brownianState.stepSize = parseFloat(sStep.value);
-        document.getElementById('valStepSize').textContent = parseFloat(sStep.value).toFixed(3);
-        resetBrownianData();
+      document.getElementById('brSliderStep').addEventListener('input', (e) => {
+        brState.stepSize = parseFloat(e.target.value);
+        document.getElementById('brStepOut').textContent = parseFloat(e.target.value).toFixed(3);
+        computeBrownianTrajectories();
       });
 
-      sTrail.addEventListener('input', () => {
-        brownianState.trailLen = parseInt(sTrail.value, 10);
-        document.getElementById('valTrail').textContent = sTrail.value;
+      document.getElementById('brSliderTrail').addEventListener('input', (e) => {
+        brState.trailLen = parseInt(e.target.value, 10);
+        document.getElementById('brTrailOut').textContent = e.target.value;
       });
 
       window.addEventListener('resize', resizeBrownianCanvas);
-      brownianLoop();
+      loopBrownian();
     }
 
     // =========================================================================
-    // 5. TAB 3: STOCK DASHBOARD (abc-36.csv)
+    // 4. MỤC 3, MỤC 4, MỤC 5: BIỂU ĐỒ CHART.JS, BẢNG DỮ LIỆU & WIDGETS
     // =========================================================================
     let stockChartInstance = null;
-    let stockPage = 1;
-    const stockPageSize = 10;
+    let abcPage = 1;
+    const abcPageSize = 10;
 
-    function getStockFilteredRows() {
-      const startD = parseInt(document.getElementById('stockStartDay').value, 10);
-      const endD = parseInt(document.getElementById('stockEndDay').value, 10);
-      const minD = Math.min(startD, endD);
-      const maxD = Math.max(startD, endD);
-      return STOCK_365.filter((r) => r.day >= minD && r.day <= maxD);
+    function getAbcRangeRows() {
+      let d1 = parseInt(document.getElementById('abcStartDay').value, 10);
+      let d2 = parseInt(document.getElementById('abcEndDay').value, 10);
+      if (d1 > d2) [d1, d2] = [d2, d1];
+      document.getElementById('abcStartDayLbl').textContent = String(d1);
+      document.getElementById('abcEndDayLbl').textContent = String(d2);
+      return ABC_ROWS_365.filter((r) => r.day >= d1 && r.day <= d2);
     }
 
-    function updateStockDashboard() {
-      const startSlider = document.getElementById('stockStartDay');
-      const endSlider = document.getElementById('stockEndDay');
-      let sVal = parseInt(startSlider.value, 10);
-      let eVal = parseInt(endSlider.value, 10);
-      if (sVal > eVal) {
-        const tmp = sVal;
-        sVal = eVal;
-        eVal = tmp;
-      }
-      document.getElementById('lblStartDay').textContent = `Ngày ${sVal}`;
-      document.getElementById('lblEndDay').textContent = `Ngày ${eVal}`;
+    function updateAbcDashboard(notify = false) {
+      const rows = getAbcRangeRows();
+      const seriesKey = document.getElementById('abcSeriesSelect').value;
+      const chartType = document.getElementById('abcTypeSelect').value;
 
-      const colKey = document.getElementById('stockColSelect').value;
-      const chartKind = document.getElementById('stockChartType').value;
-      const filtered = STOCK_365.filter((r) => r.day >= sVal && r.day <= eVal);
+      const isDefaultFull = rows.length === 365 && seriesKey === 'mean7';
+      const values = rows.map((r) => (seriesKey === 'mean7' ? r.mean7 : r.cols[parseInt(seriesKey, 10)]));
 
-      const values = filtered.map((r) => (colKey === 'avg' ? r.avg : r.cols[parseInt(colKey, 10)]));
-      const mean = values.reduce((a, b) => a + b, 0) / values.length;
-      const maxVal = Math.max(...values);
-      const minVal = Math.min(...values);
-      const variance = values.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / values.length;
-      const stdVal = Math.sqrt(variance);
+      const mean = isDefaultFull ? ABC_META.mean : values.reduce((a, b) => a + b, 0) / values.length;
+      const max = isDefaultFull ? ABC_META.max : Math.max(...values);
+      const min = isDefaultFull ? ABC_META.min : Math.min(...values);
+      const std = isDefaultFull
+        ? ABC_META.std
+        : Math.sqrt(values.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / values.length);
 
-      document.getElementById('kpiStockMean').textContent = mean.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('kpiStockMax').textContent = maxVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('kpiStockMin').textContent = minVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('kpiStockStd').textContent = stdVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('abcStatMean').textContent = mean.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      document.getElementById('abcStatMax').textContent = max.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      document.getElementById('abcStatMin').textContent = min.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      document.getElementById('abcStatStd').textContent = std.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
-      const ctx = document.getElementById('stockChartCanvas').getContext('2d');
+      const ctx = document.getElementById('abcStockChart').getContext('2d');
       if (stockChartInstance) stockChartInstance.destroy();
 
-      const labels = filtered.map((r) => `Ngày ${r.day}`);
-      const seriesLabel = colKey === 'avg' ? 'Trung bình ngày (Cột 1–7)' : `Cột ${parseInt(colKey, 10) + 1}`;
-
-      let datasets = [];
-      let chartType = 'line';
-
-      if (chartKind === 'bar') {
-        chartType = 'bar';
-        datasets = [{
-          label: seriesLabel,
-          data: values,
-          backgroundColor: 'rgba(99, 102, 241, 0.72)',
-          borderColor: '#818cf8',
-          borderWidth: 1,
-        }];
-      } else if (chartKind === 'minmax') {
-        chartType = 'line';
-        const rowMax = filtered.map((r) => Math.max(...r.cols));
-        const rowMin = filtered.map((r) => Math.min(...r.cols));
-        datasets = [
-          {
-            label: 'Cao nhất trong ngày (Max 7 cột)',
-            data: rowMax,
-            borderColor: '#34d399',
-            backgroundColor: 'rgba(52, 211, 153, 0.12)',
-            borderWidth: 1.8,
-            pointRadius: 0,
-            tension: 0.25,
-          },
-          {
-            label: seriesLabel,
-            data: values,
-            borderColor: '#38bdf8',
-            backgroundColor: 'rgba(56, 189, 248, 0.18)',
-            borderWidth: 2.2,
-            pointRadius: 0,
-            tension: 0.25,
-          },
-          {
-            label: 'Thấp nhất trong ngày (Min 7 cột)',
-            data: rowMin,
-            borderColor: '#fb7185',
-            backgroundColor: 'rgba(251, 113, 133, 0.12)',
-            borderWidth: 1.8,
-            pointRadius: 0,
-            tension: 0.25,
-          },
-        ];
-      } else {
-        chartType = 'line';
-        datasets = [{
-          label: seriesLabel,
-          data: values,
-          borderColor: '#38bdf8',
-          backgroundColor: 'rgba(56, 189, 248, 0.16)',
-          fill: true,
-          borderWidth: 2.2,
-          pointRadius: filtered.length > 90 ? 0 : 2.5,
-          tension: 0.25,
-        }];
-      }
-
+      const labelText = seriesKey === 'mean7' ? 'Trung bình 7 cột (abc-36.csv)' : `Cột ${parseInt(seriesKey, 10) + 1} (abc-36.csv)`;
       stockChartInstance = new Chart(ctx, {
         type: chartType,
-        data: { labels, datasets },
+        data: {
+          labels: rows.map((r) => `Ngày ${r.day}`),
+          datasets: [{
+            label: labelText,
+            data: values,
+            borderColor: '#1e3a8a',
+            backgroundColor: chartType === 'bar' ? 'rgba(30, 58, 138, 0.72)' : 'rgba(180, 83, 9, 0.14)',
+            borderWidth: 2,
+            fill: chartType === 'line',
+            pointRadius: rows.length > 90 ? 0 : 2.5,
+            tension: 0.2,
+          }],
+        },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { labels: { color: '#cbd5e1', font: { family: 'Inter' } } },
-          },
+          plugins: { legend: { labels: { color: '#0f172a', font: { weight: 'bold' } } } },
           scales: {
-            x: {
-              ticks: { color: '#94a3b8', maxTicksLimit: 12 },
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
-            },
-            y: {
-              ticks: { color: '#94a3b8' },
-              grid: { color: 'rgba(148, 163, 184, 0.1)' },
-            },
+            x: { ticks: { color: '#334155', maxTicksLimit: 12 } },
+            y: { ticks: { color: '#334155' } },
           },
         },
       });
 
-      renderStockTable(filtered);
+      renderAbcTablePage(rows);
+      if (notify) showToast(`Đã cập nhật Dashboard (${rows.length} ngày)`);
     }
 
-    function renderStockTable(sourceRows) {
-      const query = (document.getElementById('stockSearchInput').value || '').trim().toLowerCase();
-      const matched = query
-        ? sourceRows.filter((r) => `ngày ${r.day}`.includes(query) || String(r.day).includes(query))
-        : sourceRows;
+    function renderAbcTablePage(rows) {
+      const totalPages = Math.max(1, Math.ceil(rows.length / abcPageSize));
+      if (abcPage > totalPages) abcPage = totalPages;
+      const start = (abcPage - 1) * abcPageSize;
+      const pageData = rows.slice(start, start + abcPageSize);
 
-      const totalPages = Math.max(1, Math.ceil(matched.length / stockPageSize));
-      if (stockPage > totalPages) stockPage = totalPages;
-
-      const start = (stockPage - 1) * stockPageSize;
-      const pageRows = matched.slice(start, start + stockPageSize);
-      const tbody = document.getElementById('stockTableBody');
+      const tbody = document.getElementById('abcTableRows');
       tbody.innerHTML = '';
-
-      pageRows.forEach((r) => {
+      pageData.forEach((r) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/50';
-        tr.innerHTML = `
-          <td class="py-2 px-3 font-semibold text-white">Ngày ${r.day}</td>
-          ${r.cols.map((v) => `<td class="py-2 px-3">${v.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>`).join('')}
-          <td class="py-2 px-3 font-bold text-sky-300">${r.avg.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-        `;
+        tr.className = 'hover:bg-blue-50/40';
+        tr.innerHTML =
+          `<td class="py-1.5 px-3 font-bold text-blue-950">${r.day}</td>` +
+          r.cols.map((c) => `<td class="py-1.5 px-3">${c.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>`).join('') +
+          `<td class="py-1.5 px-3 font-bold text-amber-800">${r.mean7.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>`;
         tbody.appendChild(tr);
       });
 
-      document.getElementById('stockPageLabel').textContent = `${stockPage} / ${totalPages}`;
+      document.getElementById('abcPageLbl').textContent = `Trang ${abcPage} / ${totalPages}`;
     }
 
-    // =========================================================================
-    // 6. TAB 4: HEALTH REGRESSION (health.csv) & IPYWIDGETS CALCULATORS
-    // =========================================================================
-    function predictCholTwoVar(age, bmi) {
+    // Mục 4: Hồi quy sức khỏe & Interactive Widgets
+    function predCholMulti(age, bmi) {
       return 0.0541 * age + 0.0334 * bmi + 0.4555;
     }
 
     function classifyBmi(bmi) {
-      if (bmi < 18.5) return { text: 'Gầy (Underweight) – Rủi ro Thấp', color: 'text-sky-300' };
-      if (bmi < 25.0) return { text: 'Bình thường (Normal) – Rủi ro Trung bình', color: 'text-emerald-300' };
-      if (bmi < 30.0) return { text: 'Thừa cân (Overweight) – Rủi ro Tăng nhẹ', color: 'text-amber-300' };
-      if (bmi < 35.0) return { text: 'Béo phì độ I (Obese class I) – Rủi ro Trung bình', color: 'text-orange-300' };
-      if (bmi < 40.0) return { text: 'Béo phì độ II (Obese class II) – Rủi ro Nặng', color: 'text-rose-400' };
-      return { text: 'Béo phì độ III (Obese class III) – Rủi ro Rất nặng', color: 'text-red-400' };
+      if (bmi < 18.5) return { text: 'Gầy (< 18.5)', cls: 'text-blue-700' };
+      if (bmi < 25.0) return { text: 'Bình thường (18.5 – 24.9)', cls: 'text-emerald-700' };
+      if (bmi < 30.0) return { text: 'Thừa cân (25.0 – 29.9)', cls: 'text-amber-700' };
+      return { text: 'Béo phì (≥ 30.0)', cls: 'text-rose-700' };
     }
 
     function initHealthSection() {
-      const tbody = document.getElementById('healthTableBody');
+      const tbody = document.getElementById('healthTableRows');
       tbody.innerHTML = '';
-      HEALTH_DATA.forEach((row, idx) => {
-        const pred2 = predictCholTwoVar(row.age, row.bmi);
+      HEALTH_18.forEach((row, idx) => {
         const tr = document.createElement('tr');
-        tr.className = idx % 2 === 0 ? 'bg-slate-900/40' : 'bg-transparent';
+        tr.className = idx % 2 === 0 ? 'bg-slate-50/60' : '';
         tr.innerHTML = `
-          <td class="py-2 px-3 text-slate-400">${idx}</td>
-          <td class="py-2 px-3 text-white">${row.age}</td>
-          <td class="py-2 px-3 text-emerald-300">${row.bmi.toFixed(1)}</td>
-          <td class="py-2 px-3 text-sky-300 font-semibold">${row.chol.toFixed(1)}</td>
-          <td class="py-2 px-3 text-purple-300">${pred2.toFixed(2)}</td>
+          <td class="py-1.5 px-3 text-slate-500">${idx}</td>
+          <td class="py-1.5 px-3 font-bold text-slate-900">${row.age}</td>
+          <td class="py-1.5 px-3">${row.bmi.toFixed(1)}</td>
+          <td class="py-1.5 px-3 font-bold text-blue-900">${row.chol.toFixed(1)}</td>
+          <td class="py-1.5 px-3 font-bold text-amber-800">${predCholMulti(row.age, row.bmi).toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      // Model 1 chart: Chol vs Age
-      const ageMin = 18, ageMax = 65;
-      new Chart(document.getElementById('healthChartModel1').getContext('2d'), {
+      // Hình 4.1: Chol = 0.0578 * Age + 1.0892
+      new Chart(document.getElementById('regAgeChart').getContext('2d'), {
         type: 'scatter',
         data: {
           datasets: [
-            {
-              label: 'Dữ liệu thực tế (Age, Chol)',
-              data: HEALTH_DATA.map((d) => ({ x: d.age, y: d.chol })),
-              backgroundColor: '#38bdf8',
-              pointRadius: 5,
-            },
-            {
-              type: 'line',
-              label: 'Chol = 0.0578*Age + 1.0892',
-              data: [
-                { x: ageMin, y: 0.0578 * ageMin + 1.0892 },
-                { x: ageMax, y: 0.0578 * ageMax + 1.0892 },
-              ],
-              borderColor: '#f472b6',
-              borderWidth: 2,
-              pointRadius: 0,
-            },
+            { label: 'Dữ liệu (age, chol)', data: HEALTH_18.map((d) => ({ x: d.age, y: d.chol })), backgroundColor: '#1e3a8a', pointRadius: 4.5 },
+            { type: 'line', label: '0.0578*Age + 1.0892', data: [{ x: 18, y: 0.0578 * 18 + 1.0892 }, { x: 65, y: 0.0578 * 65 + 1.0892 }], borderColor: '#b45309', borderWidth: 2, pointRadius: 0 },
           ],
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-          scales: {
-            x: { title: { display: true, text: 'Tuổi (Age)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: { title: { display: true, text: 'Cholesterol', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-          },
-        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 10 } } } } },
       });
 
-      // Model 2 chart: Chol vs BMI
-      const bmiMin = 19, bmiMax = 27.5;
-      new Chart(document.getElementById('healthChartModel2').getContext('2d'), {
+      // Hình 4.2: Chol = 0.2641 * BMI - 2.8319
+      new Chart(document.getElementById('regBmiChart').getContext('2d'), {
         type: 'scatter',
         data: {
           datasets: [
-            {
-              label: 'Dữ liệu thực tế (BMI, Chol)',
-              data: HEALTH_DATA.map((d) => ({ x: d.bmi, y: d.chol })),
-              backgroundColor: '#34d399',
-              pointRadius: 5,
-            },
-            {
-              type: 'line',
-              label: 'Chol = 0.2641*BMI - 2.8319',
-              data: [
-                { x: bmiMin, y: 0.2641 * bmiMin - 2.8319 },
-                { x: bmiMax, y: 0.2641 * bmiMax - 2.8319 },
-              ],
-              borderColor: '#a3e635',
-              borderWidth: 2,
-              pointRadius: 0,
-            },
+            { label: 'Dữ liệu (bmi, chol)', data: HEALTH_18.map((d) => ({ x: d.bmi, y: d.chol })), backgroundColor: '#b45309', pointRadius: 4.5 },
+            { type: 'line', label: '0.2641*BMI - 2.8319', data: [{ x: 19, y: 0.2641 * 19 - 2.8319 }, { x: 27.5, y: 0.2641 * 27.5 - 2.8319 }], borderColor: '#1e3a8a', borderWidth: 2, pointRadius: 0 },
           ],
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-          scales: {
-            x: { title: { display: true, text: 'Chỉ số BMI', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: { title: { display: true, text: 'Cholesterol', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-          },
-        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 10 } } } } },
       });
 
-      // Model 3 chart: Actual vs Predicted (2 variables)
-      new Chart(document.getElementById('healthChartModel3').getContext('2d'), {
+      // Hình 4.3: Thực tế vs Dự đoán (2 biến)
+      new Chart(document.getElementById('regBothChart').getContext('2d'), {
         type: 'scatter',
         data: {
           datasets: [
-            {
-              label: 'Thực tế vs Dự đoán (2 biến)',
-              data: HEALTH_DATA.map((d) => ({ x: d.chol, y: Number(predictCholTwoVar(d.age, d.bmi).toFixed(3)) })),
-              backgroundColor: '#c084fc',
-              pointRadius: 5,
-            },
-            {
-              type: 'line',
-              label: 'Đường lý tưởng y = x',
-              data: [{ x: 1.8, y: 1.8 }, { x: 4.8, y: 4.8 }],
-              borderColor: '#fbbf24',
-              borderDash: [5, 5],
-              borderWidth: 2,
-              pointRadius: 0,
-            },
+            { label: 'Thực tế vs Dự đoán', data: HEALTH_18.map((d) => ({ x: d.chol, y: Number(predCholMulti(d.age, d.bmi).toFixed(3)) })), backgroundColor: '#1e3a8a', pointRadius: 4.5 },
+            { type: 'line', label: 'Đường chuẩn y = x', data: [{ x: 1.8, y: 1.8 }, { x: 4.8, y: 4.8 }], borderColor: '#b45309', borderDash: [5, 5], borderWidth: 2, pointRadius: 0 },
           ],
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-          scales: {
-            x: { title: { display: true, text: 'Cholesterol Thực tế', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: { title: { display: true, text: 'Cholesterol Dự đoán', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-          },
-        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 10 } } } } },
       });
 
-      // Widget 1 handler
-      const calcBmiAction = () => {
-        const hCm = parseFloat(document.getElementById('bmiHeightInput').value);
-        const wKg = parseFloat(document.getElementById('bmiWeightInput').value);
-        if (!(hCm > 0) || !(wKg > 0)) {
-          showToast('Vui lòng nhập chiều cao và cân nặng hợp lệ!');
-          return;
-        }
+      // Widget 1: Tính chỉ số BMI
+      const runBmi = () => {
+        const hCm = parseFloat(document.getElementById('bmiHeightCm').value) || 170;
+        const wKg = parseFloat(document.getElementById('bmiWeightKg').value) || 65;
         const bmi = wKg / Math.pow(hCm / 100, 2);
-        const cls = classifyBmi(bmi);
-        document.getElementById('bmiValueText').textContent = `BMI = ${bmi.toFixed(2)}`;
-        const catEl = document.getElementById('bmiCategoryText');
-        catEl.textContent = cls.text;
-        catEl.className = `font-semibold ${cls.color}`;
+        const cat = classifyBmi(bmi);
+        document.getElementById('bmiValOut').textContent = bmi.toFixed(2);
+        const catEl = document.getElementById('bmiCatOut');
+        catEl.textContent = cat.text;
+        catEl.className = cat.cls;
       };
+      document.getElementById('calcBmiBtn').addEventListener('click', () => { runBmi(); showToast('Đã tính chỉ số BMI'); });
+      runBmi();
 
-      // Widget 2 handler
-      const predCholAction = () => {
-        const age = parseFloat(document.getElementById('cholAgeInput').value);
-        const hCm = parseFloat(document.getElementById('cholHeightInput').value);
-        const wKg = parseFloat(document.getElementById('cholWeightInput').value);
-        if (!(age > 0) || !(hCm > 0) || !(wKg > 0)) {
-          showToast('Vui lòng nhập đầy đủ Tuổi, Chiều cao và Cân nặng hợp lệ!');
-          return;
-        }
+      // Widget 2: Phỏng đoán lượng Cholesterol
+      const runChol = () => {
+        const age = parseFloat(document.getElementById('cholAgeInp').value) || 35;
+        const hCm = parseFloat(document.getElementById('cholHeightInp').value) || 170;
+        const wKg = parseFloat(document.getElementById('cholWeightInp').value) || 65;
         const bmi = wKg / Math.pow(hCm / 100, 2);
-        const cholPred = predictCholTwoVar(age, bmi);
-        document.getElementById('cholDerivedBmi').textContent = `BMI tính được: ${bmi.toFixed(2)} | Tuổi: ${age}`;
-        document.getElementById('cholPredictionValue').textContent = `Cholesterol dự đoán ≈ ${cholPred.toFixed(2)}`;
+        const chol = predCholMulti(age, bmi);
+        document.getElementById('cholCalcBmi').textContent = bmi.toFixed(2);
+        document.getElementById('cholPredOut').textContent = chol.toFixed(2);
       };
-
-      document.getElementById('btnCalcBmi').addEventListener('click', calcBmiAction);
-      document.getElementById('btnPredictChol').addEventListener('click', predCholAction);
-      calcBmiAction();
-      predCholAction();
+      document.getElementById('predictCholBtn').addEventListener('click', () => { runChol(); showToast('Đã phỏng đoán lượng Cholesterol'); });
+      runChol();
     }
 
-    // =========================================================================
-    // 7. TAB 5: VIETNAM MACROECONOMICS (GDP 1985-2024 & INFLATION 1996-2024)
-    // =========================================================================
-    let macroMainChart = null;
+    // Mục 5: Bảng 5.1, Bảng 5.2 & Biểu đồ kinh tế vĩ mô Việt Nam
+    let macroChartInstance = null;
     let currentMacroMode = 'dual';
 
+    function renderMacroChart() {
+      const infMap = new Map(INF_1996_2024.map((x) => [x.year, x.val]));
+      const overlap = GDP_1985_2024.filter((g) => infMap.has(g.year)).map((g) => ({
+        year: g.year,
+        gdp: g.val,
+        inf: infMap.get(g.year),
+      }));
+
+      const ctx = document.getElementById('macroMainChart').getContext('2d');
+      if (macroChartInstance) macroChartInstance.destroy();
+
+      if (currentMacroMode === 'scatter') {
+        macroChartInstance = new Chart(ctx, {
+          type: 'scatter',
+          data: {
+            datasets: [
+              { label: 'Điểm năm (Lạm phát %, Tăng trưởng GDP %)', data: overlap.map((d) => ({ x: d.inf, y: d.gdp })), backgroundColor: '#1e3a8a', pointRadius: 5.5 },
+              { type: 'line', label: 'Đường hồi quy tuyến tính', data: [{ x: -2, y: 6.49 }, { x: 24, y: 6.34 }], borderColor: '#b45309', borderWidth: 2, pointRadius: 0 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { title: { display: true, text: 'Tỷ lệ lạm phát (%)' } },
+              y: { title: { display: true, text: 'Tăng trưởng GDP (%)' } },
+            },
+          },
+        });
+        return;
+      }
+
+      if (currentMacroMode === 'combo') {
+        macroChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: overlap.map((d) => d.year),
+            datasets: [
+              { type: 'bar', label: 'Tăng trưởng GDP (%)', data: overlap.map((d) => d.gdp), backgroundColor: 'rgba(30, 58, 138, 0.72)', yAxisID: 'y' },
+              { type: 'line', label: 'Tỷ lệ lạm phát (%)', data: overlap.map((d) => d.inf), borderColor: '#b45309', backgroundColor: '#b45309', borderWidth: 2.4, pointRadius: 3.5, yAxisID: 'y1' },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { type: 'linear', position: 'left', title: { display: true, text: 'Tăng trưởng GDP (%)' } },
+              y1: { type: 'linear', position: 'right', title: { display: true, text: 'Tỷ lệ lạm phát (%)' }, grid: { drawOnChartArea: false } },
+            },
+          },
+        });
+        return;
+      }
+
+      macroChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: overlap.map((d) => d.year),
+          datasets: [
+            { label: 'Tăng trưởng GDP (%)', data: overlap.map((d) => d.gdp), borderColor: '#1e3a8a', backgroundColor: 'rgba(30, 58, 138, 0.12)', borderWidth: 2.4, pointRadius: 3.5, tension: 0.2 },
+            { label: 'Tỷ lệ lạm phát (%)', data: overlap.map((d) => d.inf), borderColor: '#b45309', backgroundColor: 'rgba(180, 83, 9, 0.12)', borderWidth: 2.4, pointRadius: 3.5, tension: 0.2 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: 'Tỷ lệ (%)' } } },
+        },
+      });
+    }
+
     function initMacroSection() {
-      // Populate Table 5.1 (4 pairs of columns x 10 rows = 40 years 1985-2024)
-      const gdpBody = document.getElementById('tableGdpBody');
+      // Bảng 5.1 (1985-2024: 40 năm -> 10 hàng x 4 cặp cột)
+      const gdpBody = document.getElementById('macroGdpRows');
       gdpBody.innerHTML = '';
       for (let r = 0; r < 10; r++) {
-        const cells = [];
+        let cells = '';
         for (let c = 0; c < 4; c++) {
           const item = GDP_1985_2024[c * 10 + r];
-          const borderCls = c > 0 ? 'border-l border-slate-800' : '';
-          cells.push(`<td class="py-1.5 px-2 font-bold text-white ${borderCls}">${item.Nam}</td><td class="py-1.5 px-2 text-sky-300">${item.GDP.toFixed(1)}</td>`);
+          const cls = c > 0 ? 'border-l border-slate-200' : '';
+          cells += `<td class="py-1.5 px-2 font-bold ${cls}">${item.year}</td><td class="py-1.5 px-2 text-blue-900 font-semibold">${item.val.toFixed(1)}</td>`;
         }
         const tr = document.createElement('tr');
-        tr.className = r % 2 === 0 ? 'bg-slate-900/40' : '';
-        tr.innerHTML = cells.join('');
+        tr.className = r % 2 === 0 ? 'bg-slate-50/60' : '';
+        tr.innerHTML = cells;
         gdpBody.appendChild(tr);
       }
 
-      // Populate Table 5.2 (3 pairs of columns x 10 rows = 29 years 1996-2024)
-      const infBody = document.getElementById('tableInfBody');
+      // Bảng 5.2 (1996-2024: 29 năm -> 10 hàng x 3 cặp cột)
+      const infBody = document.getElementById('macroInfRows');
       infBody.innerHTML = '';
       for (let r = 0; r < 10; r++) {
-        const cells = [];
+        let cells = '';
         for (let c = 0; c < 3; c++) {
           const item = INF_1996_2024[c * 10 + r];
-          const borderCls = c > 0 ? 'border-l border-slate-800' : '';
+          const cls = c > 0 ? 'border-l border-slate-200' : '';
           if (item) {
-            const valCls = item.Inf < 0 ? 'text-amber-300' : item.Inf >= 15 ? 'text-rose-400 font-bold' : 'text-rose-300';
-            cells.push(`<td class="py-1.5 px-2 font-bold text-white ${borderCls}">${item.Nam}</td><td class="py-1.5 px-2 ${valCls}">${item.Inf.toFixed(1)}</td>`);
+            const vCls = item.val >= 15 ? 'text-amber-800 font-extrabold' : 'text-slate-800 font-semibold';
+            cells += `<td class="py-1.5 px-2 font-bold ${cls}">${item.year}</td><td class="py-1.5 px-2 ${vCls}">${item.val.toFixed(1)}</td>`;
           } else {
-            cells.push(`<td class="py-1.5 px-2 ${borderCls}">—</td><td class="py-1.5 px-2">—</td>`);
+            cells += `<td class="py-1.5 px-2 text-slate-400 ${cls}">—</td><td class="py-1.5 px-2 text-slate-400">—</td>`;
           }
         }
         const tr = document.createElement('tr');
-        tr.className = r % 2 === 0 ? 'bg-slate-900/40' : '';
-        tr.innerHTML = cells.join('');
+        tr.className = r % 2 === 0 ? 'bg-slate-50/60' : '';
+        tr.innerHTML = cells;
         infBody.appendChild(tr);
       }
 
-      // Build merged 1996-2024 series
-      const merged = INF_1996_2024.map((infItem) => {
-        const gdpItem = GDP_1985_2024.find((g) => g.Nam === infItem.Nam);
-        return { nam: infItem.Nam, gdp: gdpItem ? gdpItem.GDP : null, inf: infItem.Inf };
-      });
-
-      const renderMacroMainChart = (mode) => {
-        const ctx = document.getElementById('macroMainChart').getContext('2d');
-        if (macroMainChart) macroMainChart.destroy();
-
-        const labels = merged.map((d) => d.nam);
-        const gdpVals = merged.map((d) => d.gdp);
-        const infVals = merged.map((d) => d.inf);
-
-        if (mode === 'combo') {
-          macroMainChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels,
-              datasets: [
-                {
-                  type: 'bar',
-                  label: 'Tăng trưởng GDP (%)',
-                  data: gdpVals,
-                  backgroundColor: 'rgba(56, 189, 248, 0.65)',
-                  borderColor: '#38bdf8',
-                  borderWidth: 1,
-                  yAxisID: 'y',
-                },
-                {
-                  type: 'line',
-                  label: 'Tỷ lệ lạm phát (%)',
-                  data: infVals,
-                  borderColor: '#fb7185',
-                  backgroundColor: '#fb7185',
-                  borderWidth: 2.5,
-                  pointRadius: 3,
-                  tension: 0.2,
-                  yAxisID: 'y1',
-                },
-              ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
-              plugins: { legend: { labels: { color: '#cbd5e1' } } },
-              scales: {
-                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-                y: {
-                  type: 'linear',
-                  position: 'left',
-                  title: { display: true, text: 'Tăng trưởng GDP (%)', color: '#38bdf8' },
-                  ticks: { color: '#38bdf8' },
-                  grid: { color: 'rgba(148,163,184,0.1)' },
-                },
-                y1: {
-                  type: 'linear',
-                  position: 'right',
-                  title: { display: true, text: 'Tỷ lệ lạm phát (%)', color: '#fb7185' },
-                  ticks: { color: '#fb7185' },
-                  grid: { drawOnChartArea: false },
-                },
-              },
-            },
-          });
-        } else {
-          macroMainChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-              labels,
-              datasets: [
-                {
-                  label: 'Tăng trưởng GDP (%)',
-                  data: gdpVals,
-                  borderColor: '#38bdf8',
-                  backgroundColor: 'rgba(56, 189, 248, 0.15)',
-                  borderWidth: 2.5,
-                  pointRadius: 3.5,
-                  tension: 0.25,
-                },
-                {
-                  label: 'Tỷ lệ lạm phát (%)',
-                  data: infVals,
-                  borderColor: '#fb7185',
-                  backgroundColor: 'rgba(251, 113, 133, 0.15)',
-                  borderWidth: 2.5,
-                  pointRadius: 3.5,
-                  tension: 0.25,
-                },
-              ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
-              plugins: { legend: { labels: { color: '#cbd5e1' } } },
-              scales: {
-                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-                y: { title: { display: true, text: 'Tỷ lệ (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
-              },
-            },
-          });
-        }
-      };
-
-      renderMacroMainChart(currentMacroMode);
-
-      document.querySelectorAll('.macro-mode-btn').forEach((btn) => {
+      document.querySelectorAll('.mchart-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          currentMacroMode = btn.getAttribute('data-macro-mode');
-          document.querySelectorAll('.macro-mode-btn').forEach((b) => {
+          currentMacroMode = btn.getAttribute('data-mchart');
+          document.querySelectorAll('.mchart-btn').forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'macro-mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 cursor-pointer'
-              : 'macro-mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+              ? 'mchart-btn px-3 py-1.5 rounded-xl font-bold bg-blue-900 text-white cursor-pointer'
+              : 'mchart-btn px-3 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 cursor-pointer';
           });
-          renderMacroMainChart(currentMacroMode);
+          renderMacroChart();
         });
       });
 
-      // Scatter + trendline chart for Inflation vs GDP (1996-2024)
-      new Chart(document.getElementById('macroScatterChart').getContext('2d'), {
-        type: 'scatter',
-        data: {
-          datasets: [
-            {
-              label: 'Năm (Lạm phát, GDP)',
-              data: merged.map((d) => ({ x: d.inf, y: d.gdp })),
-              backgroundColor: '#2dd4bf',
-              pointRadius: 5,
-            },
-            {
-              type: 'line',
-              label: 'Xu hướng tuyến tính',
-              data: [
-                { x: -2.0, y: 6.49 },
-                { x: 24.0, y: 6.34 },
-              ],
-              borderColor: '#f97316',
-              borderWidth: 2,
-              pointRadius: 0,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-          scales: {
-            x: { title: { display: true, text: 'Lạm phát (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: { title: { display: true, text: 'GDP (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-          },
-        },
-      });
+      renderMacroChart();
     }
 
-    function initAllCharts() {
-      updateStockDashboard();
+    function initDataModules() {
+      updateAbcDashboard(false);
       initHealthSection();
       initMacroSection();
 
-      document.getElementById('stockStartDay').addEventListener('input', () => { stockPage = 1; updateStockDashboard(); });
-      document.getElementById('stockEndDay').addEventListener('input', () => { stockPage = 1; updateStockDashboard(); });
-      document.getElementById('stockColSelect').addEventListener('change', updateStockDashboard);
-      document.getElementById('stockChartType').addEventListener('change', updateStockDashboard);
-      document.getElementById('stockSearchInput').addEventListener('input', () => {
-        stockPage = 1;
-        renderStockTable(getStockFilteredRows());
+      document.getElementById('abcStartDay').addEventListener('input', () => { abcPage = 1; updateAbcDashboard(false); });
+      document.getElementById('abcEndDay').addEventListener('input', () => { abcPage = 1; updateAbcDashboard(false); });
+      document.getElementById('abcSeriesSelect').addEventListener('change', () => { abcPage = 1; updateAbcDashboard(false); });
+      document.getElementById('abcTypeSelect').addEventListener('change', () => updateAbcDashboard(false));
+      document.getElementById('abcUpdateBtn').addEventListener('click', () => updateAbcDashboard(true));
+
+      document.getElementById('abcPagePrev').addEventListener('click', () => {
+        if (abcPage > 1) { abcPage--; renderAbcTablePage(getAbcRangeRows()); }
       });
-      document.getElementById('btnPrevStockPage').addEventListener('click', () => {
-        if (stockPage > 1) {
-          stockPage--;
-          renderStockTable(getStockFilteredRows());
-        }
-      });
-      document.getElementById('btnNextStockPage').addEventListener('click', () => {
-        const totalPages = Math.max(1, Math.ceil(getStockFilteredRows().length / stockPageSize));
-        if (stockPage < totalPages) {
-          stockPage++;
-          renderStockTable(getStockFilteredRows());
-        }
+      document.getElementById('abcPageNext').addEventListener('click', () => {
+        const total = Math.max(1, Math.ceil(getAbcRangeRows().length / abcPageSize));
+        if (abcPage < total) { abcPage++; renderAbcTablePage(getAbcRangeRows()); }
       });
     }
   </script>
