@@ -318,152 +318,334 @@ async def main_page():
     </section>
 
 <!-- ===================================================================== -->
-    <!-- TAB: 2. MÔ PHỎNG CHUYỂN ĐỘNG BROWN                                    -->
+    <!-- TAB 2: CHUYỂN ĐỘNG BROWN 3D (CHƯƠNG 2 - NỘI DUNG 1)                   -->
     <!-- ===================================================================== -->
-    <section id="panel-ch2" class="tab-panel hidden space-y-6">
-      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-black text-blue-950">2. Mô phỏng chuyển động Brown</h2>
-        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.1. Cơ sở lý thuyết</h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-extrabold text-slate-900">2.1.1. Bước ngẫu nhiên</h4>
-            <p class="leading-relaxed">
-              Mô tả quỹ đạo của đối tượng dịch chuyển qua các bước kế tiếp với hướng và độ dài mang tính ngẫu nhiên theo phân phối xác suất. Với bước thời gian <code class="text-xs bg-white px-1 rounded border">Δt</code>, vị trí sau <code class="text-xs bg-white px-1 rounded border">n</code> bước là:
-            </p>
-            <div class="p-2.5 rounded-lg bg-white border border-blue-200 font-mono text-xs sm:text-sm font-bold text-blue-900">
-              r_n = r_0 + ∑_{k=1}^{n} Δr_k
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-extrabold text-slate-900">2.1.2. Chuyển động Brown</h4>
-            <p class="leading-relaxed">
-              Chuyển động nhiệt hỗn loạn của các hạt vi mô do va chạm ngẫu nhiên liên tục với phân tử môi trường; số gia độc lập theo phân phối chuẩn kỳ vọng 0. Trong không gian 3 chiều (<code class="text-xs bg-white px-1 rounded border">d = 3</code>), bình phương độ dịch chuyển trung bình (MSD):
-            </p>
-            <div class="p-2.5 rounded-lg bg-white border border-amber-300 font-mono text-xs sm:text-sm font-bold text-amber-900">
-              MSD = ⟨||r(t) - r(0)||²⟩ = 6Dt
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="doc-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.2. Phân tích từng khối mã nguồn &amp; Mô phỏng tương tác</h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
-          <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-1">
-            <div class="font-bold text-blue-950">2.2.1. Khởi tạo tham số, ma trận tọa độ &amp; điều kiện biên phản xạ</div>
-            <p>
-              <strong>300 hạt</strong> (<code class="text-xs">n_particles = 300</code>) trong hộp lập phương <code class="text-xs">[0, 6]^3</code> (<code class="text-xs">box_size = 6.0</code>), <strong>750 bước</strong> (30 giây × 25 fps), bán kính hạt <code class="text-xs">r = 0.2</code> (tâm trong <code class="text-xs">[0.2, 5.8]</code>). Phản xạ biên dưới: <code class="text-xs">2*r - pos</code>; biên trên: <code class="text-xs">2*box_size - 2*r - pos</code>. Chia 3 nhóm màu: <strong>Đỏ</strong> (trục X), <strong>Xanh lá</strong> (trục Y), <strong>Tím</strong> (trục Z).
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div class="font-bold text-blue-950">2.2.2. Thiết kế khung giao diện đa góc nhìn</div>
-            <p>
-              Hàm <code class="text-xs">create_figure()</code> dựng lưới <code class="text-xs">GridSpec</code> (3×2): cột trái hiển thị không gian 3D (<code class="text-xs">ax3d</code>), cột phải hiển thị 3 mặt phẳng chiếu trực giao <code class="text-xs">xy</code>, <code class="text-xs">xz</code>, <code class="text-xs">yz</code> dùng chung cho video và ảnh tĩnh.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div class="font-bold text-blue-950">2.2.3. Truy vết quỹ đạo, xoay camera động &amp; xuất video brownian.mp4</div>
-            <p>
-              Vẽ vệt quỹ đạo (<code class="text-xs">trail_len = 25</code>) cho 3 hạt đại diện Đỏ/Xanh/Tím, cập nhật tọa độ động, điều chỉnh độ mờ <code class="text-xs">alpha</code>, xoay góc <code class="text-xs">azim</code> 360° qua 750 khung hình và xuất <code class="text-xs">brownian.mp4</code> (25 fps, bitrate 2500) bằng <code class="text-xs">FuncAnimation</code> + <code class="text-xs">FFMpegWriter</code>.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
-            <div class="font-bold text-amber-950">2.2.4. Xuất ảnh trạng thái kết thúc brownian.png</div>
-            <p>
-              Lấy trạng thái cuối <code class="text-xs">history[-1]</code> lưu thành <code class="text-xs">brownian.png</code> (150 dpi) để chèn minh họa trực tiếp vào báo cáo.
-            </p>
-          </div>
-        </div>
-
-        <!-- Khung điều khiển tương tác Canvas -->
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm font-extrabold text-blue-950">
-              Mô phỏng tương tác HTML5 Canvas — Chuyển động Brown 3D &amp; 3 Mặt chiếu
+    <section id="panel-brownian" class="tab-panel hidden space-y-8">
+      <!-- Theory Card -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+              Chương 2 — Nội dung 1
             </span>
-            <div class="flex flex-wrap gap-2">
-              <button id="brPlayBtn" class="px-3.5 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
-                Tạm dừng
-              </button>
-              <button id="brCamBtn" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-blue-950 border border-slate-300 text-xs font-bold cursor-pointer">
-                Xoay camera: Bật
-              </button>
-              <button id="brResetBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold cursor-pointer">
-                Đặt lại
-              </button>
+            <h2 class="text-2xl font-bold text-white mt-2">
+              2.1. Cơ sở lý thuyết: Bước ngẫu nhiên &amp; Chuyển động Brown
+            </h2>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-mono">
+            Video: brownian.mp4 (30s, 25fps) • Ảnh: brownian.png
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-300 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <h3 class="font-bold text-white text-base">Bước ngẫu nhiên (Random Walk)</h3>
+            <p>
+              Là quá trình chuyển động rời rạc qua từng bước thời gian <code class="text-sky-300">Δt</code> mà hướng và biên độ mỗi bước tuân theo quy luật ngẫu nhiên. Vị trí tại bước thứ <code class="text-sky-300">n</code> được tích lũy từ trạng thái ban đầu:
+            </p>
+            <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-sky-300 text-center text-xs sm:text-sm">
+              r_n = r_0 + Σ_{k=1}^{n} Δr_k
             </div>
+            <p>
+              Khi bước nhảy nhỏ và số bước đủ lớn, quá trình rời rạc hội tụ về mô hình khuếch tán liên tục trong vật lý và xác suất thống kê.
+            </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div>
-              <div class="flex justify-between font-semibold mb-1">
-                <label for="brSliderCount">Số hạt (n_particles):</label>
-                <span id="brCountOut" class="font-mono text-blue-900 font-bold">300</span>
-              </div>
-              <input id="brSliderCount" type="range" min="60" max="420" step="30" value="300" class="w-full cursor-pointer" />
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <h3 class="font-bold text-white text-base">Chuyển động Brown trong không gian 3D</h3>
+            <p>
+              Mô tả chuyển động nhiệt hỗn loạn, liên tục đổi hướng của các hạt vi mô do va chạm ngẫu nhiên với các phân tử môi trường. Trong không gian 3 chiều (<code class="text-sky-300">d = 3</code>), bình phương độ dịch chuyển trung bình (<strong>MSD</strong>) tăng tuyến tính theo thời gian:
+            </p>
+            <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-emerald-300 text-center text-xs sm:text-sm">
+              &lt;||r(t) - r(0)||²&gt; = 6Dt
             </div>
-            <div>
-              <div class="flex justify-between font-semibold mb-1">
-                <label for="brSliderStep">Bước nhảy (step_size):</label>
-                <span id="brStepOut" class="font-mono text-blue-900 font-bold">0.040</span>
-              </div>
-              <input id="brSliderStep" type="range" min="0.015" max="0.08" step="0.005" value="0.04" class="w-full cursor-pointer" />
-            </div>
-            <div>
-              <div class="flex justify-between font-semibold mb-1">
-                <label for="brSliderTrail">Độ dài vệt (trail_len):</label>
-                <span id="brTrailOut" class="font-mono text-blue-900 font-bold">25</span>
-              </div>
-              <input id="brSliderTrail" type="range" min="5" max="50" step="5" value="25" class="w-full cursor-pointer" />
-            </div>
-          </div>
-
-          <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#13131f]">
-            <canvas id="brownianCanvas" class="w-full block"></canvas>
+            <p>
+              trong đó <code class="text-sky-300">D</code> là hệ số khuếch tán của hạt trong môi trường và các số gia dịch chuyển độc lập theo phân phối chuẩn kỳ vọng 0.
+            </p>
           </div>
         </div>
       </div>
 
-      <div class="doc-card rounded-2xl p-6 sm:p-8 space-y-3">
-        <h3 class="text-base sm:text-lg font-extrabold text-blue-900">2.3. Kết quả mô phỏng</h3>
-        <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
-          <li><strong>Tệp video xuất ra:</strong> <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">brownian.mp4</code> (30 giây, 25 fps, 750 khung hình), thể hiện sự khuếch tán của 300 hạt bụi trong hộp <code class="text-xs bg-slate-100 px-1 rounded">[0, 6]^3</code>, vệt quỹ đạo của 3 hạt đại diện, tọa độ cập nhật theo thời gian và camera xoay 3D.</li>
-          <li><strong>Hình ảnh trạng thái:</strong> <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">brownian.png</code> lưu phân bố hạt và tọa độ tại khung hình cuối cùng phục vụ báo cáo.</li>
-        </ul>
+      <!-- Interactive Browser Canvas Simulation -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Mô phỏng tương tác trực tiếp trên trình duyệt (3D + 3 mặt chiếu xy, xz, yz)</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Mô phỏng phản xạ đàn hồi bên trong hộp lập phương <code class="text-sky-300">[0, 6]³</code> với bán kính hạt <code class="text-sky-300">r = 0.2</code>, 3 nhóm màu Đỏ (X) – Xanh lá (Y) – Tím (Z).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnToggleBrownian" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+              Tạm dừng
+            </button>
+            <button id="btnResetBrownian" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm">
+          <div>
+            <div class="flex justify-between mb-1">
+              <label for="sliderParticles" class="text-slate-300 font-medium">Số hạt mô phỏng:</label>
+              <span id="valParticles" class="font-mono font-bold text-sky-300">300</span>
+            </div>
+            <input id="sliderParticles" type="range" min="60" max="450" step="30" value="300" class="w-full cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-1">
+              <label for="sliderStepSize" class="text-slate-300 font-medium">Độ lệch chuẩn bước nhảy:</label>
+              <span id="valStepSize" class="font-mono font-bold text-emerald-300">0.040</span>
+            </div>
+            <input id="sliderStepSize" type="range" min="0.015" max="0.09" step="0.005" value="0.04" class="w-full cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-1">
+              <label for="sliderTrail" class="text-slate-300 font-medium">Độ dài vệt quỹ đạo:</label>
+              <span id="valTrail" class="font-mono font-bold text-purple-300">25</span>
+            </div>
+            <input id="sliderTrail" type="range" min="5" max="60" step="5" value="25" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Responsive Canvas Container -->
+        <div class="w-full rounded-2xl overflow-hidden border border-slate-700/90 bg-[#13131f]">
+          <canvas id="brownianCanvas" class="w-full block"></canvas>
+        </div>
+
+        <!-- Output Artifacts Notice -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold shrink-0">.MP4</span>
+            <div>
+              <strong class="text-white">Tệp video xuất ra: <code class="text-sky-300">brownian.mp4</code></strong>
+              <p class="text-slate-400 mt-0.5">
+                Thời lượng 30 giây, tốc độ 25 khung hình/giây (750 khung hình), tích hợp truy vết quỹ đạo 3 hạt đại diện, cập nhật tọa độ động và góc nhìn 3D xoay trọn 360°.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold shrink-0">.PNG</span>
+            <div>
+              <strong class="text-white">Ảnh trạng thái kết thúc: <code class="text-emerald-300">brownian.png</code></strong>
+              <p class="text-slate-400 mt-0.5">
+                Ghi nhận trạng thái phân bố hạt tại khung hình cuối cùng cùng tọa độ 3 hạt đại diện để chèn trực tiếp vào báo cáo tiểu luận.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
+      <!-- 4-Part Method & Python Code Breakdown -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-xl font-bold text-white">2.2. Phương pháp và cài đặt (Chia 4 mục chi tiết)</h3>
+          <button onclick="copyCode('pythonBrownianCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
+            Sao chép toàn bộ mã Python
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <h4 class="font-bold text-sky-300">Mục 1: Khởi tạo tham số &amp; điều kiện biên phản xạ</h4>
+            <p>
+              Thiết lập 300 hạt (<code class="text-slate-200">n_particles = 300</code>) trong hộp lập phương <code class="text-slate-200">[0, 6]³</code> (<code class="text-slate-200">box_size = 6.0</code>) kéo dài 30 giây ở 25 fps (<code class="text-slate-200">n_steps = 750</code>). Mỗi bước, ma trận <code class="text-slate-200">positions</code> (300 × 3) cộng thêm bước ngẫu nhiên chuẩn <code class="text-slate-200">np.random.normal(0, step_size, ...)</code>. Vì bán kính hạt <code class="text-slate-200">r = 0.2</code>, tâm hạt nằm trong <code class="text-slate-200">[0.2, 5.8]</code>: chạm biên dưới (<code class="text-slate-200">pos - r &lt; 0</code>) phản xạ thành <code class="text-slate-200">2*r - pos</code>; chạm biên trên (<code class="text-slate-200">pos + r &gt; box_size</code>) phản xạ thành <code class="text-slate-200">2*box_size - 2*r - pos</code>. Chia 3 nhóm màu Đỏ (X), Xanh lá (Y), Tím (Z).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <h4 class="font-bold text-indigo-300">Mục 2: Thiết kế khung giao diện 3D + 3 mặt chiếu</h4>
+            <p>
+              Hàm <code class="text-slate-200">create_figure()</code> sử dụng <code class="text-slate-200">GridSpec</code> (3 hàng × 2 cột): cột trái hiển thị không gian 3D (<code class="text-slate-200">ax3d</code>), cột phải hiển thị lần lượt 3 mặt phẳng chiếu <strong>xy</strong>, <strong>xz</strong> và <strong>yz</strong> với nền tối khoa học đồng nhất cho cả video lẫn ảnh tĩnh.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <h4 class="font-bold text-purple-300">Mục 3: Truy vết quỹ đạo &amp; xoay camera xuất brownian.mp4</h4>
+            <p>
+              Vẽ vệt quỹ đạo (<code class="text-slate-200">trail_len = 25</code>) cho 3 hạt đại diện, cập nhật tọa độ động trên trục, hiệu ứng độ trong suốt <code class="text-slate-200">alpha</code>, xoay góc <code class="text-slate-200">azim</code> trọn 360° qua 750 khung hình và xuất <code class="text-slate-200">brownian.mp4</code> bằng <code class="text-slate-200">FuncAnimation</code> + <code class="text-slate-200">FFMpegWriter</code>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <h4 class="font-bold text-emerald-300">Mục 4: Xuất ảnh trạng thái kết thúc brownian.png</h4>
+            <p>
+              Lấy cấu hình tọa độ tại bước cuối <code class="text-slate-200">history[-1]</code> để xuất tệp hình ảnh <code class="text-slate-200">brownian.png</code> (150 dpi) phục vụ chèn trực tiếp vào tài liệu báo cáo.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+            brownian_3d_simulation.py
+          </div>
+          <pre class="p-4 overflow-x-auto"><code id="pythonBrownianCode">import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+from matplotlib.animation import FuncAnimation, FFMpegWriter
+
+# [Mục 1] Cấu hình tham số (30 giây với 25 fps -> 750 frames) &amp; điều kiện biên [0, 6]^3
+np.random.seed(42)
+n_particles = 300
+n_steps = 750
+box_size = 6.0
+step_size = 0.04
+particle_radius = 0.2
+
+positions = np.random.uniform(particle_radius + 1, box_size - particle_radius - 1, (n_particles, 3))
+history = np.zeros((n_steps, n_particles, 3))
+history[0] = positions.copy()
+
+for t in range(1, n_steps):
+    positions += np.random.normal(0, step_size, (n_particles, 3))
+    for i in range(n_particles):
+        for d in range(3):
+            if positions[i, d] - particle_radius &lt; 0:
+                positions[i, d] = particle_radius * 2 - positions[i, d]
+            elif positions[i, d] + particle_radius &gt; box_size:
+                positions[i, d] = 2 * box_size - 2 * particle_radius - positions[i, d]
+    history[t] = positions.copy()
+
+# Phân chia 3 nhóm màu chủ đạo: Đỏ (X), Xanh lá (Y), Tím (Z)
+group_size = n_particles // 3
+base_colors = np.zeros((n_particles, 4))
+base_colors[:group_size, :] = [0.9, 0.2, 0.2, 1.0]
+base_colors[group_size:2*group_size, :] = [0.1, 0.8, 0.3, 1.0]
+base_colors[2*group_size:, :] = [0.6, 0.2, 0.9, 1.0]
+
+# [Mục 2] Thiết kế khung giao diện 3D + 3 mặt chiếu xy, xz, yz
+def create_figure():
+    fig = plt.figure(figsize=(11, 7), facecolor='#11111b')
+    gs = fig.add_gridspec(3, 2, width_ratios=[1.3, 1], wspace=0.3, hspace=0.35)
+    ax3d = fig.add_subplot(gs[:, 0], projection='3d', facecolor='#1e1e2e')
+    axs = [
+        ax3d,
+        fig.add_subplot(gs[0, 1], facecolor='#1e1e2e'),
+        fig.add_subplot(gs[1, 1], facecolor='#1e1e2e'),
+        fig.add_subplot(gs[2, 1], facecolor='#1e1e2e'),
+    ]
+    for ax in axs:
+        ax.set_facecolor('#1e1e2e')
+        for spine in ax.spines.values():
+            spine.set_color('#cdd6f4')
+    ax3d.set_xlim(0, box_size)
+    ax3d.set_ylim(0, box_size)
+    ax3d.set_zlim(0, box_size)
+    ax3d.set_xlabel('x = 0.00', color='#ff6b6b', labelpad=2, fontsize=9)
+    ax3d.set_ylabel('y = 0.00', color='#51cf66', labelpad=2, fontsize=9)
+    ax3d.set_zlabel('z = 0.00', color='#cc5de8', labelpad=2, fontsize=9)
+    ax3d.tick_params(colors='#cdd6f4', labelsize=8)
+    for ax, title in zip(axs[1:], ['Mặt phẳng xy', 'Mặt phẳng xz', 'Mặt phẳng yz']):
+        ax.set_xlim(0, box_size)
+        ax.set_ylim(0, box_size)
+        ax.set_title(title, color='#cdd6f4', fontsize=9, pad=2)
+        ax.tick_params(colors='#cdd6f4', labelsize=7)
+    return fig, axs
+
+# [Mục 3] Truy vết quỹ đạo, xoay camera động và xuất video brownian.mp4
+fig_v, axs_v = create_figure()
+initial_p = history[0]
+alphas = 0.3 + 0.7 * (1.0 - np.abs(initial_p[:, 0] - box_size / 2) / (box_size / 2))
+current_colors = base_colors.copy()
+current_colors[:, 3] = np.clip(alphas, 0.15, 1.0)
+
+scat3d = axs_v[0].scatter(initial_p[:, 0], initial_p[:, 1], initial_p[:, 2], s=30, c=current_colors, edgecolors='none')
+scats_2d = [
+    axs_v[i].scatter(initial_p[:, d1], initial_p[:, d2], s=15, c=current_colors, edgecolors='none')
+    for i, (d1, d2) in enumerate([(0, 1), (0, 2), (1, 2)], 1)
+]
+
+idx_1, idx_2, idx_3 = 0, group_size, 2 * group_size
+trail_len = 25
+line_trail1, = axs_v[0].plot([], [], [], color='#ff6b6b', lw=2, alpha=0.8)
+line_trail2, = axs_v[0].plot([], [], [], color='#51cf66', lw=2, alpha=0.8)
+line_trail3, = axs_v[0].plot([], [], [], color='#cc5de8', lw=2, alpha=0.8)
+
+coord_text = axs_v[0].text2D(
+    0.02, 0.90, "", transform=axs_v[0].transAxes, color='#cdd6f4', fontsize=8, fontweight='bold',
+    bbox=dict(boxstyle='round,pad=0.4', facecolor='#313244', edgecolor='#45475a', alpha=0.85)
+)
+
+def update(frame):
+    p = history[frame]
+    axs_v[0].set_xlabel(f'x = {p[0, 0]:.2f}', color='#ff6b6b', labelpad=2, fontsize=9)
+    axs_v[0].set_ylabel(f'y = {p[0, 1]:.2f}', color='#51cf66', labelpad=2, fontsize=9)
+    axs_v[0].set_zlabel(f'z = {p[0, 2]:.2f}', color='#cc5de8', labelpad=2, fontsize=9)
+    axs_v[0].view_init(elev=30, azim=30 + frame * (360 / n_steps))
+    dynamic_alphas = 0.3 + 0.7 * (1.0 - np.abs(p[:, 0] - box_size / 2) / (box_size / 2))
+    dynamic_colors = base_colors.copy()
+    dynamic_colors[:, 3] = np.clip(dynamic_alphas, 0.15, 1.0)
+    scat3d._offsets3d = (p[:, 0], p[:, 1], p[:, 2])
+    scat3d.set_facecolor(dynamic_colors)
+    for s_2d, (d1, d2) in zip(scats_2d, [(0, 1), (0, 2), (1, 2)]):
+        s_2d.set_offsets(p[:, [d1, d2]])
+        s_2d.set_facecolor(dynamic_colors)
+    start_f = max(0, frame - trail_len)
+    t_hist = history[start_f:frame + 1]
+    line_trail1.set_data(t_hist[:, idx_1, 0], t_hist[:, idx_1, 1])
+    line_trail1.set_3d_properties(t_hist[:, idx_1, 2])
+    line_trail2.set_data(t_hist[:, idx_2, 0], t_hist[:, idx_2, 1])
+    line_trail2.set_3d_properties(t_hist[:, idx_2, 2])
+    line_trail3.set_data(t_hist[:, idx_3, 0], t_hist[:, idx_3, 1])
+    line_trail3.set_3d_properties(t_hist[:, idx_3, 2])
+    coord_text.set_text(
+        f"Frame: {frame}/{n_steps}\n"
+        f"• Hạt 1 (Đỏ): ({p[idx_1,0]:.2f}, {p[idx_1,1]:.2f}, {p[idx_1,2]:.2f})\n"
+        f"• Hạt 2 (Xanh): ({p[idx_2,0]:.2f}, {p[idx_2,1]:.2f}, {p[idx_2,2]:.2f})\n"
+        f"• Hạt 3 (Tím): ({p[idx_3,0]:.2f}, {p[idx_3,1]:.2f}, {p[idx_3,2]:.2f})"
+    )
+    return [scat3d] + scats_2d + [line_trail1, line_trail2, line_trail3, coord_text]
+
+anim = FuncAnimation(fig_v, update, frames=n_steps, interval=40)
+anim.save("brownian.mp4", writer=FFMpegWriter(fps=25, bitrate=2500))
+plt.close(fig_v)
+
+# [Mục 4] Xuất ảnh trạng thái kết thúc brownian.png
+fig_f, axs_f = create_figure()
+fp = history[-1]
+final_alphas = 0.3 + 0.7 * (1.0 - np.abs(fp[:, 0] - box_size / 2) / (box_size / 2))
+final_colors = base_colors.copy()
+final_colors[:, 3] = np.clip(final_alphas, 0.15, 1.0)
+axs_f[0].scatter(fp[:, 0], fp[:, 1], fp[:, 2], s=30, c=final_colors, edgecolors='none')
+for i, (d1, d2) in enumerate([(0, 1), (0, 2), (1, 2)], 1):
+    axs_f[i].scatter(fp[:, d1], fp[:, d2], s=15, c=final_colors, edgecolors='none')
+fig_f.suptitle("Mô phỏng Chuyển động Brown 3D", color='#cdd6f4', fontsize=12, fontweight='bold', y=0.95)
+fig_f.savefig("brownian.png", dpi=150, bbox_inches='tight', facecolor=fig_f.get_facecolor())
+plt.close(fig_f)</code></pre>
+        </div>
+      </div>
+
+      <!-- Canvas 3D + Tọa độ + 3 Mặt phẳng Đỏ / Xanh / Tím -->
       <script>
         (function () {
           const brCanvas = document.getElementById('brownianCanvas');
           if (!brCanvas) return;
 
           const brCtx = brCanvas.getContext('2d');
-          const brCountSlider = document.getElementById('brSliderCount');
-          const brStepSlider = document.getElementById('brSliderStep');
-          const brTrailSlider = document.getElementById('brSliderTrail');
-          const brCountOut = document.getElementById('brCountOut');
-          const brStepOut = document.getElementById('brStepOut');
-          const brTrailOut = document.getElementById('brTrailOut');
-          const brPlayBtn = document.getElementById('brPlayBtn');
-          const brCamBtn = document.getElementById('brCamBtn');
-          const brResetBtn = document.getElementById('brResetBtn');
+          const countSlider = document.getElementById('sliderParticles');
+          const stepSlider = document.getElementById('sliderStepSize');
+          const trailSlider = document.getElementById('sliderTrail');
+          const countOut = document.getElementById('valParticles');
+          const stepOut = document.getElementById('valStepSize');
+          const trailOut = document.getElementById('valTrail');
+          const toggleBtn = document.getElementById('btnToggleBrownian');
+          const resetBtn = document.getElementById('btnResetBrownian');
 
           const BOX_SIZE = 6.0;
           const RADIUS = 0.2;
-          let brPlaying = true;
-          let brRotateCam = true;
-          let brAzim = 0.62;
+          let running = true;
+          let azim = 0.62;
           let particles = [];
           let trails = [[], [], []];
 
-          function initBrownian() {
-            const n = brCountSlider ? parseInt(brCountSlider.value, 10) : 300;
+          function initSim() {
+            const n = countSlider ? parseInt(countSlider.value, 10) : 300;
             particles = [];
             for (let i = 0; i < n; i++) {
               particles.push({
@@ -479,7 +661,7 @@ async def main_page():
             });
           }
 
-          function reflectCoord(val) {
+          function reflect(val) {
             const minB = RADIUS;
             const maxB = BOX_SIZE - RADIUS;
             let v = val;
@@ -490,17 +672,17 @@ async def main_page():
             return v;
           }
 
-          function stepBrownian(scaleFactor = 1) {
-            const baseStep = brStepSlider ? parseFloat(brStepSlider.value) : 0.04;
-            const step = baseStep * 2.4 * scaleFactor;
+          function stepSim(dtScale = 1) {
+            const baseStep = stepSlider ? parseFloat(stepSlider.value) : 0.04;
+            const amp = baseStep * 2.4 * dtScale;
             for (let i = 0; i < particles.length; i++) {
               const p = particles[i];
-              p.x = reflectCoord(p.x + (Math.random() - 0.5) * 2 * step);
-              p.y = reflectCoord(p.y + (Math.random() - 0.5) * 2 * step);
-              p.z = reflectCoord(p.z + (Math.random() - 0.5) * 2 * step);
+              p.x = reflect(p.x + (Math.random() - 0.5) * 2 * amp);
+              p.y = reflect(p.y + (Math.random() - 0.5) * 2 * amp);
+              p.z = reflect(p.z + (Math.random() - 0.5) * 2 * amp);
             }
 
-            const maxTrail = brTrailSlider ? parseInt(brTrailSlider.value, 10) : 25;
+            const maxTrail = trailSlider ? parseInt(trailSlider.value, 10) : 25;
             for (let g = 0; g < 3; g++) {
               const p = particles[g];
               trails[g].push({ x: p.x, y: p.y, z: p.z });
@@ -513,8 +695,8 @@ async def main_page():
             const ny = (y - BOX_SIZE / 2) / BOX_SIZE;
             const nz = (z - BOX_SIZE / 2) / BOX_SIZE;
 
-            const cosA = Math.cos(brAzim);
-            const sinA = Math.sin(brAzim);
+            const cosA = Math.cos(azim);
+            const sinA = Math.sin(azim);
             const rx = nx * cosA - ny * sinA;
             const ry = nx * sinA + ny * cosA;
             const elev = 0.42;
@@ -525,7 +707,7 @@ async def main_page():
             };
           }
 
-          function drawProjectionPlane(ctx, x0, y0, size, pts, theme, title) {
+          function drawPlane(ctx, x0, y0, size, pts, theme, title) {
             ctx.fillStyle = theme.bgTint;
             ctx.fillRect(x0, y0, size, size);
 
@@ -577,7 +759,7 @@ async def main_page():
             ctx.textAlign = 'left';
           }
 
-          function drawBrownian() {
+          function drawFrame() {
             const w = brCanvas.width;
             const h = brCanvas.height;
             brCtx.clearRect(0, 0, w, h);
@@ -702,7 +884,7 @@ async def main_page():
               brCtx.fill();
             }
 
-            // Hộp chú thích tọa độ 3 hạt góc trên trái
+            // Hộp tọa độ 3 hạt góc trên trái
             const boxX = 24;
             const boxY = 48;
             const boxW = 224;
@@ -723,7 +905,7 @@ async def main_page():
             brCtx.fillStyle = '#d8b4fe';
             brCtx.fillText(`• Hạt 3 (Tím):  (${p3.x.toFixed(2)}, ${p3.y.toFixed(2)}, ${p3.z.toFixed(2)})`, boxX + 9, boxY + 51);
 
-            // 3 Mặt phẳng chiếu bên phải — Đỏ (xy), Xanh lá (xz), Tím (yz)
+            // 3 Mặt phẳng chiếu bên phải — Đồng bộ 3 màu: Đỏ (xy), Xanh lá (xz), Tím (yz)
             const rightLeft = splitX + 26;
             const rightWidth = Math.max(120, w - rightLeft - 24);
             const usableH = h - 66;
@@ -732,8 +914,8 @@ async def main_page():
             const py1 = 50;
             const gap = Math.max(18, Math.floor((usableH - planeSize * 3) / 2));
 
-            // 1. Mặt chiếu XY -> ĐỎ
-            drawProjectionPlane(
+            // 1. Mặt phẳng xy -> ĐỎ
+            drawPlane(
               brCtx, px0, py1, planeSize,
               particles.map((p) => ({ u: p.x, v: p.y })),
               {
@@ -743,11 +925,11 @@ async def main_page():
                 titleColor: '#fda4af',
                 dotColor: '#f43f5e',
               },
-              'Mặt chiếu XY'
+              'Mặt phẳng xy'
             );
 
-            // 2. Mặt chiếu XZ -> XANH LÁ
-            drawProjectionPlane(
+            // 2. Mặt phẳng xz -> XANH LÁ
+            drawPlane(
               brCtx, px0, py1 + planeSize + gap, planeSize,
               particles.map((p) => ({ u: p.x, v: p.z })),
               {
@@ -757,11 +939,11 @@ async def main_page():
                 titleColor: '#86efac',
                 dotColor: '#22c55e',
               },
-              'Mặt chiếu XZ'
+              'Mặt phẳng xz'
             );
 
-            // 3. Mặt chiếu YZ -> TÍM
-            drawProjectionPlane(
+            // 3. Mặt phẳng yz -> TÍM
+            drawPlane(
               brCtx, px0, py1 + (planeSize + gap) * 2, planeSize,
               particles.map((p) => ({ u: p.y, v: p.z })),
               {
@@ -771,261 +953,326 @@ async def main_page():
                 titleColor: '#d8b4fe',
                 dotColor: '#c084fc',
               },
-              'Mặt chiếu YZ'
+              'Mặt phẳng yz'
             );
           }
 
-          function resizeBrownianCanvas() {
+          function resizeCanvas() {
             const rect = brCanvas.parentElement.getBoundingClientRect();
             brCanvas.width = Math.max(360, Math.floor(rect.width));
             brCanvas.height = 460;
-            drawBrownian();
+            drawFrame();
           }
 
-          if (brCountSlider) {
-            brCountSlider.addEventListener('input', () => {
-              if (brCountOut) brCountOut.textContent = brCountSlider.value;
-              initBrownian();
-              drawBrownian();
+          if (countSlider) {
+            countSlider.addEventListener('input', () => {
+              if (countOut) countOut.textContent = countSlider.value;
+              initSim();
+              drawFrame();
             });
           }
-          if (brStepSlider) {
-            brStepSlider.addEventListener('input', () => {
-              if (brStepOut) brStepOut.textContent = parseFloat(brStepSlider.value).toFixed(3);
+          if (stepSlider) {
+            stepSlider.addEventListener('input', () => {
+              if (stepOut) stepOut.textContent = parseFloat(stepSlider.value).toFixed(3);
             });
           }
-          if (brTrailSlider) {
-            brTrailSlider.addEventListener('input', () => {
-              if (brTrailOut) brTrailOut.textContent = brTrailSlider.value;
-              drawBrownian();
+          if (trailSlider) {
+            trailSlider.addEventListener('input', () => {
+              if (trailOut) trailOut.textContent = trailSlider.value;
+              drawFrame();
             });
           }
-          if (brPlayBtn) {
-            brPlayBtn.addEventListener('click', () => {
-              brPlaying = !brPlaying;
-              brPlayBtn.textContent = brPlaying ? 'Tạm dừng' : 'Tiếp tục';
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              running = !running;
+              toggleBtn.textContent = running ? 'Tạm dừng' : 'Tiếp tục';
             });
           }
-          if (brCamBtn) {
-            brCamBtn.addEventListener('click', () => {
-              brRotateCam = !brRotateCam;
-              brCamBtn.textContent = `Xoay camera: ${brRotateCam ? 'Bật' : 'Tắt'}`;
-            });
-          }
-          if (brResetBtn) {
-            brResetBtn.addEventListener('click', () => {
-              brAzim = 0.62;
-              initBrownian();
-              drawBrownian();
-              if (typeof showToast === 'function') showToast('Đã đặt lại mô phỏng chuyển động Brown');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              azim = 0.62;
+              initSim();
+              drawFrame();
             });
           }
 
-          window.addEventListener('resize', resizeBrownianCanvas);
-          initBrownian();
-          resizeBrownianCanvas();
+          window.addEventListener('resize', resizeCanvas);
+          initSim();
+          resizeCanvas();
 
-          let prevTime = performance.now();
-          function loopBrownian(now) {
-            const dt = Math.min((now - prevTime) / 16.67, 2);
-            prevTime = now;
-
-            const panelCh2 = document.getElementById('panel-ch2');
-            const isVisible = panelCh2 && !panelCh2.classList.contains('hidden');
-
-            if (brPlaying && isVisible) {
-              stepBrownian(dt);
-              if (brRotateCam) brAzim += 0.008 * dt;
-              drawBrownian();
+          let prev = performance.now();
+          function tick(now) {
+            const dt = Math.min((now - prev) / 16.67, 2);
+            prev = now;
+            const panel = document.getElementById('panel-brownian');
+            if (running && panel && !panel.classList.contains('hidden')) {
+              stepSim(dt);
+              azim += 0.008 * dt;
+              drawFrame();
             }
-            requestAnimationFrame(loopBrownian);
+            requestAnimationFrame(tick);
           }
-          requestAnimationFrame(loopBrownian);
+          requestAnimationFrame(tick);
         })();
       </script>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB: 3. BẢNG ĐIỀU KHIỂN CỔ PHIẾU                                       -->
+    <!-- TAB 3: DASHBOARD CỔ PHIẾU (abc-36.csv) - CHƯƠNG 3 - NỘI DUNG 2         -->
     <!-- ===================================================================== -->
-    <section id="panel-ch3" class="tab-panel hidden space-y-6">
-      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black text-blue-950">3. Xây dựng bảng điều khiển phân tích giá của một mã cổ phiếu</h2>
-          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
-            <strong>3.1. Mô tả dữ liệu đầu vào:</strong> Dữ liệu lưu trong <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">abc-36.csv</code> gồm chuỗi thời gian <strong>365 ngày</strong> × <strong>7 cột</strong> chỉ số giao dịch (phiên giao dịch 1–365, biên độ giá và khối lượng khớp lệnh).
-          </p>
-          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-            <strong>3.2. Thiết kế giao diện tương tác:</strong> Gồm <strong>Module 1</strong> (bộ lọc khoảng ngày 1–365, chọn cột/loại giá, loại biểu đồ Đường/Cột, nút Cập nhật), <strong>Module 2</strong> (bảng số liệu thống kê đã lọc) và <strong>Module 3</strong> (biểu đồ trực quan hóa biến động giá).
-          </p>
+    <section id="panel-stocks" class="tab-panel hidden space-y-8">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+              Chương 3 — Nội dung 2
+            </span>
+            <h2 class="text-2xl font-bold text-white mt-2">
+              Dashboard Phân tích Dữ liệu Cổ phiếu (<code class="text-sky-300">abc-36.csv</code>)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Bộ dữ liệu gồm <strong>365 ngày</strong> × <strong>7 cột chỉ số giá</strong> (giá trị trải rộng từ ~<strong>3,695.01</strong> đến ~<strong>89,175.81</strong>, trung bình toàn bộ khoảng ~<strong>20,366.09</strong>).
+            </p>
+          </div>
+          <button onclick="copyCode('pythonStockCode')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start">
+            Sao chép mã Python Dashboard
+          </button>
         </div>
 
-        <!-- Module 1: Bộ lọc & nút Cập nhật -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm items-end">
+        <!-- Interactive Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
           <div>
-            <label for="abcStartDay" class="block font-bold text-slate-700 mb-1">
-              Từ ngày: <span id="abcStartDayLbl" class="font-mono text-blue-900">1</span>
+            <label for="stockStartDay" class="block text-xs font-semibold text-slate-300 mb-1.5">
+              Ngày bắt đầu: <span id="lblStartDay" class="font-mono text-sky-300">Ngày 1</span>
             </label>
-            <input id="abcStartDay" type="range" min="1" max="365" value="1" class="w-full cursor-pointer" />
+            <input id="stockStartDay" type="range" min="1" max="365" value="1" class="w-full cursor-pointer" />
           </div>
 
           <div>
-            <label for="abcEndDay" class="block font-bold text-slate-700 mb-1">
-              Đến ngày: <span id="abcEndDayLbl" class="font-mono text-blue-900">365</span>
+            <label for="stockEndDay" class="block text-xs font-semibold text-slate-300 mb-1.5">
+              Ngày kết thúc: <span id="lblEndDay" class="font-mono text-sky-300">Ngày 365</span>
             </label>
-            <input id="abcEndDay" type="range" min="1" max="365" value="365" class="w-full cursor-pointer" />
+            <input id="stockEndDay" type="range" min="1" max="365" value="365" class="w-full cursor-pointer" />
           </div>
 
-          <div>
-            <label for="abcSeriesSelect" class="block font-bold text-slate-700 mb-1">Chọn chuỗi / cột</label>
-            <select id="abcSeriesSelect" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-semibold text-slate-800">
-              <option value="mean7" selected>Trung bình 7 cột</option>
-              <option value="0">Cột 1 (Giá mở cửa / Chỉ số 1)</option>
-              <option value="1">Cột 2 (Giá cao nhất / Chỉ số 2)</option>
-              <option value="2">Cột 3 (Giá thấp nhất / Chỉ số 3)</option>
-              <option value="3">Cột 4 (Giá đóng cửa / Chỉ số 4)</option>
-              <option value="4">Cột 5 (Giá điều chỉnh / Chỉ số 5)</option>
-              <option value="5">Cột 6 (Chỉ số 6)</option>
-              <option value="6">Cột 7 (Khối lượng / Chỉ số 7)</option>
-            </select>
-          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="stockColSelect" class="block text-xs font-semibold text-slate-300 mb-1.5">Cột dữ liệu</label>
+              <select id="stockColSelect" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm px-3 py-2 focus:outline-none focus:border-sky-400">
+                <option value="avg" selected>Trung bình ngày (Cột 1–7)</option>
+                <option value="0">Cột 1</option>
+                <option value="1">Cột 2</option>
+                <option value="2">Cột 3</option>
+                <option value="3">Cột 4</option>
+                <option value="4">Cột 5</option>
+                <option value="5">Cột 6</option>
+                <option value="6">Cột 7</option>
+              </select>
+            </div>
 
-          <div>
-            <label for="abcTypeSelect" class="block font-bold text-slate-700 mb-1">Loại biểu đồ</label>
-            <select id="abcTypeSelect" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-semibold text-slate-800">
-              <option value="line" selected>Đường (Line)</option>
-              <option value="bar">Cột (Bar)</option>
-            </select>
-          </div>
-
-          <div>
-            <button id="abcUpdateBtn" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold transition cursor-pointer">
-              Cập nhật Dashboard
-            </button>
+            <div>
+              <label for="stockChartType" class="block text-xs font-semibold text-slate-300 mb-1.5">Loại biểu đồ</label>
+              <select id="stockChartType" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm px-3 py-2 focus:outline-none focus:border-sky-400">
+                <option value="line" selected>Đường xu hướng</option>
+                <option value="bar">Cột (Bar)</option>
+                <option value="minmax">Biên độ Min–Max</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- Thống kê tóm tắt -->
+        <!-- KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-            <div class="text-xs font-bold text-blue-900">Trung bình (Mean)</div>
-            <div id="abcStatMean" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">0.0000</div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 font-medium">Giá trị Trung bình</div>
+            <div id="kpiStockMean" class="text-lg sm:text-2xl font-extrabold text-sky-300 font-mono mt-1">—</div>
           </div>
-          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-            <div class="text-xs font-bold text-amber-900">Cao nhất (Max)</div>
-            <div id="abcStatMax" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">0.0000</div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 font-medium">Cao nhất (Max)</div>
+            <div id="kpiStockMax" class="text-lg sm:text-2xl font-extrabold text-emerald-300 font-mono mt-1">—</div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold text-slate-700">Thấp nhất (Min)</div>
-            <div id="abcStatMin" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">0.0000</div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 font-medium">Thấp nhất (Min)</div>
+            <div id="kpiStockMin" class="text-lg sm:text-2xl font-extrabold text-rose-300 font-mono mt-1">—</div>
           </div>
-          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-            <div class="text-xs font-bold text-blue-900">Độ lệch chuẩn (Std)</div>
-            <div id="abcStatStd" class="text-lg sm:text-xl font-black font-mono text-slate-900 mt-1">0.0000</div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 font-medium">Độ lệch chuẩn (Std)</div>
+            <div id="kpiStockStd" class="text-lg sm:text-2xl font-extrabold text-indigo-300 font-mono mt-1">—</div>
           </div>
         </div>
 
-        <!-- Module 3: Biểu đồ -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+        <!-- Interactive Chart -->
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div class="h-72 sm:h-96 relative">
-            <canvas id="abcStockChart"></canvas>
+            <canvas id="stockChartCanvas"></canvas>
           </div>
         </div>
 
-        <!-- Module 2: Bảng số liệu thống kê -->
-        <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Module 2: Bảng số liệu thống kê (abc-36.csv — 365 ngày)</h3>
-            <div class="flex items-center gap-2 text-xs">
-              <button id="abcPagePrev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Trước</button>
-              <span id="abcPageLbl" class="font-mono font-bold text-slate-700">Trang 1 / 37</span>
-              <button id="abcPageNext" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Sau</button>
+        <!-- Searchable & Paginated Table -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h3 class="text-base sm:text-lg font-bold text-white">Bảng dữ liệu chi tiết theo ngày (abc-36.csv)</h3>
+            <div class="flex items-center gap-2">
+              <input id="stockSearchInput" type="text" placeholder="Tìm theo ngày (vd: Ngày 15)..." class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+              <button id="btnPrevStockPage" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer">Trước</button>
+              <span id="stockPageLabel" class="text-xs font-mono text-slate-400">1 / 37</span>
+              <button id="btnNextStockPage" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer">Sau</button>
             </div>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-blue-900 text-white font-bold">
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-slate-300 uppercase text-[11px] tracking-wider">
                 <tr>
-                  <th class="py-2.5 px-3">Ngày</th>
-                  <th class="py-2.5 px-3">Cột 1</th>
-                  <th class="py-2.5 px-3">Cột 2</th>
-                  <th class="py-2.5 px-3">Cột 3</th>
-                  <th class="py-2.5 px-3">Cột 4</th>
-                  <th class="py-2.5 px-3">Cột 5</th>
-                  <th class="py-2.5 px-3">Cột 6</th>
-                  <th class="py-2.5 px-3">Cột 7</th>
-                  <th class="py-2.5 px-3">TB 7 cột</th>
+                  <th class="py-3 px-3">Ngày</th>
+                  <th class="py-3 px-3">Cột 1</th>
+                  <th class="py-3 px-3">Cột 2</th>
+                  <th class="py-3 px-3">Cột 3</th>
+                  <th class="py-3 px-3">Cột 4</th>
+                  <th class="py-3 px-3">Cột 5</th>
+                  <th class="py-3 px-3">Cột 6</th>
+                  <th class="py-3 px-3">Cột 7</th>
+                  <th class="py-3 px-3 text-sky-300">TB Ngày</th>
                 </tr>
               </thead>
-              <tbody id="abcTableBody" class="divide-y divide-slate-100 font-mono text-slate-700"></tbody>
+              <tbody id="stockTableBody" class="divide-y divide-slate-800/80 font-mono text-slate-200"></tbody>
             </table>
           </div>
         </div>
+
+        <!-- Python Code for Dashboard -->
+        <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+          <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+            stock_dashboard_ipywidgets.py
+          </div>
+          <pre class="p-4 overflow-x-auto"><code id="pythonStockCode">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import ipywidgets as widgets
+from IPython.display import display, clear_output
+
+# Đọc dữ liệu giá cổ phiếu 365 ngày x 7 cột
+df_stock = pd.read_csv("abc-36.csv", header=None)
+df_stock.columns = [f"Cot_{i+1}" for i in range(df_stock.shape[1])]
+df_stock.insert(0, "Ngay", np.arange(1, len(df_stock) + 1))
+df_stock["Trung_binh"] = df_stock.iloc[:, 1:].mean(axis=1)
+
+# Bộ lọc tương tác IPyWidgets
+range_slider = widgets.IntRangeSlider(
+    value=[1, len(df_stock)], min=1, max=len(df_stock),
+    step=1, description="Khoảng ngày:", layout=widgets.Layout(width="420px")
+)
+col_dropdown = widgets.Dropdown(
+    options=[("Trung bình ngày", "Trung_binh")] + [(f"Cột {i+1}", f"Cot_{i+1}") for i in range(7)],
+    value="Trung_binh", description="Chỉ số:"
+)
+chart_type = widgets.ToggleButtons(
+    options=["Đường", "Cột"], description="Biểu đồ:"
+)
+out_area = widgets.Output()
+
+def render_dashboard(change=None):
+    with out_area:
+        clear_output(wait=True)
+        d_start, d_end = range_slider.value
+        sub = df_stock[(df_stock["Ngay"] &gt;= d_start) &amp; (df_stock["Ngay"] &lt;= d_end)]
+        series = sub[col_dropdown.value]
+
+        print(f"Trung bình: {series.mean():,.2f} | Cao nhất: {series.max():,.2f} | "
+              f"Thấp nhất: {series.min():,.2f} | Độ lệch chuẩn: {series.std():,.2f}")
+
+        fig, ax = plt.subplots(figsize=(11, 4.5))
+        if chart_type.value == "Đường":
+            ax.plot(sub["Ngay"], series, color="#38bdf8", linewidth=2)
+        else:
+            ax.bar(sub["Ngay"], series, color="#6366f1", alpha=0.85)
+        ax.set_title(f"Biến động {col_dropdown.value} (Ngày {d_start} - {d_end})")
+        ax.set_xlabel("Ngày giao dịch")
+        ax.set_ylabel("Giá trị")
+        ax.grid(True, alpha=0.3)
+        plt.tight_layout()
+        plt.show()
+
+for w in (range_slider, col_dropdown, chart_type):
+    w.observe(render_dashboard, names="value")
+
+display(widgets.HBox([range_slider, col_dropdown, chart_type]), out_area)
+render_dashboard()</code></pre>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB: 4. HỒI QUY DỰ ĐOÁN SỨC KHỎE                                     -->
+    <!-- TAB 4: HỒI QUY SỨC KHỎE (health.csv) - CHƯƠNG 4 - NỘI DUNG 3          -->
     <!-- ===================================================================== -->
-    <section id="panel-ch4" class="tab-panel hidden space-y-6">
-      <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
+    <section id="panel-health" class="tab-panel hidden space-y-8">
+      <!-- Data Preprocessing & Correlation -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-blue-950">4. Mô hình hồi quy tuyến tính dự đoán chỉ số sức khỏe</h2>
-          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
-            Phân tích mối liên hệ giữa <strong>Độ tuổi (age)</strong>, <strong>Chỉ số khối cơ thể (bmi)</strong> và <strong>Nồng độ cholesterol (chol)</strong> từ tập dữ liệu <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">health.csv</code> bằng hồi quy tuyến tính đơn biến và đa biến trong <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Scikit-learn</code>, kết hợp công cụ tính BMI và ước lượng cholesterol tương tác.
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            Chương 4 — Nội dung 3
+          </span>
+          <h2 class="text-2xl font-bold text-white mt-2">
+            4.1. Tiền xử lý &amp; phân tích tệp dữ liệu <code class="text-sky-300">health.csv</code>
+          </h2>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Tập dữ liệu <code class="text-sky-300">health.csv</code> gồm <strong>18 mẫu khảo sát</strong> với 3 biến định lượng: <code class="text-sky-300">age</code> (Tuổi, từ 20 đến 63), <code class="text-sky-300">bmi</code> (Chỉ số khối cơ thể, từ 19.8 đến 26.7) và <code class="text-sky-300">chol</code> (Nồng độ cholesterol, từ 1.9 đến 4.6). Phân tích tương quan cho thấy cả <code class="text-sky-300">age</code> và <code class="text-sky-300">bmi</code> đều tương quan thuận chiều với <code class="text-sky-300">chol</code>, trong đó biến <code class="text-sky-300">age</code> có mối liên hệ tuyến tính chặt chẽ đặc biệt nổi bật.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Khung nhập thông số -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-            <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Mô phỏng dự đoán BMI &amp; Cholesterol</h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-              <div>
-                <label for="hpAge" class="block font-bold text-slate-700 mb-1">Tuổi (năm)</label>
-                <input id="hpAge" type="number" min="10" max="100" value="35" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-mono" />
-              </div>
-              <div>
-                <label for="hpWeight" class="block font-bold text-slate-700 mb-1">Cân nặng (kg)</label>
-                <input id="hpWeight" type="number" min="25" max="200" step="0.5" value="62" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-mono" />
-              </div>
-              <div>
-                <label for="hpHeight" class="block font-bold text-slate-700 mb-1">Chiều cao (cm)</label>
-                <input id="hpHeight" type="number" min="100" max="230" step="0.5" value="165" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 font-mono" />
-              </div>
+        <!-- 3 Models Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-sky-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-300 uppercase">Trường hợp 1 (Đơn biến)</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-200">R² = 0.8775</span>
             </div>
-
-            <button id="hpCalcBtn" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
-              Tính BMI &amp; Dự đoán Cholesterol
-            </button>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="p-4 rounded-xl bg-white border border-blue-200">
-                <div class="text-xs font-bold text-blue-900">Chỉ số BMI</div>
-                <div id="hpBmiVal" class="text-xl font-black font-mono text-slate-900 mt-1">--</div>
-                <div id="hpBmiStatus" class="text-xs font-semibold text-amber-800 mt-0.5">--</div>
-              </div>
-              <div class="p-4 rounded-xl bg-white border border-amber-200">
-                <div class="text-xs font-bold text-amber-900">Cholesterol ước lượng</div>
-                <div id="hpCholVal" class="text-xl font-black font-mono text-slate-900 mt-1">-- mg/dL</div>
-                <div class="text-xs text-slate-600 mt-0.5">Mô hình hồi quy đa biến (Age, BMI)</div>
-              </div>
+            <div class="font-mono text-sm font-bold text-white pt-1">
+              Chol = 0.0578 * Age + 1.0892
             </div>
+            <p class="text-xs text-slate-400">Cholesterol là hàm bậc nhất của Tuổi; giải thích 87.75% phương sai của Chol.</p>
           </div>
 
-          <!-- Biểu đồ hồi quy -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-blue-950 mb-3">Đường hồi quy: BMI &amp; Cholesterol</h3>
-            <div class="h-64 relative">
-              <canvas id="healthRegChart"></canvas>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300 uppercase">Trường hợp 2 (Đơn biến)</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200">R² = 0.4808</span>
             </div>
+            <div class="font-mono text-sm font-bold text-white pt-1">
+              Chol = 0.2641 * BMI - 2.8319
+            </div>
+            <p class="text-xs text-slate-400">Cholesterol là hàm của chỉ số BMI với hệ số góc dương 0.2641, giải thích 48.08% phương sai.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-purple-300 uppercase">Trường hợp 3 (2 biến)</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-200">R² = 0.8815</span>
+            </div>
+            <div class="font-mono text-xs sm:text-sm font-bold text-white pt-1">
+              Chol = 0.0541*Age + 0.0334*BMI + 0.4555
+            </div>
+            <p class="text-xs text-slate-400">Mô hình đa biến kết hợp Tuổi và BMI đạt độ phù hợp cao nhất (R² = 0.8815).</p>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Charts for the 3 Models -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <h4 class="text-sm font-bold text-sky-300 mb-2">Mô hình 1: Cholesterol theo Tuổi</h4>
+            <div class="h-60 relative"><canvas id="healthChartModel1"></canvas></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <h4 class="text-sm font-bold text-emerald-300 mb-2">Mô hình 2: Cholesterol theo BMI</h4>
+            <div class="h-60 relative"><canvas id="healthChartModel2"></canvas></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <h4 class="text-sm font-bold text-purple-300 mb-2">Mô hình 3: Thực tế vs Dự đoán (2 biến)</h4>
+            <div class="h-60 relative"><canvas id="healthChartModel3"></canvas></div>
           </div>
         </div>
       </div>
     </section>
-
     <!-- ===================================================================== -->
     <!-- TAB: 5. KINH TẾ VĨ MÔ VIỆT NAM                                       -->
     <!-- ===================================================================== -->
