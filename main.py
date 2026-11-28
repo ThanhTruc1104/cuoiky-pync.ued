@@ -317,7 +317,7 @@ async def main_page():
       </div>
     </section>
 
-    <!-- ===================================================================== -->
+<!-- ===================================================================== -->
     <!-- TAB: 2. MÔ PHỎNG CHUYỂN ĐỘNG BROWN                                    -->
     <!-- ===================================================================== -->
     <section id="panel-ch2" class="tab-panel hidden space-y-6">
@@ -424,425 +424,8 @@ async def main_page():
             </div>
           </div>
 
-          <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#11111b]">
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#13131f]">
             <canvas id="brownianCanvas" class="w-full block"></canvas>
-            // --- Mô phỏng chuyển động Brown 3D + Tọa độ + 3 Mặt phẳng Đỏ / Xanh / Tím ---
-    const brCanvas = document.getElementById('brownianCanvas');
-    if (brCanvas) {
-      const brCtx = brCanvas.getContext('2d');
-      const brCountSlider = document.getElementById('brSliderCount');
-      const brStepSlider = document.getElementById('brSliderStep');
-      const brTrailSlider = document.getElementById('brSliderTrail');
-      const brCountOut = document.getElementById('brCountOut');
-      const brStepOut = document.getElementById('brStepOut');
-      const brTrailOut = document.getElementById('brTrailOut');
-      const brPlayBtn = document.getElementById('brPlayBtn');
-      const brCamBtn = document.getElementById('brCamBtn');
-      const brResetBtn = document.getElementById('brResetBtn');
-
-      const BOX_SIZE = 6.0;
-      const RADIUS = 0.2;
-      let brPlaying = true;
-      let brRotateCam = true;
-      let brAzim = 0.62;
-      let particles = [];
-      let trails = [[], [], []];
-
-      function initBrownian() {
-        const n = brCountSlider ? parseInt(brCountSlider.value, 10) : 300;
-        particles = [];
-        for (let i = 0; i < n; i++) {
-          particles.push({
-            x: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
-            y: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
-            z: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
-            group: i % 3, // 0: Đỏ, 1: Xanh lá, 2: Tím
-          });
-        }
-        trails = [0, 1, 2].map((idx) => {
-          const p = particles[idx];
-          return [{ x: p.x, y: p.y, z: p.z }];
-        });
-      }
-
-      function reflectCoord(val) {
-        const minB = RADIUS;
-        const maxB = BOX_SIZE - RADIUS;
-        let v = val;
-        while (v < minB || v > maxB) {
-          if (v < minB) v = 2 * minB - v;
-          if (v > maxB) v = 2 * maxB - v;
-        }
-        return v;
-      }
-
-      function stepBrownian() {
-        const step = brStepSlider ? parseFloat(brStepSlider.value) : 0.04;
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x = reflectCoord(p.x + (Math.random() - 0.5) * 2 * step * 2.2);
-          p.y = reflectCoord(p.y + (Math.random() - 0.5) * 2 * step * 2.2);
-          p.z = reflectCoord(p.z + (Math.random() - 0.5) * 2 * step * 2.2);
-        }
-
-        const maxTrail = brTrailSlider ? parseInt(brTrailSlider.value, 10) : 25;
-        for (let g = 0; g < 3; g++) {
-          const p = particles[g];
-          trails[g].push({ x: p.x, y: p.y, z: p.z });
-          if (trails[g].length > maxTrail) trails[g].shift();
-        }
-      }
-
-      function project3D(x, y, z, cx, cy, scale) {
-        const nx = (x - BOX_SIZE / 2) / BOX_SIZE;
-        const ny = (y - BOX_SIZE / 2) / BOX_SIZE;
-        const nz = (z - BOX_SIZE / 2) / BOX_SIZE;
-
-        const cosA = Math.cos(brAzim);
-        const sinA = Math.sin(brAzim);
-        const rx = nx * cosA - ny * sinA;
-        const ry = nx * sinA + ny * cosA;
-        const elev = 0.42;
-        return {
-          x: cx + rx * scale,
-          y: cy - (nz * 0.84 + ry * elev) * scale,
-          depth: ry,
-        };
-      }
-
-      function drawProjectionPlane(ctx, x0, y0, wBox, hBox, pts, theme, title) {
-        ctx.fillStyle = theme.bgTint;
-        ctx.fillRect(x0, y0, wBox, hBox);
-
-        ctx.strokeStyle = theme.gridColor;
-        ctx.lineWidth = 0.7;
-        for (let t = 1; t < 6; t++) {
-          const gx = x0 + (t / BOX_SIZE) * wBox;
-          const gy = y0 + hBox - (t / BOX_SIZE) * hBox;
-          ctx.beginPath();
-          ctx.moveTo(gx, y0);
-          ctx.lineTo(gx, y0 + hBox);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(x0, gy);
-          ctx.lineTo(x0 + wBox, gy);
-          ctx.stroke();
-        }
-
-        ctx.strokeStyle = theme.borderColor;
-        ctx.lineWidth = 1.4;
-        ctx.strokeRect(x0, y0, wBox, hBox);
-
-        ctx.fillStyle = theme.titleColor;
-        ctx.font = 'bold 11.5px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(title, x0 + wBox / 2, y0 - 6);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '10px JetBrains Mono, monospace';
-        for (let t = 0; t <= 6; t++) {
-          const tx = x0 + (t / BOX_SIZE) * wBox;
-          const ty = y0 + hBox - (t / BOX_SIZE) * hBox;
-
-          ctx.strokeStyle = theme.borderColor;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(tx, y0 + hBox);
-          ctx.lineTo(tx, y0 + hBox + 3.5);
-          ctx.stroke();
-          ctx.textAlign = 'center';
-          ctx.fillText(String(t), tx, y0 + hBox + 13);
-
-          ctx.beginPath();
-          ctx.moveTo(x0 - 3.5, ty);
-          ctx.lineTo(x0, ty);
-          ctx.stroke();
-          ctx.textAlign = 'right';
-          ctx.fillText(String(t), x0 - 6, ty + 3.5);
-        }
-
-        for (let i = 0; i < pts.length; i++) {
-          const pt = pts[i];
-          const px = x0 + (pt.u / BOX_SIZE) * wBox;
-          const py = y0 + hBox - (pt.v / BOX_SIZE) * hBox;
-          ctx.fillStyle = i < 3 ? '#ffffff' : theme.dotColor;
-          ctx.beginPath();
-          ctx.arc(px, py, i < 3 ? 3.2 : 2.3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.textAlign = 'left';
-      }
-
-      function drawBrownian() {
-        const w = brCanvas.width;
-        const h = brCanvas.height;
-        brCtx.clearRect(0, 0, w, h);
-
-        brCtx.fillStyle = '#13131f';
-        brCtx.fillRect(0, 0, w, h);
-
-        brCtx.fillStyle = '#cbd5e1';
-        brCtx.font = 'bold 16px Inter, sans-serif';
-        brCtx.textAlign = 'center';
-        brCtx.fillText('Mô phỏng Chuyển động Brown 3D', w / 2, 26);
-        brCtx.textAlign = 'left';
-
-        const splitX = Math.floor(w * 0.56);
-        const cx = splitX * 0.5;
-        const cy = h * 0.58;
-        const scale = Math.min(splitX * 0.66, h * 0.62);
-
-        brCtx.fillStyle = '#181828';
-        brCtx.fillRect(14, 44, splitX - 24, h - 58);
-
-        const corners = [
-          [0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0],
-          [0, 0, 6], [6, 0, 6], [6, 6, 6], [0, 6, 6],
-        ];
-        const pC = corners.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
-
-        const backFaces = [
-          [0, 1, 2, 3],
-          [0, 3, 7, 4],
-          [3, 2, 6, 7],
-        ];
-        brCtx.fillStyle = 'rgba(203, 213, 225, 0.22)';
-        for (const face of backFaces) {
-          brCtx.beginPath();
-          face.forEach((idx, i) => {
-            if (i === 0) brCtx.moveTo(pC[idx].x, pC[idx].y);
-            else brCtx.lineTo(pC[idx].x, pC[idx].y);
-          });
-          brCtx.closePath();
-          brCtx.fill();
-        }
-
-        brCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
-        brCtx.lineWidth = 0.8;
-        for (let t = 1; t < 6; t++) {
-          let a = project3D(t, 0, 0, cx, cy, scale);
-          let b = project3D(t, 6, 0, cx, cy, scale);
-          brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
-
-          a = project3D(0, t, 0, cx, cy, scale);
-          b = project3D(6, t, 0, cx, cy, scale);
-          brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
-
-          a = project3D(0, 6, t, cx, cy, scale);
-          b = project3D(6, 6, t, cx, cy, scale);
-          brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
-
-          a = project3D(0, 0, t, cx, cy, scale);
-          b = project3D(0, 6, t, cx, cy, scale);
-          brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
-        }
-
-        const edges = [
-          [0, 1], [1, 2], [2, 3], [3, 0],
-          [4, 5], [5, 6], [6, 7], [7, 4],
-          [0, 4], [1, 5], [2, 6], [3, 7],
-        ];
-        brCtx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
-        brCtx.lineWidth = 1.2;
-        for (const [u, v] of edges) {
-          brCtx.beginPath();
-          brCtx.moveTo(pC[u].x, pC[u].y);
-          brCtx.lineTo(pC[v].x, pC[v].y);
-          brCtx.stroke();
-        }
-
-        brCtx.font = '10.5px JetBrains Mono, monospace';
-        brCtx.fillStyle = '#94a3b8';
-        for (let t = 0; t <= 6; t++) {
-          const pxAxis = project3D(t, 0, 0, cx, cy, scale);
-          brCtx.fillText(String(t), pxAxis.x - 4, pxAxis.y + 14);
-
-          const pyAxis = project3D(6, t, 0, cx, cy, scale);
-          brCtx.fillText(String(t), pyAxis.x + 8, pyAxis.y + 4);
-
-          const pzAxis = project3D(6, 6, t, cx, cy, scale);
-          brCtx.fillText(String(t), pzAxis.x + 8, pzAxis.y + 3);
-        }
-
-        const p1 = particles[0];
-        const p2 = particles[1];
-        const p3 = particles[2];
-
-        const lblX = project3D(3, 0, 0, cx, cy, scale);
-        brCtx.fillStyle = '#f43f5e';
-        brCtx.font = 'bold 11.5px JetBrains Mono, monospace';
-        brCtx.fillText(`x = ${p1.x.toFixed(2)}`, lblX.x - 28, lblX.y + 30);
-
-        const lblY = project3D(6, 3, 0, cx, cy, scale);
-        brCtx.fillStyle = '#22c55e';
-        brCtx.fillText(`y = ${p1.y.toFixed(2)}`, lblY.x + 22, lblY.y + 14);
-
-        const lblZ = project3D(6, 6, 3, cx, cy, scale);
-        brCtx.fillStyle = '#c084fc';
-        brCtx.fillText(`z = ${p1.z.toFixed(2)}`, lblZ.x + 24, lblZ.y);
-
-        const groupColors = ['#f43f5e', '#22c55e', '#c084fc'];
-
-        for (let g = 0; g < 3; g++) {
-          const tr = trails[g];
-          if (tr.length > 1) {
-            brCtx.strokeStyle = groupColors[g];
-            brCtx.lineWidth = 2.2;
-            brCtx.beginPath();
-            tr.forEach((pt, idx) => {
-              const pr = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
-              if (idx === 0) brCtx.moveTo(pr.x, pr.y);
-              else brCtx.lineTo(pr.x, pr.y);
-            });
-            brCtx.stroke();
-          }
-        }
-
-        const projectedParticles = particles.map((p, idx) => ({
-          ...project3D(p.x, p.y, p.z, cx, cy, scale),
-          group: p.group,
-          isHero: idx < 3,
-        })).sort((a, b) => a.depth - b.depth);
-
-        for (const pp of projectedParticles) {
-          brCtx.fillStyle = groupColors[pp.group];
-          brCtx.beginPath();
-          brCtx.arc(pp.x, pp.y, pp.isHero ? 4.4 : 2.9, 0, Math.PI * 2);
-          brCtx.fill();
-          if (pp.isHero) {
-            brCtx.strokeStyle = '#ffffff';
-            brCtx.lineWidth = 1.2;
-            brCtx.stroke();
-          }
-        }
-
-        const boxX = 24;
-        const boxY = 54;
-        const boxW = 228;
-        const boxH = 62;
-        brCtx.fillStyle = 'rgba(30, 32, 48, 0.88)';
-        brCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        brCtx.lineWidth = 1;
-        brCtx.beginPath();
-        brCtx.roundRect(boxX, boxY, boxW, boxH, 8);
-        brCtx.fill();
-        brCtx.stroke();
-
-        brCtx.font = 'bold 11px JetBrains Mono, monospace';
-        brCtx.fillStyle = '#fda4af';
-        brCtx.fillText(`• Hạt 1 (Đỏ):  (${p1.x.toFixed(2)}, ${p1.y.toFixed(2)}, ${p1.z.toFixed(2)})`, boxX + 10, boxY + 18);
-        brCtx.fillStyle = '#86efac';
-        brCtx.fillText(`• Hạt 2 (Xanh): (${p2.x.toFixed(2)}, ${p2.y.toFixed(2)}, ${p2.z.toFixed(2)})`, boxX + 10, boxY + 36);
-        brCtx.fillStyle = '#d8b4fe';
-        brCtx.fillText(`• Hạt 3 (Tím):  (${p3.x.toFixed(2)}, ${p3.y.toFixed(2)}, ${p3.z.toFixed(2)})`, boxX + 10, boxY + 54);
-
-        const rightPadLeft = splitX + 28;
-        const rightPadRight = 22;
-        const wPlane = Math.max(150, w - rightPadLeft - rightPadRight);
-        const topStart = 58;
-        const gapY = 34;
-        const hPlane = Math.floor((h - topStart - 24 - gapY * 2) / 3);
-
-        // Mặt phẳng xy -> ĐỎ
-        drawProjectionPlane(
-          brCtx, rightPadLeft, topStart, wPlane, hPlane,
-          particles.map((p) => ({ u: p.x, v: p.y })),
-          {
-            bgTint: 'rgba(244, 63, 94, 0.08)',
-            gridColor: 'rgba(244, 63, 94, 0.16)',
-            borderColor: '#f43f5e',
-            titleColor: '#fda4af',
-            dotColor: '#f43f5e',
-          },
-          'Mặt phẳng xy'
-        );
-
-        // Mặt phẳng xz -> XANH LÁ
-        drawProjectionPlane(
-          brCtx, rightPadLeft, topStart + hPlane + gapY, wPlane, hPlane,
-          particles.map((p) => ({ u: p.x, v: p.z })),
-          {
-            bgTint: 'rgba(34, 197, 94, 0.08)',
-            gridColor: 'rgba(34, 197, 94, 0.16)',
-            borderColor: '#22c55e',
-            titleColor: '#86efac',
-            dotColor: '#22c55e',
-          },
-          'Mặt phẳng xz'
-        );
-
-        // Mặt phẳng yz -> TÍM
-        drawProjectionPlane(
-          brCtx, rightPadLeft, topStart + (hPlane + gapY) * 2, wPlane, hPlane,
-          particles.map((p) => ({ u: p.y, v: p.z })),
-          {
-            bgTint: 'rgba(192, 132, 252, 0.09)',
-            gridColor: 'rgba(192, 132, 252, 0.18)',
-            borderColor: '#c084fc',
-            titleColor: '#d8b4fe',
-            dotColor: '#c084fc',
-          },
-          'Mặt phẳng yz'
-        );
-      }
-
-      function resizeBrownianCanvas() {
-        const rect = brCanvas.parentElement.getBoundingClientRect();
-        brCanvas.width = Math.max(360, Math.floor(rect.width));
-        brCanvas.height = 520;
-        drawBrownian();
-      }
-
-      if (brCountSlider) {
-        brCountSlider.addEventListener('input', () => {
-          if (brCountOut) brCountOut.textContent = brCountSlider.value;
-          initBrownian();
-        });
-      }
-      if (brStepSlider) {
-        brStepSlider.addEventListener('input', () => {
-          if (brStepOut) brStepOut.textContent = parseFloat(brStepSlider.value).toFixed(3);
-        });
-      }
-      if (brTrailSlider) {
-        brTrailSlider.addEventListener('input', () => {
-          if (brTrailOut) brTrailOut.textContent = brTrailSlider.value;
-        });
-      }
-      if (brPlayBtn) {
-        brPlayBtn.addEventListener('click', () => {
-          brPlaying = !brPlaying;
-          brPlayBtn.textContent = brPlaying ? 'Tạm dừng' : 'Tiếp tục';
-        });
-      }
-      if (brCamBtn) {
-        brCamBtn.addEventListener('click', () => {
-          brRotateCam = !brRotateCam;
-          brCamBtn.textContent = `Xoay camera: ${brRotateCam ? 'Bật' : 'Tắt'}`;
-        });
-      }
-      if (brResetBtn) {
-        brResetBtn.addEventListener('click', () => {
-          brAzim = 0.62;
-          initBrownian();
-          if (typeof showToast === 'function') showToast('Đã đặt lại mô phỏng chuyển động Brown');
-        });
-      }
-
-      window.addEventListener('resize', resizeBrownianCanvas);
-      initBrownian();
-      resizeBrownianCanvas();
-
-      setInterval(() => {
-        const panelCh2 = document.getElementById('panel-ch2');
-        if (brPlaying && panelCh2 && !panelCh2.classList.contains('hidden')) {
-          stepBrownian();
-          if (brRotateCam) brAzim += 0.008;
-          drawBrownian();
-        }
-      }, 40);
-    }
           </div>
         </div>
       </div>
@@ -854,6 +437,427 @@ async def main_page():
           <li><strong>Hình ảnh trạng thái:</strong> <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">brownian.png</code> lưu phân bố hạt và tọa độ tại khung hình cuối cùng phục vụ báo cáo.</li>
         </ul>
       </div>
+
+      <script>
+        (function () {
+          const brCanvas = document.getElementById('brownianCanvas');
+          if (!brCanvas) return;
+
+          const brCtx = brCanvas.getContext('2d');
+          const brCountSlider = document.getElementById('brSliderCount');
+          const brStepSlider = document.getElementById('brSliderStep');
+          const brTrailSlider = document.getElementById('brSliderTrail');
+          const brCountOut = document.getElementById('brCountOut');
+          const brStepOut = document.getElementById('brStepOut');
+          const brTrailOut = document.getElementById('brTrailOut');
+          const brPlayBtn = document.getElementById('brPlayBtn');
+          const brCamBtn = document.getElementById('brCamBtn');
+          const brResetBtn = document.getElementById('brResetBtn');
+
+          const BOX_SIZE = 6.0;
+          const RADIUS = 0.2;
+          let brPlaying = true;
+          let brRotateCam = true;
+          let brAzim = 0.62;
+          let particles = [];
+          let trails = [[], [], []];
+
+          function initBrownian() {
+            const n = brCountSlider ? parseInt(brCountSlider.value, 10) : 300;
+            particles = [];
+            for (let i = 0; i < n; i++) {
+              particles.push({
+                x: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
+                y: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
+                z: RADIUS + Math.random() * (BOX_SIZE - 2 * RADIUS),
+                group: i % 3, // 0: Đỏ (xy), 1: Xanh lá (xz), 2: Tím (yz)
+              });
+            }
+            trails = [0, 1, 2].map((idx) => {
+              const p = particles[idx];
+              return [{ x: p.x, y: p.y, z: p.z }];
+            });
+          }
+
+          function reflectCoord(val) {
+            const minB = RADIUS;
+            const maxB = BOX_SIZE - RADIUS;
+            let v = val;
+            while (v < minB || v > maxB) {
+              if (v < minB) v = 2 * minB - v;
+              if (v > maxB) v = 2 * maxB - v;
+            }
+            return v;
+          }
+
+          function stepBrownian() {
+            const step = brStepSlider ? parseFloat(brStepSlider.value) : 0.04;
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x = reflectCoord(p.x + (Math.random() - 0.5) * 2 * step * 2.2);
+              p.y = reflectCoord(p.y + (Math.random() - 0.5) * 2 * step * 2.2);
+              p.z = reflectCoord(p.z + (Math.random() - 0.5) * 2 * step * 2.2);
+            }
+
+            const maxTrail = brTrailSlider ? parseInt(brTrailSlider.value, 10) : 25;
+            for (let g = 0; g < 3; g++) {
+              const p = particles[g];
+              trails[g].push({ x: p.x, y: p.y, z: p.z });
+              if (trails[g].length > maxTrail) trails[g].shift();
+            }
+          }
+
+          function project3D(x, y, z, cx, cy, scale) {
+            const nx = (x - BOX_SIZE / 2) / BOX_SIZE;
+            const ny = (y - BOX_SIZE / 2) / BOX_SIZE;
+            const nz = (z - BOX_SIZE / 2) / BOX_SIZE;
+
+            const cosA = Math.cos(brAzim);
+            const sinA = Math.sin(brAzim);
+            const rx = nx * cosA - ny * sinA;
+            const ry = nx * sinA + ny * cosA;
+            const elev = 0.42;
+            return {
+              x: cx + rx * scale,
+              y: cy - (nz * 0.84 + ry * elev) * scale,
+              depth: ry,
+            };
+          }
+
+          function drawProjectionPlane(ctx, x0, y0, wBox, hBox, pts, theme, title) {
+            ctx.fillStyle = theme.bgTint;
+            ctx.fillRect(x0, y0, wBox, hBox);
+
+            ctx.strokeStyle = theme.gridColor;
+            ctx.lineWidth = 0.7;
+            for (let t = 1; t < 6; t++) {
+              const gx = x0 + (t / BOX_SIZE) * wBox;
+              const gy = y0 + hBox - (t / BOX_SIZE) * hBox;
+              ctx.beginPath();
+              ctx.moveTo(gx, y0);
+              ctx.lineTo(gx, y0 + hBox);
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.moveTo(x0, gy);
+              ctx.lineTo(x0 + wBox, gy);
+              ctx.stroke();
+            }
+
+            ctx.strokeStyle = theme.borderColor;
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(x0, y0, wBox, hBox);
+
+            ctx.fillStyle = theme.titleColor;
+            ctx.font = 'bold 11.5px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(title, x0 + wBox / 2, y0 - 6);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px JetBrains Mono, monospace';
+            for (let t = 0; t <= 6; t++) {
+              const tx = x0 + (t / BOX_SIZE) * wBox;
+              const ty = y0 + hBox - (t / BOX_SIZE) * hBox;
+
+              ctx.strokeStyle = theme.borderColor;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(tx, y0 + hBox);
+              ctx.lineTo(tx, y0 + hBox + 3.5);
+              ctx.stroke();
+              ctx.textAlign = 'center';
+              ctx.fillText(String(t), tx, y0 + hBox + 13);
+
+              ctx.beginPath();
+              ctx.moveTo(x0 - 3.5, ty);
+              ctx.lineTo(x0, ty);
+              ctx.stroke();
+              ctx.textAlign = 'right';
+              ctx.fillText(String(t), x0 - 6, ty + 3.5);
+            }
+
+            for (let i = 0; i < pts.length; i++) {
+              const pt = pts[i];
+              const px = x0 + (pt.u / BOX_SIZE) * wBox;
+              const py = y0 + hBox - (pt.v / BOX_SIZE) * hBox;
+              ctx.fillStyle = i < 3 ? '#ffffff' : theme.dotColor;
+              ctx.beginPath();
+              ctx.arc(px, py, i < 3 ? 3.2 : 2.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.textAlign = 'left';
+          }
+
+          function drawBrownian() {
+            const w = brCanvas.width;
+            const h = brCanvas.height;
+            brCtx.clearRect(0, 0, w, h);
+
+            brCtx.fillStyle = '#13131f';
+            brCtx.fillRect(0, 0, w, h);
+
+            brCtx.fillStyle = '#cbd5e1';
+            brCtx.font = 'bold 16px Inter, sans-serif';
+            brCtx.textAlign = 'center';
+            brCtx.fillText('Mô phỏng Chuyển động Brown 3D', w / 2, 26);
+            brCtx.textAlign = 'left';
+
+            const splitX = Math.floor(w * 0.56);
+            const cx = splitX * 0.5;
+            const cy = h * 0.58;
+            const scale = Math.min(splitX * 0.66, h * 0.62);
+
+            brCtx.fillStyle = '#181828';
+            brCtx.fillRect(14, 44, splitX - 24, h - 58);
+
+            const corners = [
+              [0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0],
+              [0, 0, 6], [6, 0, 6], [6, 6, 6], [0, 6, 6],
+            ];
+            const pC = corners.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+
+            const backFaces = [
+              [0, 1, 2, 3],
+              [0, 3, 7, 4],
+              [3, 2, 6, 7],
+            ];
+            brCtx.fillStyle = 'rgba(203, 213, 225, 0.22)';
+            for (const face of backFaces) {
+              brCtx.beginPath();
+              face.forEach((idx, i) => {
+                if (i === 0) brCtx.moveTo(pC[idx].x, pC[idx].y);
+                else brCtx.lineTo(pC[idx].x, pC[idx].y);
+              });
+              brCtx.closePath();
+              brCtx.fill();
+            }
+
+            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+            brCtx.lineWidth = 0.8;
+            for (let t = 1; t < 6; t++) {
+              let a = project3D(t, 0, 0, cx, cy, scale);
+              let b = project3D(t, 6, 0, cx, cy, scale);
+              brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
+
+              a = project3D(0, t, 0, cx, cy, scale);
+              b = project3D(6, t, 0, cx, cy, scale);
+              brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
+
+              a = project3D(0, 6, t, cx, cy, scale);
+              b = project3D(6, 6, t, cx, cy, scale);
+              brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
+
+              a = project3D(0, 0, t, cx, cy, scale);
+              b = project3D(0, 6, t, cx, cy, scale);
+              brCtx.beginPath(); brCtx.moveTo(a.x, a.y); brCtx.lineTo(b.x, b.y); brCtx.stroke();
+            }
+
+            const edges = [
+              [0, 1], [1, 2], [2, 3], [3, 0],
+              [4, 5], [5, 6], [6, 7], [7, 4],
+              [0, 4], [1, 5], [2, 6], [3, 7],
+            ];
+            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+            brCtx.lineWidth = 1.2;
+            for (const [u, v] of edges) {
+              brCtx.beginPath();
+              brCtx.moveTo(pC[u].x, pC[u].y);
+              brCtx.lineTo(pC[v].x, pC[v].y);
+              brCtx.stroke();
+            }
+
+            brCtx.font = '10.5px JetBrains Mono, monospace';
+            brCtx.fillStyle = '#94a3b8';
+            for (let t = 0; t <= 6; t++) {
+              const pxAxis = project3D(t, 0, 0, cx, cy, scale);
+              brCtx.fillText(String(t), pxAxis.x - 4, pxAxis.y + 14);
+
+              const pyAxis = project3D(6, t, 0, cx, cy, scale);
+              brCtx.fillText(String(t), pyAxis.x + 8, pyAxis.y + 4);
+
+              const pzAxis = project3D(6, 6, t, cx, cy, scale);
+              brCtx.fillText(String(t), pzAxis.x + 8, pzAxis.y + 3);
+            }
+
+            const p1 = particles[0];
+            const p2 = particles[1];
+            const p3 = particles[2];
+
+            const lblX = project3D(3, 0, 0, cx, cy, scale);
+            brCtx.fillStyle = '#f43f5e';
+            brCtx.font = 'bold 11.5px JetBrains Mono, monospace';
+            brCtx.fillText(`x = ${p1.x.toFixed(2)}`, lblX.x - 28, lblX.y + 30);
+
+            const lblY = project3D(6, 3, 0, cx, cy, scale);
+            brCtx.fillStyle = '#22c55e';
+            brCtx.fillText(`y = ${p1.y.toFixed(2)}`, lblY.x + 22, lblY.y + 14);
+
+            const lblZ = project3D(6, 6, 3, cx, cy, scale);
+            brCtx.fillStyle = '#c084fc';
+            brCtx.fillText(`z = ${p1.z.toFixed(2)}`, lblZ.x + 24, lblZ.y);
+
+            const groupColors = ['#f43f5e', '#22c55e', '#c084fc'];
+
+            for (let g = 0; g < 3; g++) {
+              const tr = trails[g];
+              if (tr.length > 1) {
+                brCtx.strokeStyle = groupColors[g];
+                brCtx.lineWidth = 2.2;
+                brCtx.beginPath();
+                tr.forEach((pt, idx) => {
+                  const pr = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+                  if (idx === 0) brCtx.moveTo(pr.x, pr.y);
+                  else brCtx.lineTo(pr.x, pr.y);
+                });
+                brCtx.stroke();
+              }
+            }
+
+            const projectedParticles = particles.map((p, idx) => ({
+              ...project3D(p.x, p.y, p.z, cx, cy, scale),
+              group: p.group,
+              isHero: idx < 3,
+            })).sort((a, b) => a.depth - b.depth);
+
+            for (const pp of projectedParticles) {
+              brCtx.fillStyle = groupColors[pp.group];
+              brCtx.beginPath();
+              brCtx.arc(pp.x, pp.y, pp.isHero ? 4.4 : 2.9, 0, Math.PI * 2);
+              brCtx.fill();
+              if (pp.isHero) {
+                brCtx.strokeStyle = '#ffffff';
+                brCtx.lineWidth = 1.2;
+                brCtx.stroke();
+              }
+            }
+
+            const boxX = 24;
+            const boxY = 54;
+            const boxW = 228;
+            const boxH = 62;
+            brCtx.fillStyle = 'rgba(30, 32, 48, 0.88)';
+            brCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            brCtx.lineWidth = 1;
+            brCtx.beginPath();
+            brCtx.roundRect(boxX, boxY, boxW, boxH, 8);
+            brCtx.fill();
+            brCtx.stroke();
+
+            brCtx.font = 'bold 11px JetBrains Mono, monospace';
+            brCtx.fillStyle = '#fda4af';
+            brCtx.fillText(`• Hạt 1 (Đỏ):  (${p1.x.toFixed(2)}, ${p1.y.toFixed(2)}, ${p1.z.toFixed(2)})`, boxX + 10, boxY + 18);
+            brCtx.fillStyle = '#86efac';
+            brCtx.fillText(`• Hạt 2 (Xanh): (${p2.x.toFixed(2)}, ${p2.y.toFixed(2)}, ${p2.z.toFixed(2)})`, boxX + 10, boxY + 36);
+            brCtx.fillStyle = '#d8b4fe';
+            brCtx.fillText(`• Hạt 3 (Tím):  (${p3.x.toFixed(2)}, ${p3.y.toFixed(2)}, ${p3.z.toFixed(2)})`, boxX + 10, boxY + 54);
+
+            const rightPadLeft = splitX + 28;
+            const rightPadRight = 22;
+            const wPlane = Math.max(150, w - rightPadLeft - rightPadRight);
+            const topStart = 58;
+            const gapY = 34;
+            const hPlane = Math.floor((h - topStart - 24 - gapY * 2) / 3);
+
+            // Mặt phẳng xy -> ĐỎ
+            drawProjectionPlane(
+              brCtx, rightPadLeft, topStart, wPlane, hPlane,
+              particles.map((p) => ({ u: p.x, v: p.y })),
+              {
+                bgTint: 'rgba(244, 63, 94, 0.08)',
+                gridColor: 'rgba(244, 63, 94, 0.16)',
+                borderColor: '#f43f5e',
+                titleColor: '#fda4af',
+                dotColor: '#f43f5e',
+              },
+              'Mặt phẳng xy'
+            );
+
+            // Mặt phẳng xz -> XANH LÁ
+            drawProjectionPlane(
+              brCtx, rightPadLeft, topStart + hPlane + gapY, wPlane, hPlane,
+              particles.map((p) => ({ u: p.x, v: p.z })),
+              {
+                bgTint: 'rgba(34, 197, 94, 0.08)',
+                gridColor: 'rgba(34, 197, 94, 0.16)',
+                borderColor: '#22c55e',
+                titleColor: '#86efac',
+                dotColor: '#22c55e',
+              },
+              'Mặt phẳng xz'
+            );
+
+            // Mặt phẳng yz -> TÍM
+            drawProjectionPlane(
+              brCtx, rightPadLeft, topStart + (hPlane + gapY) * 2, wPlane, hPlane,
+              particles.map((p) => ({ u: p.y, v: p.z })),
+              {
+                bgTint: 'rgba(192, 132, 252, 0.09)',
+                gridColor: 'rgba(192, 132, 252, 0.18)',
+                borderColor: '#c084fc',
+                titleColor: '#d8b4fe',
+                dotColor: '#c084fc',
+              },
+              'Mặt phẳng yz'
+            );
+          }
+
+          function resizeBrownianCanvas() {
+            const rect = brCanvas.parentElement.getBoundingClientRect();
+            brCanvas.width = Math.max(360, Math.floor(rect.width));
+            brCanvas.height = 520;
+            drawBrownian();
+          }
+
+          if (brCountSlider) {
+            brCountSlider.addEventListener('input', () => {
+              if (brCountOut) brCountOut.textContent = brCountSlider.value;
+              initBrownian();
+            });
+          }
+          if (brStepSlider) {
+            brStepSlider.addEventListener('input', () => {
+              if (brStepOut) brStepOut.textContent = parseFloat(brStepSlider.value).toFixed(3);
+            });
+          }
+          if (brTrailSlider) {
+            brTrailSlider.addEventListener('input', () => {
+              if (brTrailOut) brTrailOut.textContent = brTrailSlider.value;
+            });
+          }
+          if (brPlayBtn) {
+            brPlayBtn.addEventListener('click', () => {
+              brPlaying = !brPlaying;
+              brPlayBtn.textContent = brPlaying ? 'Tạm dừng' : 'Tiếp tục';
+            });
+          }
+          if (brCamBtn) {
+            brCamBtn.addEventListener('click', () => {
+              brRotateCam = !brRotateCam;
+              brCamBtn.textContent = `Xoay camera: ${brRotateCam ? 'Bật' : 'Tắt'}`;
+            });
+          }
+          if (brResetBtn) {
+            brResetBtn.addEventListener('click', () => {
+              brAzim = 0.62;
+              initBrownian();
+              if (typeof showToast === 'function') showToast('Đã đặt lại mô phỏng chuyển động Brown');
+            });
+          }
+
+          window.addEventListener('resize', resizeBrownianCanvas);
+          initBrownian();
+          resizeBrownianCanvas();
+
+          setInterval(() => {
+            const panelCh2 = document.getElementById('panel-ch2');
+            if (brPlaying && panelCh2 && !panelCh2.classList.contains('hidden')) {
+              stepBrownian();
+              if (brRotateCam) brAzim += 0.008;
+              drawBrownian();
+            }
+          }, 40);
+        })();
+      </script>
     </section>
 
     <!-- ===================================================================== -->
