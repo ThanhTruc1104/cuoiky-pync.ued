@@ -118,7 +118,7 @@ async def main_page():
 
             <!-- Tiêu đề chính in hoa đậm -->
             <h1 class="text-2xl sm:text-[28px] lg:text-[31px] font-black text-slate-950 tracking-tight uppercase leading-tight">
-              BÁO CÁO KẾT THÚC HỌC PHẦN: TIỂU LUẬN
+              BÁO CÁO KẾT THÚC HỌC PHẦN
             </h1>
 
             <!-- Dòng dưới cùng: GVHD, Ngành, Trường kèm icon -->
