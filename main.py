@@ -257,10 +257,7 @@ async def main_page():
           Mặc dù đã dành nhiều tâm huyết và nỗ lực kiểm thử kỹ lưỡng từ khâu xử lý mã nguồn đến trình bày văn bản khoa học, song do giới hạn về mặt kinh nghiệm thực tiễn, bài tiểu luận chắc chắn không thể tránh khỏi những thiếu sót nhất định. Em rất mong nhận được những ý kiến nhận xét, đóng góp quý báu từ Thầy để em có thể hoàn thiện hơn nữa về kiến thức và kỹ năng của bản thân trong chặng đường học tập sắp tới. Xin chân thành cảm ơn!
         </p>
 
-        <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-slate-600 border-t border-slate-100">
-          <span>Sinh viên: <strong>Nguyễn Thị Thanh Trúc</strong> (11/04/2007 • Lớp 25CKDL)</span>
-          <span class="font-semibold text-blue-900">Đà Nẵng, Ngày 30 Tháng 11 Năm 2026</span>
-        </div>
+        
       </div>
     </section>
 
@@ -1088,7 +1085,7 @@ async def main_page():
       const elev = 30;
       const cx = box3d.x + box3d.w * 0.52;
       const cy = box3d.y + box3d.h * 0.56;
-      const scale = Math.min(box3d.w, box3d.h) * 0.135;
+      const scale = Math.min(box3d.w, box3d.h) * 0.105;
 
       const corners = [
         [0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0],
