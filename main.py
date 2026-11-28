@@ -490,13 +490,14 @@ async def main_page():
             return v;
           }
 
-          function stepBrownian() {
-            const step = brStepSlider ? parseFloat(brStepSlider.value) : 0.04;
+          function stepBrownian(scaleFactor = 1) {
+            const baseStep = brStepSlider ? parseFloat(brStepSlider.value) : 0.04;
+            const step = baseStep * 2.4 * scaleFactor;
             for (let i = 0; i < particles.length; i++) {
               const p = particles[i];
-              p.x = reflectCoord(p.x + (Math.random() - 0.5) * 2 * step * 2.2);
-              p.y = reflectCoord(p.y + (Math.random() - 0.5) * 2 * step * 2.2);
-              p.z = reflectCoord(p.z + (Math.random() - 0.5) * 2 * step * 2.2);
+              p.x = reflectCoord(p.x + (Math.random() - 0.5) * 2 * step);
+              p.y = reflectCoord(p.y + (Math.random() - 0.5) * 2 * step);
+              p.z = reflectCoord(p.z + (Math.random() - 0.5) * 2 * step);
             }
 
             const maxTrail = brTrailSlider ? parseInt(brTrailSlider.value, 10) : 25;
@@ -524,62 +525,50 @@ async def main_page():
             };
           }
 
-          function drawProjectionPlane(ctx, x0, y0, wBox, hBox, pts, theme, title) {
+          function drawProjectionPlane(ctx, x0, y0, size, pts, theme, title) {
             ctx.fillStyle = theme.bgTint;
-            ctx.fillRect(x0, y0, wBox, hBox);
+            ctx.fillRect(x0, y0, size, size);
 
             ctx.strokeStyle = theme.gridColor;
             ctx.lineWidth = 0.7;
             for (let t = 1; t < 6; t++) {
-              const gx = x0 + (t / BOX_SIZE) * wBox;
-              const gy = y0 + hBox - (t / BOX_SIZE) * hBox;
+              const gx = x0 + (t / BOX_SIZE) * size;
+              const gy = y0 + size - (t / BOX_SIZE) * size;
               ctx.beginPath();
               ctx.moveTo(gx, y0);
-              ctx.lineTo(gx, y0 + hBox);
+              ctx.lineTo(gx, y0 + size);
               ctx.stroke();
 
               ctx.beginPath();
               ctx.moveTo(x0, gy);
-              ctx.lineTo(x0 + wBox, gy);
+              ctx.lineTo(x0 + size, gy);
               ctx.stroke();
             }
 
             ctx.strokeStyle = theme.borderColor;
-            ctx.lineWidth = 1.4;
-            ctx.strokeRect(x0, y0, wBox, hBox);
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x0, y0, size, size);
 
             ctx.fillStyle = theme.titleColor;
-            ctx.font = 'bold 11.5px Inter, sans-serif';
+            ctx.font = 'bold 11px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(title, x0 + wBox / 2, y0 - 6);
+            ctx.fillText(title, x0 + size / 2, y0 - 6);
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '10px JetBrains Mono, monospace';
-            for (let t = 0; t <= 6; t++) {
-              const tx = x0 + (t / BOX_SIZE) * wBox;
-              const ty = y0 + hBox - (t / BOX_SIZE) * hBox;
-
-              ctx.strokeStyle = theme.borderColor;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(tx, y0 + hBox);
-              ctx.lineTo(tx, y0 + hBox + 3.5);
-              ctx.stroke();
+            ctx.font = '9.5px JetBrains Mono, monospace';
+            for (let t = 0; t <= 6; t += 2) {
+              const tx = x0 + (t / BOX_SIZE) * size;
+              const ty = y0 + size - (t / BOX_SIZE) * size;
               ctx.textAlign = 'center';
-              ctx.fillText(String(t), tx, y0 + hBox + 13);
-
-              ctx.beginPath();
-              ctx.moveTo(x0 - 3.5, ty);
-              ctx.lineTo(x0, ty);
-              ctx.stroke();
+              ctx.fillText(String(t), tx, y0 + size + 11);
               ctx.textAlign = 'right';
-              ctx.fillText(String(t), x0 - 6, ty + 3.5);
+              ctx.fillText(String(t), x0 - 4, ty + 3);
             }
 
             for (let i = 0; i < pts.length; i++) {
               const pt = pts[i];
-              const px = x0 + (pt.u / BOX_SIZE) * wBox;
-              const py = y0 + hBox - (pt.v / BOX_SIZE) * hBox;
+              const px = x0 + (pt.u / BOX_SIZE) * size;
+              const py = y0 + size - (pt.v / BOX_SIZE) * size;
               ctx.fillStyle = i < 3 ? '#ffffff' : theme.dotColor;
               ctx.beginPath();
               ctx.arc(px, py, i < 3 ? 3.2 : 2.3, 0, Math.PI * 2);
@@ -597,18 +586,18 @@ async def main_page():
             brCtx.fillRect(0, 0, w, h);
 
             brCtx.fillStyle = '#cbd5e1';
-            brCtx.font = 'bold 16px Inter, sans-serif';
+            brCtx.font = 'bold 15px Inter, sans-serif';
             brCtx.textAlign = 'center';
-            brCtx.fillText('Mô phỏng Chuyển động Brown 3D', w / 2, 26);
+            brCtx.fillText('Mô phỏng Chuyển động Brown 3D', w / 2, 22);
             brCtx.textAlign = 'left';
 
             const splitX = Math.floor(w * 0.56);
             const cx = splitX * 0.5;
             const cy = h * 0.58;
-            const scale = Math.min(splitX * 0.66, h * 0.62);
+            const scale = Math.min(splitX * 0.64, h * 0.58);
 
             brCtx.fillStyle = '#181828';
-            brCtx.fillRect(14, 44, splitX - 24, h - 58);
+            brCtx.fillRect(14, 38, splitX - 24, h - 50);
 
             const corners = [
               [0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0],
@@ -621,7 +610,7 @@ async def main_page():
               [0, 3, 7, 4],
               [3, 2, 6, 7],
             ];
-            brCtx.fillStyle = 'rgba(203, 213, 225, 0.22)';
+            brCtx.fillStyle = 'rgba(203, 213, 225, 0.2)';
             for (const face of backFaces) {
               brCtx.beginPath();
               face.forEach((idx, i) => {
@@ -632,7 +621,7 @@ async def main_page():
               brCtx.fill();
             }
 
-            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.24)';
             brCtx.lineWidth = 0.8;
             for (let t = 1; t < 6; t++) {
               let a = project3D(t, 0, 0, cx, cy, scale);
@@ -657,7 +646,7 @@ async def main_page():
               [4, 5], [5, 6], [6, 7], [7, 4],
               [0, 4], [1, 5], [2, 6], [3, 7],
             ];
-            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+            brCtx.strokeStyle = 'rgba(226, 232, 240, 0.5)';
             brCtx.lineWidth = 1.2;
             for (const [u, v] of edges) {
               brCtx.beginPath();
@@ -666,35 +655,22 @@ async def main_page():
               brCtx.stroke();
             }
 
-            brCtx.font = '10.5px JetBrains Mono, monospace';
-            brCtx.fillStyle = '#94a3b8';
-            for (let t = 0; t <= 6; t++) {
-              const pxAxis = project3D(t, 0, 0, cx, cy, scale);
-              brCtx.fillText(String(t), pxAxis.x - 4, pxAxis.y + 14);
-
-              const pyAxis = project3D(6, t, 0, cx, cy, scale);
-              brCtx.fillText(String(t), pyAxis.x + 8, pyAxis.y + 4);
-
-              const pzAxis = project3D(6, 6, t, cx, cy, scale);
-              brCtx.fillText(String(t), pzAxis.x + 8, pzAxis.y + 3);
-            }
-
             const p1 = particles[0];
             const p2 = particles[1];
             const p3 = particles[2];
 
             const lblX = project3D(3, 0, 0, cx, cy, scale);
             brCtx.fillStyle = '#f43f5e';
-            brCtx.font = 'bold 11.5px JetBrains Mono, monospace';
-            brCtx.fillText(`x = ${p1.x.toFixed(2)}`, lblX.x - 28, lblX.y + 30);
+            brCtx.font = 'bold 11px JetBrains Mono, monospace';
+            brCtx.fillText(`x = ${p1.x.toFixed(2)}`, lblX.x - 24, lblX.y + 24);
 
             const lblY = project3D(6, 3, 0, cx, cy, scale);
             brCtx.fillStyle = '#22c55e';
-            brCtx.fillText(`y = ${p1.y.toFixed(2)}`, lblY.x + 22, lblY.y + 14);
+            brCtx.fillText(`y = ${p1.y.toFixed(2)}`, lblY.x + 18, lblY.y + 12);
 
             const lblZ = project3D(6, 6, 3, cx, cy, scale);
             brCtx.fillStyle = '#c084fc';
-            brCtx.fillText(`z = ${p1.z.toFixed(2)}`, lblZ.x + 24, lblZ.y);
+            brCtx.fillText(`z = ${p1.z.toFixed(2)}`, lblZ.x + 18, lblZ.y);
 
             const groupColors = ['#f43f5e', '#22c55e', '#c084fc'];
 
@@ -702,7 +678,7 @@ async def main_page():
               const tr = trails[g];
               if (tr.length > 1) {
                 brCtx.strokeStyle = groupColors[g];
-                brCtx.lineWidth = 2.2;
+                brCtx.lineWidth = 2;
                 brCtx.beginPath();
                 tr.forEach((pt, idx) => {
                   const pr = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
@@ -722,20 +698,16 @@ async def main_page():
             for (const pp of projectedParticles) {
               brCtx.fillStyle = groupColors[pp.group];
               brCtx.beginPath();
-              brCtx.arc(pp.x, pp.y, pp.isHero ? 4.4 : 2.9, 0, Math.PI * 2);
+              brCtx.arc(pp.x, pp.y, pp.isHero ? 4.2 : 2.8, 0, Math.PI * 2);
               brCtx.fill();
-              if (pp.isHero) {
-                brCtx.strokeStyle = '#ffffff';
-                brCtx.lineWidth = 1.2;
-                brCtx.stroke();
-              }
             }
 
+            // Hộp chú thích tọa độ 3 hạt góc trên trái
             const boxX = 24;
-            const boxY = 54;
-            const boxW = 228;
-            const boxH = 62;
-            brCtx.fillStyle = 'rgba(30, 32, 48, 0.88)';
+            const boxY = 48;
+            const boxW = 224;
+            const boxH = 58;
+            brCtx.fillStyle = 'rgba(26, 27, 42, 0.88)';
             brCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
             brCtx.lineWidth = 1;
             brCtx.beginPath();
@@ -743,24 +715,26 @@ async def main_page():
             brCtx.fill();
             brCtx.stroke();
 
-            brCtx.font = 'bold 11px JetBrains Mono, monospace';
+            brCtx.font = 'bold 10.5px JetBrains Mono, monospace';
             brCtx.fillStyle = '#fda4af';
-            brCtx.fillText(`• Hạt 1 (Đỏ):  (${p1.x.toFixed(2)}, ${p1.y.toFixed(2)}, ${p1.z.toFixed(2)})`, boxX + 10, boxY + 18);
+            brCtx.fillText(`• Hạt 1 (Đỏ):  (${p1.x.toFixed(2)}, ${p1.y.toFixed(2)}, ${p1.z.toFixed(2)})`, boxX + 9, boxY + 17);
             brCtx.fillStyle = '#86efac';
-            brCtx.fillText(`• Hạt 2 (Xanh): (${p2.x.toFixed(2)}, ${p2.y.toFixed(2)}, ${p2.z.toFixed(2)})`, boxX + 10, boxY + 36);
+            brCtx.fillText(`• Hạt 2 (Xanh): (${p2.x.toFixed(2)}, ${p2.y.toFixed(2)}, ${p2.z.toFixed(2)})`, boxX + 9, boxY + 34);
             brCtx.fillStyle = '#d8b4fe';
-            brCtx.fillText(`• Hạt 3 (Tím):  (${p3.x.toFixed(2)}, ${p3.y.toFixed(2)}, ${p3.z.toFixed(2)})`, boxX + 10, boxY + 54);
+            brCtx.fillText(`• Hạt 3 (Tím):  (${p3.x.toFixed(2)}, ${p3.y.toFixed(2)}, ${p3.z.toFixed(2)})`, boxX + 9, boxY + 51);
 
-            const rightPadLeft = splitX + 28;
-            const rightPadRight = 22;
-            const wPlane = Math.max(150, w - rightPadLeft - rightPadRight);
-            const topStart = 58;
-            const gapY = 34;
-            const hPlane = Math.floor((h - topStart - 24 - gapY * 2) / 3);
+            // 3 Mặt phẳng chiếu bên phải — Đỏ (xy), Xanh lá (xz), Tím (yz)
+            const rightLeft = splitX + 26;
+            const rightWidth = Math.max(120, w - rightLeft - 24);
+            const usableH = h - 66;
+            const planeSize = Math.min(rightWidth, Math.floor((usableH - 36) / 3));
+            const px0 = rightLeft + Math.max(0, Math.floor((rightWidth - planeSize) / 2));
+            const py1 = 50;
+            const gap = Math.max(18, Math.floor((usableH - planeSize * 3) / 2));
 
-            // Mặt phẳng xy -> ĐỎ
+            // 1. Mặt chiếu XY -> ĐỎ
             drawProjectionPlane(
-              brCtx, rightPadLeft, topStart, wPlane, hPlane,
+              brCtx, px0, py1, planeSize,
               particles.map((p) => ({ u: p.x, v: p.y })),
               {
                 bgTint: 'rgba(244, 63, 94, 0.08)',
@@ -769,12 +743,12 @@ async def main_page():
                 titleColor: '#fda4af',
                 dotColor: '#f43f5e',
               },
-              'Mặt phẳng xy'
+              'Mặt chiếu XY'
             );
 
-            // Mặt phẳng xz -> XANH LÁ
+            // 2. Mặt chiếu XZ -> XANH LÁ
             drawProjectionPlane(
-              brCtx, rightPadLeft, topStart + hPlane + gapY, wPlane, hPlane,
+              brCtx, px0, py1 + planeSize + gap, planeSize,
               particles.map((p) => ({ u: p.x, v: p.z })),
               {
                 bgTint: 'rgba(34, 197, 94, 0.08)',
@@ -783,12 +757,12 @@ async def main_page():
                 titleColor: '#86efac',
                 dotColor: '#22c55e',
               },
-              'Mặt phẳng xz'
+              'Mặt chiếu XZ'
             );
 
-            // Mặt phẳng yz -> TÍM
+            // 3. Mặt chiếu YZ -> TÍM
             drawProjectionPlane(
-              brCtx, rightPadLeft, topStart + (hPlane + gapY) * 2, wPlane, hPlane,
+              brCtx, px0, py1 + (planeSize + gap) * 2, planeSize,
               particles.map((p) => ({ u: p.y, v: p.z })),
               {
                 bgTint: 'rgba(192, 132, 252, 0.09)',
@@ -797,14 +771,14 @@ async def main_page():
                 titleColor: '#d8b4fe',
                 dotColor: '#c084fc',
               },
-              'Mặt phẳng yz'
+              'Mặt chiếu YZ'
             );
           }
 
           function resizeBrownianCanvas() {
             const rect = brCanvas.parentElement.getBoundingClientRect();
             brCanvas.width = Math.max(360, Math.floor(rect.width));
-            brCanvas.height = 520;
+            brCanvas.height = 460;
             drawBrownian();
           }
 
@@ -812,6 +786,7 @@ async def main_page():
             brCountSlider.addEventListener('input', () => {
               if (brCountOut) brCountOut.textContent = brCountSlider.value;
               initBrownian();
+              drawBrownian();
             });
           }
           if (brStepSlider) {
@@ -822,6 +797,7 @@ async def main_page():
           if (brTrailSlider) {
             brTrailSlider.addEventListener('input', () => {
               if (brTrailOut) brTrailOut.textContent = brTrailSlider.value;
+              drawBrownian();
             });
           }
           if (brPlayBtn) {
@@ -840,6 +816,7 @@ async def main_page():
             brResetBtn.addEventListener('click', () => {
               brAzim = 0.62;
               initBrownian();
+              drawBrownian();
               if (typeof showToast === 'function') showToast('Đã đặt lại mô phỏng chuyển động Brown');
             });
           }
@@ -848,14 +825,22 @@ async def main_page():
           initBrownian();
           resizeBrownianCanvas();
 
-          setInterval(() => {
+          let prevTime = performance.now();
+          function loopBrownian(now) {
+            const dt = Math.min((now - prevTime) / 16.67, 2);
+            prevTime = now;
+
             const panelCh2 = document.getElementById('panel-ch2');
-            if (brPlaying && panelCh2 && !panelCh2.classList.contains('hidden')) {
-              stepBrownian();
-              if (brRotateCam) brAzim += 0.008;
+            const isVisible = panelCh2 && !panelCh2.classList.contains('hidden');
+
+            if (brPlaying && isVisible) {
+              stepBrownian(dt);
+              if (brRotateCam) brAzim += 0.008 * dt;
               drawBrownian();
             }
-          }, 40);
+            requestAnimationFrame(loopBrownian);
+          }
+          requestAnimationFrame(loopBrownian);
         })();
       </script>
     </section>
