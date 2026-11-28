@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-app = FastAPI(title="Mô phỏng Chứng khoán 365 Ngày - FastAPI trên Render")
+app = FastAPI(title="Báo cáo kết thúc học phần — Lập trình Python nâng cao")
 
 app.mount("/static", StaticFiles(directory="."), name="static")
 
@@ -93,63 +93,100 @@ async def main_page():
     </div>
   </div>
 
-  <!-- Khung Bìa / Header Trang trọng & Điều hướng Tab theo Mục lục -->
-  <header class="bg-white border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-      <!-- Bìa học thuật -->
-      <div class="rounded-2xl bg-gradient-to-br from-slate-50 via-white to-amber-50/50 border-2 border-blue-900/20 p-5 sm:p-7">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+  <!-- Khung Bìa / Header phong cách thẻ học thuật tối giản giống ảnh mẫu -->
+  <header class="bg-[#f8fafc] pt-5 pb-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      
+      <!-- Thẻ Bìa trắng bo góc -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.06)] px-6 py-5 sm:px-8 sm:py-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          
+          <!-- Cột trái: Thông tin học phần & đề tài -->
           <div class="space-y-2">
-            <div class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-blue-900">
-              Đại học Đà Nẵng – Trường Đại học Sư phạm – Khoa Toán - Tin
+            <!-- Dòng trên cùng: Icon biểu đồ xanh + Tiểu luận + Năm học -->
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-500">
+              <span class="inline-flex items-center justify-center text-blue-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+              </span>
+              <span>Tiểu luận <strong class="font-semibold text-slate-600">"Lập trình Python nâng cao"</strong></span>
+              <span class="text-slate-400">•</span>
+              <span>Năm học 2026 – 2027</span>
             </div>
-            <div class="inline-block px-3 py-0.5 rounded-md bg-amber-100/90 border border-amber-300 text-amber-900 text-xs font-bold uppercase">
-              Báo cáo kết thúc học phần: Tiểu luận
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-black text-blue-950 tracking-tight uppercase pt-1">
-              Học phần: Lập trình Python nâng cao
+
+            <!-- Tiêu đề chính in hoa đậm -->
+            <h1 class="text-2xl sm:text-[28px] lg:text-[31px] font-black text-slate-950 tracking-tight uppercase leading-tight">
+              BÁO CÁO KẾT THÚC HỌC PHẦN: TIỂU LUẬN
             </h1>
-            <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-700 pt-1">
-              <span><strong class="text-blue-900">Giảng viên hướng dẫn:</strong> TS. Phan Trần Đức Minh</span>
-              <span><strong class="text-amber-800">Nhóm học phần:</strong> 25-0201</span>
-              <span><strong class="text-slate-800">Ngày:</strong> 30/11/2026</span>
+
+            <!-- Dòng dưới cùng: GVHD, Ngành, Trường kèm icon -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-slate-500 pt-0.5">
+              <!-- GVHD -->
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                </svg>
+                <span>GVHD: <strong class="font-bold text-slate-800">TS. Phan Trần Đức Minh</strong></span>
+              </span>
+
+              <!-- Ngành -->
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                </svg>
+                <span>Ngành: <strong class="font-bold text-slate-800">Khoa học dữ liệu</strong></span>
+              </span>
+
+              <!-- Trường -->
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/>
+                </svg>
+                <strong class="font-bold text-slate-800">Trường Đại học Sư phạm - Đại học Đà Nẵng</strong>
+              </span>
             </div>
           </div>
 
-          <div class="lg:text-right bg-white/90 rounded-2xl border border-amber-300/80 p-4 lg:p-5 shrink-0 shadow-xs">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Sinh viên thực hiện</div>
-            <div class="text-lg sm:text-xl font-extrabold text-blue-950 mt-0.5">Nguyễn Thị Thanh Trúc</div>
-            <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1">
-              Lớp 25CKDL – Khoa học dữ liệu
+          <!-- Cột phải: Ngăn cách đường kẻ dọc + Thông tin sinh viên + Avatar tròn TT -->
+          <div class="flex items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200 lg:pl-7 shrink-0">
+            <div class="lg:text-right">
+              <div class="text-[11px] font-medium text-slate-400">Sinh viên thực hiện</div>
+              <div class="text-[15px] sm:text-base font-extrabold text-slate-900 mt-0.5">Nguyễn Thị Thanh Trúc</div>
+              <div class="text-xs text-slate-500 mt-0.5">Lớp 25CKDL • Khoa: Toán - Tin</div>
             </div>
-            <div class="text-xs text-slate-600 mt-0.5">
-              Ngày sinh: <strong>11/04/2007</strong>
+
+            <!-- Avatar tròn chữ TT -->
+            <div class="h-11 w-11 rounded-full bg-slate-200/80 border border-slate-300/60 flex items-center justify-center text-sm font-bold text-slate-700 shrink-0 select-none">
+              TT
             </div>
           </div>
+
         </div>
       </div>
 
-      <!-- Thanh Tab theo Mục lục -->
+      <!-- Thanh Tab điều hướng theo Mục lục -->
       <nav aria-label="Mục lục tiểu luận" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button data-tab="preface" class="tab-btn tab-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="preface" class="tab-btn tab-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           Lời nói đầu
         </button>
-        <button data-tab="ch1" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="ch1" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           1. Giới thiệu chung
         </button>
-        <button data-tab="ch2" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="ch2" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           2. Mô phỏng chuyển động Brown
         </button>
-        <button data-tab="ch3" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="ch3" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           3. Bảng điều khiển cổ phiếu
         </button>
-        <button data-tab="ch4" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="ch4" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           4. Hồi quy dự đoán sức khỏe
         </button>
-        <button data-tab="ch5" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="ch5" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           5. Kinh tế vĩ mô Việt Nam
         </button>
-        <button data-tab="conclusion" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
+        <button data-tab="conclusion" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer">
           Kết luận &amp; Tài liệu tham khảo
         </button>
       </nav>
