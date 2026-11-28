@@ -521,12 +521,17 @@ async def main_page():
           </div>
         </div>
 
-        
+          <!-- Module 3: Biểu đồ -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="h-72 sm:h-96 relative">
+            <canvas id="abcStockChart"></canvas>
+          </div>
+        </div>
 
         <!-- Module 2: Bảng số liệu thống kê -->
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Module 2: Bảng số liệu thống kê (abc-36.csv — 365 ngày)</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Bảng số liệu thống kê </h3>
             <div class="flex items-center gap-2 text-xs">
               <button id="abcPagePrev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Trước</button>
               <span id="abcPageLbl" class="font-mono font-bold text-slate-700">Trang 1 / 37</span>
@@ -554,12 +559,7 @@ async def main_page():
           </div>
         </div>
 
-         <!-- Module 3: Biểu đồ -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="h-72 sm:h-96 relative">
-            <canvas id="abcStockChart"></canvas>
-          </div>
-        </div>
+         
 
         <!-- 3.3 Đánh giá và phân tích xu hướng biến động giá -->
         <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-1.5 text-sm text-slate-700">
@@ -1140,25 +1140,7 @@ async def main_page():
         ctx.fill();
       });
 
-      const p1 = pts[reps[0]], p2 = pts[reps[1]], p3 = pts[reps[2]];
-      ctx.fillStyle = 'rgba(49, 50, 68, 0.9)';
-      ctx.strokeStyle = '#45475a';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(box3d.x + 12, box3d.y + 12, 232, 74, 8);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = 'bold 11px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#cdd6f4';
-      ctx.fillText(`Frame: ${frame}/${steps}`, box3d.x + 20, box3d.y + 28);
-      ctx.font = '11px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#ff6b6b';
-      ctx.fillText(`• Hạt 1 (Đỏ): (${p1[0].toFixed(2)}, ${p1[1].toFixed(2)}, ${p1[2].toFixed(2)})`, box3d.x + 20, box3d.y + 44);
-      ctx.fillStyle = '#51cf66';
-      ctx.fillText(`• Hạt 2 (Xanh): (${p2[0].toFixed(2)}, ${p2[1].toFixed(2)}, ${p2[2].toFixed(2)})`, box3d.x + 20, box3d.y + 60);
-      ctx.fillStyle = '#cc5de8';
-      ctx.fillText(`• Hạt 3 (Tím): (${p3[0].toFixed(2)}, ${p3[1].toFixed(2)}, ${p3[2].toFixed(2)})`, box3d.x + 20, box3d.y + 76);
+     
 
       const planes = [
         { title: 'Mặt phẳng xy', d1: 0, d2: 1 },
