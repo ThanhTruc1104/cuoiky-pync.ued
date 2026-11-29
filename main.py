@@ -785,7 +785,7 @@ async def main_page():
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB: KẾT LUẬN & TÀI LIỆU THAM KHẢO                                  -->
+    <!-- TAB: KẾT LUẬN                                   -->
     <!-- ===================================================================== -->
     <section id="panel-conclusion" class="tab-panel hidden space-y-6">
       <div class="doc-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-blue-900 space-y-6">
@@ -809,14 +809,7 @@ async def main_page():
           </p>
         </div>
 
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <h2 class="text-lg sm:text-xl font-black text-blue-950 uppercase">Tài liệu tham khảo</h2>
-          <ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
-            <li>Tài liệu và bài giảng học phần <em>Lập trình Python nâng cao</em> — TS. Phan Trần Đức Minh, Khoa Toán - Tin, Trường Đại học Sư phạm - Đại học Đà Nẵng.</li>
-            <li>Tài liệu chính thức thư viện <code class="text-xs bg-slate-100 px-1 rounded">NumPy</code>, <code class="text-xs bg-slate-100 px-1 rounded">Pandas</code>, <code class="text-xs bg-slate-100 px-1 rounded">Matplotlib</code>, <code class="text-xs bg-slate-100 px-1 rounded">Seaborn</code>, <code class="text-xs bg-slate-100 px-1 rounded">Scikit-learn</code> và <code class="text-xs bg-slate-100 px-1 rounded">IPyWidgets</code>.</li>
-            <li>Các tập dữ liệu thực hành và thống kê sử dụng trong đồ án: <code class="text-xs bg-slate-100 px-1 rounded">abc-36.csv</code>, <code class="text-xs bg-slate-100 px-1 rounded">health.csv</code>, <code class="text-xs bg-slate-100 px-1 rounded">vietnam_gdp_growth_1985_2024.csv</code> và <code class="text-xs bg-slate-100 px-1 rounded">vietnam_inflation_1996_2024.csv</code>.</li>
-          </ol>
-        </div>
+        
       </div>
     </section>
 
