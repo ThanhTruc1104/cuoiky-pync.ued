@@ -117,7 +117,7 @@ async def main_page():
                 <line x1="16" y1="13" x2="8" y2="13"/>
                 <line x1="16" y1="17" x2="8" y2="17"/>
               </svg>
-              <span>Báo cáo kết thúc học phần: Tiểu luận</span>
+              <span>Báo cáo kết thúc học phần</span>
             </div>
 
             <!-- Tiêu đề chính + Icon mã nguồn/biểu đồ -->
