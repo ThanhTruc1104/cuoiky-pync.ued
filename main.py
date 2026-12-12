@@ -240,7 +240,7 @@ async def main_page():
         </p>
 
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
-          <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Mục tiêu trọng tâm của quyển tiểu luận</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-blue-950">Mục tiêu trọng tâm </h3>
           <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
             <li><strong>Về mô phỏng khoa học:</strong> Ứng dụng tính toán mảng đa chiều của <code class="text-xs bg-white px-1.5 py-0.5 rounded border">NumPy</code> để mô phỏng chuyển động Brown và bước ngẫu nhiên của các hạt bụi trong không gian giới hạn, kết hợp kỹ thuật hoạt họa để trực quan hóa quy luật vật lý ngẫu nhiên.</li>
             <li><strong>Về phân tích tài chính tương tác:</strong> Thiết kế bảng điều khiển đa chức năng thông qua <code class="text-xs bg-white px-1.5 py-0.5 rounded border">IPyWidgets</code>, cho phép lọc dữ liệu động, truy xuất bảng số liệu và theo dõi trực quan biến động giá cổ phiếu theo thời gian thực.</li>
